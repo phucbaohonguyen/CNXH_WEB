@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234338ca'/%3E%3Cpath d='M32 14L8 25l24 11 20-9.2V42h4V25L32 14zm-14 19.6V43c0 4.4 6.3 8 14 8s14-3.6 14-8v-9.4l-14 6.4-14-6.4z' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <title>CNXHKH — Hệ thống ôn tập Chủ nghĩa xã hội khoa học</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem("cnxhkh_study_state_v1");
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.theme === "dark") {
+              document.documentElement.classList.add("dark");
+              return;
+            }
+            if (parsed && parsed.theme === "light") {
+              document.documentElement.classList.remove("dark");
+              return;
+            }
+          }
+          if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-Ct0m3o-5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BYiJL1ui.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <div id="root"></div>
+  </body>
+</html>
