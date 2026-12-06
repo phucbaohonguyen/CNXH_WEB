@@ -1,0 +1,11 @@
+node_modules/
+dist/
+source_docs/
+*.pdf
+scripts/ingest/extracted/
+graphify-out/
+.tmp/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

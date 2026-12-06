@@ -1,0 +1,434 @@
+{
+  "generatedAt": "2026-12-06T05:57:22.119364+00:00",
+  "matrices": [
+    {
+      "id": "cmp-1-cnxh-kt-vs-cnxhkh",
+      "title": "Chủ nghĩa xã hội không tưởng phê phán vs Chủ nghĩa xã hội khoa học",
+      "subtitle": "Làm rõ bước nhảy vọt về chất do C. Mác và Ph. Ăngghen tạo nên vào giữa thế kỷ XIX",
+      "chapterIds": [
+        "chuong-1"
+      ],
+      "columns": [
+        "Tiêu chí",
+        "CNXH không tưởng phê phán",
+        "Chủ nghĩa xã hội khoa học"
+      ],
+      "rows": [
+        {
+          "criterion": "Đại biểu / Thời điểm",
+          "values": [
+            "Xanh Ximông (1760–1825), S. Phuriê (1772–1837), R. Ô-oen (1771–1858)",
+            "C. Mác và Ph. Ăngghen; mốc ra đời chính thức 2/1848 (Tuyên ngôn của Đảng Cộng sản)"
+          ]
+        },
+        {
+          "criterion": "Cơ sở thế giới quan",
+          "values": [
+            "Duy tâm lịch sử, dựa vào đạo đức, lý tính trừu tượng",
+            "Chủ nghĩa duy vật biện chứng và Chủ nghĩa duy vật lịch sử"
+          ]
+        },
+        {
+          "criterion": "Nhận thức quy luật CNTB",
+          "values": [
+            "Phê phán sâu sắc bất công của CNTB nhưng không phát hiện quy luật vận động nội tại",
+            "Phát hiện Học thuyết giá trị thặng dư và quy luật diệt vong tất yếu của CNTB"
+          ]
+        },
+        {
+          "criterion": "Lực lượng thực hiện",
+          "values": [
+            "Kêu gọi lòng từ thiện của tầng lớp giàu có, không thấy vai trò GCCN",
+            "Xác định sứ mệnh lịch sử toàn thế giới của giai cấp công nhân"
+          ]
+        },
+        {
+          "criterion": "Con đường xóa bỏ CNTB",
+          "values": [
+            "Thử nghiệm mô hình cộng đồng nhỏ, thuyết phục hòa bình",
+            "Cách mạng xã hội chủ nghĩa dưới sự lãnh đạo của Đảng Cộng sản"
+          ]
+        }
+      ],
+      "takeaway": "CNXHKH kế thừa giá trị phê phán của CNXH không tưởng nhưng khắc phục triệt để hạn chế duy tâm nhờ 3 phát kiến vĩ đại.",
+      "sourceRef": "CHUONG I - NHAP MON CNXHKH.pdf; CNXHKH _ tailieu.pdf"
+    },
+    {
+      "id": "cmp-2-gccn-truyen-thong-vs-hien-dai",
+      "title": "Giai cấp công nhân truyền thống (thế kỷ XIX) vs Giai cấp công nhân hiện đại",
+      "subtitle": "Nhận diện điểm bất biến về bản chất và những biến đổi mới để phản bác luận điệu xuyên tạc",
+      "chapterIds": [
+        "chuong-2"
+      ],
+      "columns": [
+        "Tiêu chí",
+        "GCCN truyền thống (thế kỷ XIX)",
+        "GCCN hiện đại (ngày nay)"
+      ],
+      "rows": [
+        {
+          "criterion": "Vai trò sản xuất",
+          "values": [
+            "Lực lượng sản xuất cơ bản của nền đại công nghiệp cơ khí",
+            "Vẫn là lực lượng sản xuất hàng đầu gắn với tự động hóa, kinh tế tri thức"
+          ]
+        },
+        {
+          "criterion": "Quan hệ sở hữu & bóc lột",
+          "values": [
+            "Không có TLSX, bán sức lao động, bị bóc lột giá trị thặng dư",
+            "Trong CNTB vẫn phải bán sức lao động và bị bóc lột giá trị thặng dư"
+          ]
+        },
+        {
+          "criterion": "Trình độ & cơ cấu",
+          "values": [
+            "Chủ yếu lao động chân tay giản đơn trong nhà máy cơ khí",
+            "Xu hướng 'trí tuệ hóa' tăng mạnh (công nhân áo trắng), dịch chuyển sang dịch vụ - công nghệ"
+          ]
+        },
+        {
+          "criterion": "Đời sống & thu nhập",
+          "values": [
+            "Bần cùng hóa gay gắt, đời sống vật chất rất thấp",
+            "Xu hướng 'trung lưu hóa' về tiêu dùng, có cổ phần nhỏ nhưng không chi phối TLSX"
+          ]
+        },
+        {
+          "criterion": "Sứ mệnh lịch sử",
+          "values": [
+            "Xóa bỏ CNTB, xây dựng CNXH",
+            "Không thay đổi bản chất SMLS; bổ sung nhiệm vụ làm chủ KHCN và bảo vệ hòa bình"
+          ]
+        }
+      ],
+      "takeaway": "'Trí tuệ hóa' và 'trung lưu hóa' không làm mất bản chất giai cấp làm thuê của công nhân trong CNTB.",
+      "sourceRef": "CHUONG II - SMLS CUA GCCN.pdf; NỘI DUNG ÔN TẬP MÔN CHỦ NGHĨA XÃ HỘI KHOA HỌC.pdf"
+    },
+    {
+      "id": "cmp-3-qua-do-truc-tiep-vs-gian-tiep",
+      "title": "Quá độ trực tiếp vs Quá độ gián tiếp lên chủ nghĩa xã hội",
+      "subtitle": "Phân biệt hai con đường quá độ theo học thuyết hình thái KT-XH Mác - Lênin",
+      "chapterIds": [
+        "chuong-3"
+      ],
+      "columns": [
+        "Tiêu chí",
+        "Quá độ trực tiếp",
+        "Quá độ gián tiếp"
+      ],
+      "rows": [
+        {
+          "criterion": "Xuất phát điểm",
+          "values": [
+            "Từ các nước tư bản chủ nghĩa đã phát triển ở trình độ cao",
+            "Từ các nước tiền tư bản, thuộc địa nửa phong kiến hoặc CNTB trung bình"
+          ]
+        },
+        {
+          "criterion": "Tiền đề vật chất",
+          "values": [
+            "Đã có sẵn nền đại công nghiệp và LLSX hiện đại từ CNTB",
+            "LLSX còn thấp kém, phải vừa xây dựng cơ sở vật chất vừa cải tạo QHSX"
+          ]
+        },
+        {
+          "criterion": "Tính chất và độ dài",
+          "values": [
+            "Tập trung cải biến quan hệ sở hữu và tổ chức lại sản xuất",
+            "Lâu dài, phức tạp, nhiều chặng đường đan xen"
+          ]
+        },
+        {
+          "criterion": "Thực tiễn lịch sử",
+          "values": [
+            "Lý thuyết dự báo của C. Mác - Ph. Ăngghen; chưa diễn ra trọn vẹn trên thực tế",
+            "Con đường thực tế của Nga Xô-viết (1917), Trung Quốc, Việt Nam"
+          ]
+        }
+      ],
+      "takeaway": "Việt Nam đi theo con đường quá độ gián tiếp — bỏ qua địa vị thống trị của QHSX và KTTT TBCN nhưng kế thừa thành tựu KHCN nhân loại.",
+      "sourceRef": "CHUONG III - CNXH VA THOI KY QUA DO LEN CNXH O VN.pdf; CNXHKH _ tailieu.pdf"
+    },
+    {
+      "id": "cmp-4-dac-trung-cnxh-1991-vs-2011",
+      "title": "Mô hình CNXH Việt Nam: Cương lĩnh 1991 (6 đặc trưng) vs Cương lĩnh 2011 (8 đặc trưng)",
+      "subtitle": "Bước phát triển nhận thức lý luận của Đảng Cộng sản Việt Nam qua 20 năm Đổi mới",
+      "chapterIds": [
+        "chuong-3"
+      ],
+      "columns": [
+        "Phương diện",
+        "Cương lĩnh 1991 (6 đặc trưng)",
+        "Cương lĩnh bổ sung, phát triển 2011 (8 đặc trưng)"
+      ],
+      "rows": [
+        {
+          "criterion": "Đặc trưng tổng quát",
+          "values": [
+            "Chưa tách thành đặc trưng mở đầu riêng",
+            "Bổ sung đặc trưng số 1: 'Dân giàu, nước mạnh, dân chủ, công bằng, văn minh'"
+          ]
+        },
+        {
+          "criterion": "Chủ thể quyền lực",
+          "values": [
+            "Do nhân dân lao động làm chủ",
+            "Mở rộng thành 'Do nhân dân làm chủ'"
+          ]
+        },
+        {
+          "criterion": "Kinh tế",
+          "values": [
+            "Kinh tế phát triển cao dựa trên LLSX hiện đại và chế độ công hữu TLSX chủ yếu",
+            "Kinh tế phát triển cao dựa trên LLSX hiện đại và quan hệ sản xuất tiến bộ phù hợp"
+          ]
+        },
+        {
+          "criterion": "Nhà nước",
+          "values": [
+            "Chưa nêu thành một đặc trưng độc lập",
+            "Bổ sung đặc trưng số 7: 'Có Nhà nước pháp quyền XHCN của nhân dân, do nhân dân, vì nhân dân do ĐCSVN lãnh đạo'"
+          ]
+        },
+        {
+          "criterion": "Số lượng đặc trưng",
+          "values": [
+            "6 đặc trưng",
+            "8 đặc trưng và 8 phương hướng cơ bản"
+          ]
+        }
+      ],
+      "takeaway": "Cương lĩnh 2011 đặt chữ 'dân chủ' lên hàng đầu và khẳng định rõ mô hình Nhà nước pháp quyền XHCN và QHSX tiến bộ phù hợp.",
+      "sourceRef": "CHUONG III - CNXH VA THOI KY QUA DO LEN CNXH O VN.pdf; NỘI DUNG ÔN TẬP MÔN CHỦ NGHĨA XÃ HỘI KHOA HỌC.pdf"
+    },
+    {
+      "id": "cmp-5-dan-chu-tu-san-vs-xhcn",
+      "title": "Dân chủ chủ nô vs Dân chủ tư sản vs Dân chủ xã hội chủ nghĩa",
+      "subtitle": "So sánh bản chất giai cấp và phạm vi quyền làm chủ qua ba nền dân chủ trong lịch sử",
+      "chapterIds": [
+        "chuong-4"
+      ],
+      "columns": [
+        "Tiêu chí",
+        "Dân chủ chủ nô",
+        "Dân chủ tư sản",
+        "Dân chủ XHCN"
+      ],
+      "rows": [
+        {
+          "criterion": "Cơ sở kinh tế",
+          "values": [
+            "Chiếm hữu tư nhân của chủ nô đối với TLSX và nô lệ",
+            "Chiếm hữu tư nhân TBCN về tư liệu sản xuất",
+            "Sở hữu xã hội về tư liệu sản xuất chủ yếu"
+          ]
+        },
+        {
+          "criterion": "Bản chất giai cấp",
+          "values": [
+            "Phục vụ thiểu số giai cấp chủ nô",
+            "Phục vụ thiểu số giai cấp tư sản",
+            "Mang bản chất giai cấp công nhân, phục vụ đại đa số nhân dân"
+          ]
+        },
+        {
+          "criterion": "Phạm vi 'Dân'",
+          "values": [
+            "Chỉ gồm chủ nô, tăng lữ, thương gia, trí thức tự do (nô lệ bị loại trừ)",
+            "Mở rộng về hình thức pháp lý nhưng bị giới hạn bởi quyền lực đồng tiền",
+            "Mở rộng thực chất tới toàn thể nhân dân lao động"
+          ]
+        },
+        {
+          "criterion": "Hệ thống chính trị",
+          "values": [
+            "Nhà nước chủ nô cổ đại",
+            "Đa nguyên chính trị, tam quyền phân lập",
+            "Nhất nguyên chính trị dưới sự lãnh đạo của Đảng Cộng sản"
+          ]
+        }
+      ],
+      "takeaway": "Chế độ phong kiến KHÔNG tồn tại nền dân chủ; dân chủ XHCN là bước phát triển cao hơn về chất, 'gấp triệu lần dân chủ tư sản'.",
+      "sourceRef": "CHUONG IV - DAN CHU XHCN VA NHA NUOC XHCN.pptx.pdf; CNXHKH _ tailieu.pdf"
+    },
+    {
+      "id": "cmp-6-nha-nuoc-tu-san-vs-nha-nuoc-phap-quyen-xhcn",
+      "title": "Nhà nước pháp quyền tư sản vs Nhà nước pháp quyền XHCN Việt Nam",
+      "subtitle": "Phân biệt nguyên tắc tổ chức quyền lực nhà nước và bản chất phục vụ",
+      "chapterIds": [
+        "chuong-4"
+      ],
+      "columns": [
+        "Tiêu chí",
+        "Nhà nước pháp quyền tư sản",
+        "Nhà nước pháp quyền XHCN Việt Nam"
+      ],
+      "rows": [
+        {
+          "criterion": "Cơ sở kinh tế",
+          "values": [
+            "Chế độ tư hữu TBCN",
+            "Kinh tế thị trường định hướng XHCN, công hữu giữ vai trò nền tảng"
+          ]
+        },
+        {
+          "criterion": "Tổ chức quyền lực",
+          "values": [
+            "Tam quyền phân lập (đối trọng, kiềm chế lẫn nhau)",
+            "Quyền lực là THỐNG NHẤT, có phân công, phối hợp và kiểm soát giữa lập pháp, hành pháp, tư pháp"
+          ]
+        },
+        {
+          "criterion": "Vai trò lãnh đạo",
+          "values": [
+            "Đa đảng cạnh tranh quyền lực của các tập đoàn tư sản",
+            "Đặt dưới sự lãnh đạo của một đảng duy nhất là Đảng Cộng sản Việt Nam"
+          ]
+        },
+        {
+          "criterion": "Chức năng trọng tâm",
+          "values": [
+            "Bảo vệ sở hữu tư nhân và trật tự thị trường tư bản",
+            "Tổ chức xây dựng xã hội mới và bảo vệ quyền làm chủ của nhân dân"
+          ]
+        }
+      ],
+      "takeaway": "Nhà nước pháp quyền XHCN Việt Nam không áp dụng 'tam quyền phân lập' mà thực hiện nguyên tắc quyền lực thống nhất có phân công, phối hợp và kiểm soát.",
+      "sourceRef": "CHUONG IV - DAN CHU XHCN VA NHA NUOC XHCN.pptx.pdf; CHU DE 3 - NHA NUOC.docx"
+    },
+    {
+      "id": "cmp-7-vai-tro-lien-minh-ch5",
+      "title": "Công nhân vs Nông dân vs Trí thức vs Doanh nhân trong cơ cấu XH-GC Việt Nam",
+      "subtitle": "Vai trò đặc thù của từng lực lượng trong khối đại đoàn kết thời kỳ quá độ",
+      "chapterIds": [
+        "chuong-5"
+      ],
+      "columns": [
+        "Tiêu chí",
+        "Giai cấp công nhân",
+        "Giai cấp nông dân",
+        "Đội ngũ trí thức",
+        "Đội ngũ doanh nhân"
+      ],
+      "rows": [
+        {
+          "criterion": "Vị trí trong khối liên minh",
+          "values": [
+            "Giai cấp lãnh đạo cách mạng thông qua ĐCSVN",
+            "Lực lượng có vị trí chiến lược trong nông nghiệp, nông thôn",
+            "Lực lượng lao động sáng tạo đặc biệt quan trọng",
+            "Tầng lớp xã hội đặc biệt đồng hành phát triển kinh tế"
+          ]
+        },
+        {
+          "criterion": "Đóng góp trung tâm",
+          "values": [
+            "Đi đầu trong CNH-HĐH và sản xuất công nghiệp hiện đại",
+            "Đảm bảo an ninh lương thực, xây dựng nông thôn mới",
+            "Sáng tạo KHCN, thúc đẩy kinh tế tri thức và tư vấn chính sách",
+            "Tổ chức sản xuất kinh doanh, tạo việc làm, tăng trưởng GDP"
+          ]
+        },
+        {
+          "criterion": "Xu hướng biến đổi",
+          "values": [
+            "Tăng nhanh về số lượng, trí thức hóa, đa dạng thành phần",
+            "Chuyển dịch một phần sang công nghiệp, dịch vụ; phân hóa thu nhập",
+            "Gia tăng nhanh quy mô, gắn kết chuyển đổi số và hội nhập",
+            "Mở rộng đội ngũ doanh nhân trẻ, doanh nhân công nghệ"
+          ]
+        }
+      ],
+      "takeaway": "Khối liên minh công - nông - trí thức gắn kết chặt chẽ với doanh nhân trên nền tảng nội dung kinh tế là quyết định nhất.",
+      "sourceRef": "CHUONG V - CO CAU XH-GC VA LIEN MINH GC, TANG LOP TRONG TKQĐ LEN CNXH.pdf"
+    },
+    {
+      "id": "cmp-8-dan-toc-rong-vs-hep-va-ton-giao",
+      "title": "Dân tộc (nghĩa rộng vs nghĩa hẹp) và phân biệt Tôn giáo vs Tín ngưỡng vs Mê tín dị đoan",
+      "subtitle": "Các cặp khái niệm dễ nhầm lẫn nhất trong đề thi Chương VI",
+      "chapterIds": [
+        "chuong-6"
+      ],
+      "columns": [
+        "Tiêu chí",
+        "Dân tộc (nghĩa rộng / Nation)",
+        "Dân tộc (nghĩa hẹp / Ethnie)",
+        "Tôn giáo vs Tín ngưỡng vs Mê tín dị đoan"
+      ],
+      "rows": [
+        {
+          "criterion": "Phạm vi khái niệm",
+          "values": [
+            "Cộng đồng chính trị - xã hội (quốc gia - dân tộc)",
+            "Cộng đồng tộc người trong một hoặc nhiều quốc gia",
+            "Tôn giáo: có giáo lý, giáo hội; Tín ngưỡng: phong tục tâm linh; Mê tín: tin mù quáng"
+          ]
+        },
+        {
+          "criterion": "Tiêu chí / Đặc trưng cốt lõi",
+          "values": [
+            "5 đặc trưng (chung phương thức sinh hoạt kinh tế là quan trọng nhất)",
+            "3 tiêu chí (ý thức tự giác tộc người là quan trọng nhất)",
+            "Tôn giáo phản ánh hư ảo nhưng có giá trị đạo đức; mê tín dị đoan gây hại thực tế"
+          ]
+        },
+        {
+          "criterion": "Chính sách của Nhà nước VN",
+          "values": [
+            "Bảo vệ độc lập, chủ quyền, toàn vẹn lãnh thổ quốc gia thống nhất",
+            "54 dân tộc bình đẳng, đoàn kết, hỗ trợ vùng dân tộc thiểu số",
+            "Tôn trọng tự do tín ngưỡng, tôn giáo; nghiêm cấm lợi dụng và bài trừ mê tín dị đoan"
+          ]
+        }
+      ],
+      "takeaway": "Đừng nhầm tiêu chí quan trọng nhất của quốc gia dân tộc (kinh tế chung) với tộc người (ý thức tự giác tộc người), và luôn phân biệt tôn giáo chân chính với mê tín dị đoan.",
+      "sourceRef": "CHUONG VI - VAN DE DAN TOC VA TON GIAO TRONG TKQĐ LEN CNXH.pdf; CNXHKH _ tailieu.pdf"
+    },
+    {
+      "id": "cmp-9-gia-dinh-truyen-thong-vs-tkqd",
+      "title": "Gia đình truyền thống vs Gia đình Việt Nam trong thời kỳ quá độ lên CNXH",
+      "subtitle": "Chuyển biến về quy mô, cơ cấu quyền lực và chức năng trong bối cảnh hiện đại",
+      "chapterIds": [
+        "chuong-7"
+      ],
+      "columns": [
+        "Tiêu chí",
+        "Gia đình truyền thống",
+        "Gia đình trong TKQĐ lên CNXH"
+      ],
+      "rows": [
+        {
+          "criterion": "Quy mô & kết cấu",
+          "values": [
+            "Gia đình mở rộng nhiều thế hệ sống chung (tam, tứ đại đồng đường)",
+            "Xu hướng thu nhỏ thành gia đình hạt nhân (2 thế hệ: cha mẹ - con cái)"
+          ]
+        },
+        {
+          "criterion": "Chức năng kinh tế",
+          "values": [
+            "Đơn vị sản xuất tự cấp, tự túc khép kín",
+            "Chuyển sang kinh tế hàng hóa, gắn kết thị trường và tiêu dùng dịch vụ"
+          ]
+        },
+        {
+          "criterion": "Quan hệ quyền lực & giới",
+          "values": [
+            "Gia trưởng, bất bình đẳng giới, phụ nữ phụ thuộc kinh tế",
+            "Bình đẳng vợ chồng, dân chủ; người chủ gia đình dựa trên năng lực và đóng góp"
+          ]
+        },
+        {
+          "criterion": "Cơ sở hôn nhân & độ bền vững",
+          "values": [
+            "Thường chịu chi phối của sắp đặt gia tộc, môn đăng hộ đối",
+            "Hôn nhân tự nguyện dựa trên tình yêu, bảo đảm pháp lý; bền vững nhờ tâm lý - tình cảm và kinh tế"
+          ]
+        }
+      ],
+      "takeaway": "Gia đình Việt Nam hiện nay kết hợp giữ gìn nếp nhà truyền thống với chuẩn mực dân chủ, bình đẳng của chế độ hôn nhân tiến bộ.",
+      "sourceRef": "CHUONG VII - VAN DE GIA DINH TRONG TKQĐ LEN CNXH.pdf; BTL Tham Khảo-CC06 (9.5đ).pdf"
+    }
+  ]
+}

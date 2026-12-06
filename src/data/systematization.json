@@ -1,0 +1,1888 @@
+{
+  "generatedAt": "2026-12-06T05:57:22.119364+00:00",
+  "chapters": [
+    {
+      "chapterId": "chuong-1",
+      "chapterNumber": 1,
+      "roman": "I",
+      "title": "Nhập môn Chủ nghĩa xã hội khoa học",
+      "logicTree": {
+        "id": "sys-c1-root",
+        "label": "Chương I: Nhập môn Chủ nghĩa xã hội khoa học",
+        "level": "chapter",
+        "summary": "Hệ thống hóa sự ra đời, các giai đoạn phát triển, đối tượng, phương pháp và ý nghĩa của CNXHKH.",
+        "children": [
+          {
+            "id": "sys-c1-p1",
+            "label": "1. Sự ra đời của Chủ nghĩa xã hội khoa học",
+            "level": "pillar",
+            "summary": "Điều kiện khách quan giữa thế kỷ XIX kết hợp vai trò sáng tạo của C. Mác và Ph. Ăngghen tạo nên bước ngoặt từ không tưởng đến khoa học.",
+            "relatedSectionId": "c1-1.1",
+            "children": [
+              {
+                "id": "sys-c1-p1-a1",
+                "label": "Điều kiện kinh tế - xã hội và phong trào công nhân",
+                "level": "argument",
+                "summary": "Đại công nghiệp TBCN làm nảy sinh mâu thuẫn đối kháng; giai cấp công nhân bước lên vũ đài đấu tranh độc lập.",
+                "relatedSectionId": "c1-1.1",
+                "children": [
+                  {
+                    "id": "sys-c1-p1-a1-e1",
+                    "label": "Phong trào công nhân dệt Lyon (1831, 1834), Hiến chương Anh (1836–1848), dệt Xi-lê-di (1844)",
+                    "level": "evidence",
+                    "relatedSectionId": "c1-1.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c1-p1-a2",
+                "label": "Tiền đề KHTN và tư tưởng lý luận",
+                "level": "argument",
+                "summary": "3 phát minh KHTN và 3 trào lưu tư tưởng lớn (Triết học Đức, KTCT Anh, CNXH không tưởng Pháp - Anh).",
+                "relatedSectionId": "c1-1.1",
+                "children": [
+                  {
+                    "id": "sys-c1-p1-a2-e1",
+                    "label": "Xanh Ximông (1760–1825), S. Phuriê (1772–1837), R. Ô-oen (1771–1858) đại diện CNXH không tưởng phê phán",
+                    "level": "evidence",
+                    "relatedSectionId": "c1-1.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c1-p1-a3",
+                "label": "Vai trò C. Mác & Ph. Ăngghen và 3 phát kiến vĩ đại",
+                "level": "argument",
+                "summary": "Chuyển biến lập trường (1843–1844), xác lập CNDV lịch sử, Giá trị thặng dư và Sứ mệnh lịch sử GCCN.",
+                "relatedSectionId": "c1-1.2",
+                "children": [
+                  {
+                    "id": "sys-c1-p1-a3-e1",
+                    "label": "Tuyên ngôn của Đảng Cộng sản (2/1848) đánh dấu sự ra đời chính thức của CNXHKH",
+                    "level": "evidence",
+                    "relatedSectionId": "c1-1.2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sys-c1-p2",
+            "label": "2. Các giai đoạn phát triển cơ bản của CNXHKH",
+            "level": "pillar",
+            "summary": "Từ C. Mác - Ph. Ăngghen đến V.I. Lênin và sự vận dụng sáng tạo của Đảng Cộng sản Việt Nam.",
+            "relatedSectionId": "c1-2.1",
+            "children": [
+              {
+                "id": "sys-c1-p2-a1",
+                "label": "Giai đoạn C. Mác và Ph. Ăngghen (1848–1895)",
+                "level": "argument",
+                "summary": "Tổng kết cách mạng 1848–1852 và Công xã Pari 1871; hoàn thiện lý luận cách mạng vô sản.",
+                "relatedSectionId": "c1-2.1",
+                "children": [
+                  {
+                    "id": "sys-c1-p2-a1-e1",
+                    "label": "Quốc tế I (1864), Tư bản tập I (1867), Phê phán Cương lĩnh Gôta (1875), Chống Đuyrinh (1878)",
+                    "level": "evidence",
+                    "relatedSectionId": "c1-2.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c1-p2-a2",
+                "label": "Giai đoạn V.I. Lênin trước và sau CMT10 Nga (1917–1924)",
+                "level": "argument",
+                "summary": "Đưa CNXHKH từ lý luận trở thành hiện thực tại nước Nga Xô-viết, đề ra NEP và Cương lĩnh dân tộc.",
+                "relatedSectionId": "c1-2.2",
+                "children": [
+                  {
+                    "id": "sys-c1-p2-a2-e1",
+                    "label": "Cách mạng Tháng Mười Nga (1917) mở ra thời đại mới quá độ lên CNXH",
+                    "level": "evidence",
+                    "relatedSectionId": "c1-2.2"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c1-p2-a3",
+                "label": "Vận dụng sáng tạo sau 1991 và ở Việt Nam",
+                "level": "argument",
+                "summary": "Vượt qua khủng hoảng mô hình cũ (1991), Việt Nam kiên định và đổi mới từ 1986.",
+                "relatedSectionId": "c1-2.3",
+                "children": [
+                  {
+                    "id": "sys-c1-p2-a3-e1",
+                    "label": "Đổi mới (1986), Cương lĩnh 1991 và Cương lĩnh bổ sung, phát triển 2011",
+                    "level": "evidence",
+                    "relatedSectionId": "c1-2.3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sys-c1-p3",
+            "label": "3. Đối tượng, phương pháp và ý nghĩa nghiên cứu",
+            "level": "pillar",
+            "summary": "Xác định ranh giới khoa học của CNXHKH, hệ phương pháp nghiên cứu và giá trị thực tiễn.",
+            "relatedSectionId": "c1-3.1",
+            "children": [
+              {
+                "id": "sys-c1-p3-a1",
+                "label": "Đối tượng: quy luật chính trị - xã hội của hình thái KT-XH CSCN",
+                "level": "argument",
+                "summary": "Tập trung vào điều kiện, con đường và lực lượng thực hiện sự chuyển biến từ CNTB lên CNXH.",
+                "relatedSectionId": "c1-3.1",
+                "children": [
+                  {
+                    "id": "sys-c1-p3-a1-e1",
+                    "label": "Phân biệt với Triết học (quy luật chung nhất) và Kinh tế chính trị (quan hệ sản xuất)",
+                    "level": "evidence",
+                    "relatedSectionId": "c1-3.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c1-p3-a2",
+                "label": "Phương pháp kết hợp lôgíc - lịch sử và ý nghĩa thực tiễn",
+                "level": "argument",
+                "summary": "Gắn phương pháp luận duy vật biện chứng với khảo sát thực tiễn chính trị - xã hội cụ thể.",
+                "relatedSectionId": "c1-3.2",
+                "children": [
+                  {
+                    "id": "sys-c1-p3-a2-e1",
+                    "label": "Trang bị cơ sở khoa học để hiểu đúng đường lối xây dựng CNXH ở Việt Nam",
+                    "level": "evidence",
+                    "relatedSectionId": "c1-3.3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "coreFlow": [
+        {
+          "stage": "origin",
+          "stageLabel": "1. Nguồn gốc & Điều kiện",
+          "title": "Từ thực tiễn đại công nghiệp và tiền đề tư tưởng",
+          "points": [
+            "Đại công nghiệp làm sâu sắc mâu thuẫn LLSX xã hội hóa – QHSX tư nhân TBCN.",
+            "Phong trào công nhân Lyon (1831, 1834), Hiến chương Anh (1836–1848), Xi-lê-di (1844) cần lý luận khoa học.",
+            "Kế thừa 3 phát minh KHTN và 3 nguồn lý luận (Triết học Đức, KTCT Anh, CNXH không tưởng)."
+          ],
+          "highlight": "Tuyên ngôn của Đảng Cộng sản (2/1848) đánh dấu sự ra đời của CNXHKH."
+        },
+        {
+          "stage": "essence",
+          "stageLabel": "2. Bản chất khoa học",
+          "title": "Ba phát kiến vĩ đại luận giải sự diệt vong tất yếu của CNTB",
+          "points": [
+            "Chủ nghĩa duy vật lịch sử: luận giải về mặt triết học.",
+            "Học thuyết giá trị thặng dư: vạch trần bản chất bóc lột về mặt kinh tế.",
+            "Học thuyết sứ mệnh lịch sử GCCN: chỉ ra lực lượng xã hội thực hiện cách mạng."
+          ],
+          "highlight": "Chuyển CNXH từ không tưởng thành khoa học."
+        },
+        {
+          "stage": "characteristics",
+          "stageLabel": "3. Đối tượng & Phương pháp",
+          "title": "Quy luật chính trị - xã hội và tư duy lôgíc - lịch sử",
+          "points": [
+            "Nghiên cứu quy luật chính trị - xã hội của quá trình chuyển biến lên CNXH, CNCS.",
+            "Phương pháp đặc trưng là kết hợp lôgíc và lịch sử trên nền tảng CNDVBC và CNDVLS.",
+            "Khảo sát chính trị - xã hội luôn gắn với điều kiện kinh tế - xã hội cụ thể."
+          ]
+        },
+        {
+          "stage": "role",
+          "stageLabel": "4. Vai trò lịch sử",
+          "title": "Từ lý luận Mác - Ăngghen đến hiện thực thời đại Lênin",
+          "points": [
+            "C. Mác và Ph. Ăngghen tổng kết thực tiễn 1848–1871 và Công xã Pari.",
+            "V.I. Lênin phát triển lý luận đảng kiểu mới và đưa CNXH thành hiện thực năm 1917.",
+            "Là vũ khí tư tưởng của phong trào cộng sản và công nhân quốc tế."
+          ]
+        },
+        {
+          "stage": "vietnam",
+          "stageLabel": "5. Liên hệ Việt Nam",
+          "title": "Vận dụng sáng tạo trong công cuộc Đổi mới từ 1986",
+          "points": [
+            "Kiên định chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh trong bối cảnh sau năm 1991.",
+            "Bổ sung lý luận kinh tế thị trường định hướng XHCN và Nhà nước pháp quyền XHCN.",
+            "Củng cố bản lĩnh chính trị, nhận diện và phản bác các quan điểm sai trái."
+          ],
+          "highlight": "Cương lĩnh năm 1991 và Cương lĩnh bổ sung, phát triển năm 2011."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "m-c1-1",
+          "year": "1831–1844",
+          "event": "Các phong trào đấu tranh độc lập đầu tiên của giai cấp công nhân châu Âu (Lyon 1831, 1834; Hiến chương Anh 1836–1848; Xi-lê-di 1844)",
+          "significance": "Chứng tỏ giai cấp công nhân đã trưởng thành thành lực lượng chính trị độc lập, đặt ra nhu cầu bức thiết về lý luận cách mạng khoa học.",
+          "sourceRef": "CHUONG I - NHAP MON CNXHKH.pdf; CNXHKH _ tailieu.pdf"
+        },
+        {
+          "id": "m-c1-2",
+          "year": "1843–1844",
+          "event": "C. Mác và Ph. Ăngghen chuyển biến từ lập trường duy tâm, dân chủ cách mạng sang duy vật biện chứng và cộng sản chủ nghĩa",
+          "author": "C. Mác; Ph. Ăngghen",
+          "work": "Góp phần phê phán triết học pháp quyền của Hêghen - Lời nói đầu (1844); Tình cảnh nước Anh (1843)",
+          "significance": "Tạo tiền đề tư tưởng trực tiếp cho việc sáng lập chủ nghĩa Mác và CNXHKH.",
+          "sourceRef": "CHUONG I - NHAP MON CNXHKH.pdf; CNXHKH _ tailieu.pdf"
+        },
+        {
+          "id": "m-c1-3",
+          "year": "2/1848",
+          "event": "Công bố Tuyên ngôn của Đảng Cộng sản",
+          "author": "C. Mác và Ph. Ăngghen",
+          "work": "Tuyên ngôn của Đảng Cộng sản",
+          "significance": "Đánh dấu sự ra đời chính thức của Chủ nghĩa xã hội khoa học; trở thành cương lĩnh chính trị của phong trào cộng sản quốc tế.",
+          "sourceRef": "CHUONG I - NHAP MON CNXHKH.pdf; SP1035_CĐR TỪNG CHƯƠNG_TRỌNG TÂM.pdf"
+        },
+        {
+          "id": "m-c1-4",
+          "year": "1864 & 1867",
+          "event": "Thành lập Quốc tế I (1864) và xuất bản Tập I bộ Tư bản (1867)",
+          "author": "C. Mác",
+          "work": "Tư bản (Tập I)",
+          "significance": "Bộ Tư bản là tác phẩm chủ yếu và cơ bản trình bày CNXHKH, luận chứng kinh tế về sự tất yếu của CNXH.",
+          "sourceRef": "CHUONG I - NHAP MON CNXHKH.pdf"
+        },
+        {
+          "id": "m-c1-5",
+          "year": "1871–1878",
+          "event": "Tổng kết Công xã Pari (1871) và bảo vệ, phát triển học thuyết sau 1871",
+          "author": "C. Mác và Ph. Ăngghen",
+          "work": "Nội chiến ở Pháp (1871); Phê phán Cương lĩnh Gôta (1875); Chống Đuyrinh (1878)",
+          "significance": "Hoàn thiện lý luận về chuyên chính vô sản, hai giai đoạn của hình thái KT-XH cộng sản chủ nghĩa và bản chất khoa học của CNXHKH.",
+          "sourceRef": "CHUONG I - NHAP MON CNXHKH.pdf"
+        },
+        {
+          "id": "m-c1-6",
+          "year": "1917–1924",
+          "event": "Cách mạng Tháng Mười Nga thành công (1917) và xây dựng nước Nga Xô-viết đến 1924",
+          "author": "V.I. Lênin",
+          "significance": "Đưa CNXHKH từ lý luận trở thành hiện thực; bổ sung lý luận thời kỳ quá độ, Chính sách kinh tế mới (NEP) và cương lĩnh dân tộc.",
+          "sourceRef": "CHUONG I - NHAP MON CNXHKH.pdf"
+        },
+        {
+          "id": "m-c1-7",
+          "year": "1986–2011",
+          "event": "Công cuộc Đổi mới (1986), Cương lĩnh 1991 và Cương lĩnh bổ sung, phát triển năm 2011 tại Việt Nam",
+          "author": "Đảng Cộng sản Việt Nam",
+          "work": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH (1991, 2011)",
+          "significance": "Vận dụng và phát triển sáng tạo CNXHKH trong bối cảnh mới sau biến cố năm 1991 ở Liên Xô và Đông Âu.",
+          "sourceRef": "CHUONG I - NHAP MON CNXHKH.pdf"
+        }
+      ],
+      "cheatSheet": {
+        "coreThesis": "CNXHKH ra đời giữa thế kỷ XIX từ thực tiễn phong trào công nhân và 3 phát kiến vĩ đại của C. Mác – Ph. Ăngghen, được V.I. Lênin hiện thực hóa năm 1917 và Đảng Cộng sản Việt Nam vận dụng sáng tạo từ Đổi mới 1986.",
+        "mustMemorizeKeywords": [
+          "Tuyên ngôn của Đảng Cộng sản (2/1848)",
+          "3 phát kiến vĩ đại",
+          "3 nguồn lý luận & 3 phát minh KHTN",
+          "Kết hợp lôgíc và lịch sử",
+          "Nghĩa rộng vs Nghĩa hẹp"
+        ],
+        "coreDefinitions": [
+          {
+            "term": "CNXHKH (nghĩa hẹp)",
+            "brief": "Một trong ba bộ phận hợp thành chủ nghĩa Mác - Lênin, nghiên cứu quy luật chính trị - xã hội của quá trình chuyển biến lên CNXH, CNCS."
+          },
+          {
+            "term": "3 phát kiến vĩ đại",
+            "brief": "Chủ nghĩa duy vật lịch sử (triết học), Học thuyết giá trị thặng dư (kinh tế), Học thuyết sứ mệnh lịch sử GCCN (chính trị - xã hội)."
+          },
+          {
+            "term": "Nguồn lý luận trực tiếp",
+            "brief": "Chủ nghĩa xã hội không tưởng phê phán Pháp - Anh (Xanh Ximông, S. Phuriê, R. Ô-oen)."
+          }
+        ],
+        "quickBullets": [
+          "Tác phẩm đánh dấu sự ra đời CNXHKH: Tuyên ngôn của Đảng Cộng sản (2/1848).",
+          "3 phong trào công nhân tiêu biểu: Lyon (Pháp, 1831 & 1834), Hiến chương (Anh, 1836–1848), Xi-lê-di (Đức, 1844).",
+          "Phát kiến vĩ đại thứ 3 (sứ mệnh lịch sử GCCN) khắc phục triệt để hạn chế của CNXH không tưởng.",
+          "Phương pháp đặc trưng nhất của CNXHKH: kết hợp lôgíc và lịch sử."
+        ],
+        "examFocus": [
+          "Phân biệt vai trò triết học (CNDVLS), kinh tế (Giá trị thặng dư) và chính trị - xã hội (SMLS GCCN) trong 3 phát kiến.",
+          "Nhớ đúng tác giả - năm chuyển biến lập trường: Mác (1844), Ăngghen (1843).",
+          "Phân biệt hạn chế của CNXH không tưởng và bước nhảy vọt của CNXHKH."
+        ]
+      }
+    },
+    {
+      "chapterId": "chuong-2",
+      "chapterNumber": 2,
+      "roman": "II",
+      "title": "Sứ mệnh lịch sử của giai cấp công nhân",
+      "logicTree": {
+        "id": "sys-c2-root",
+        "label": "Chương II: Sứ mệnh lịch sử của giai cấp công nhân",
+        "level": "chapter",
+        "summary": "Luận chứng khoa học về địa vị, nội dung, điều kiện thực hiện sứ mệnh lịch sử của GCCN thế giới và Việt Nam.",
+        "children": [
+          {
+            "id": "sys-c2-p1",
+            "label": "1. Quan điểm Mác - Lênin về GCCN và SMLS",
+            "level": "pillar",
+            "summary": "GCCN là sản phẩm của đại công nghiệp, mang SMLS xóa bỏ áp bức bóc lột khi hội đủ điều kiện khách quan và chủ quan.",
+            "relatedSectionId": "c2-1.1",
+            "children": [
+              {
+                "id": "sys-c2-p1-a1",
+                "label": "Khái niệm trên 2 phương diện & 3 đặc điểm cơ bản",
+                "level": "argument",
+                "summary": "Phương thức lao động công nghiệp xã hội hóa và địa vị không có TLSX trong CNTB.",
+                "relatedSectionId": "c2-1.1",
+                "children": [
+                  {
+                    "id": "sys-c2-p1-a1-e1",
+                    "label": "Tuyên ngôn của Đảng Cộng sản: 'giai cấp vô sản là sản phẩm của bản thân nền đại công nghiệp'",
+                    "level": "evidence",
+                    "relatedSectionId": "c2-1.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c2-p1-a2",
+                "label": "Nội dung SMLS trên 3 lĩnh vực: Kinh tế, Chính trị - XH, Văn hóa - TT",
+                "level": "argument",
+                "summary": "Xây dựng QHSX công hữu, giành chính quyền thiết lập nhà nước kiểu mới, xây dựng hệ giá trị mới.",
+                "relatedSectionId": "c2-1.2",
+                "children": [
+                  {
+                    "id": "sys-c2-p1-a2-e1",
+                    "label": "Hệ giá trị mới: lao động, công bằng, dân chủ, bình đẳng và tự do",
+                    "level": "evidence",
+                    "relatedSectionId": "c2-1.2"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c2-p1-a3",
+                "label": "Điều kiện khách quan và nhân tố chủ quan",
+                "level": "argument",
+                "summary": "Địa vị kinh tế (khách quan nhất) và Đảng Cộng sản (chủ quan quan trọng nhất).",
+                "relatedSectionId": "c2-1.3",
+                "children": [
+                  {
+                    "id": "sys-c2-p1-a3-e1",
+                    "label": "Đảng Cộng sản là sự kết hợp giữa CNXHKH (CN Mác - Lênin) với phong trào công nhân",
+                    "level": "evidence",
+                    "relatedSectionId": "c2-1.3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sys-c2-p2",
+            "label": "2. GCCN và việc thực hiện SMLS hiện nay",
+            "level": "pillar",
+            "summary": "Nhận diện điểm tương đồng và biến đổi mới để phản bác các quan điểm phủ nhận SMLS của GCCN.",
+            "relatedSectionId": "c2-2.1",
+            "children": [
+              {
+                "id": "sys-c2-p2-a1",
+                "label": "Điểm tương đồng và biến đổi ('trí tuệ hóa', 'trung lưu hóa')",
+                "level": "argument",
+                "summary": "Bản chất làm thuê và bị bóc lột giá trị thặng dư vẫn giữ nguyên dù trình độ và đời sống nâng cao.",
+                "relatedSectionId": "c2-2.1",
+                "children": [
+                  {
+                    "id": "sys-c2-p2-a1-e1",
+                    "label": "Phản bác quan điểm máy móc thay công nhân hay trí thức thay GCCN",
+                    "level": "evidence",
+                    "relatedSectionId": "c2-2.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c2-p2-a2",
+                "label": "Thực hiện SMLS trên thế giới hiện nay",
+                "level": "argument",
+                "summary": "Khác biệt mục tiêu trước mắt giữa các nước TBCN (đòi dân sinh dân chủ) và các nước XHCN (xây dựng CNXH).",
+                "relatedSectionId": "c2-2.2",
+                "children": [
+                  {
+                    "id": "sys-c2-p2-a2-e1",
+                    "label": "Đấu tranh ý thức hệ bảo vệ giá trị CNXH trước toàn cầu hóa",
+                    "level": "evidence",
+                    "relatedSectionId": "c2-2.2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sys-c2-p3",
+            "label": "3. Sứ mệnh lịch sử của GCCN Việt Nam",
+            "level": "pillar",
+            "summary": "Đặc thù hình thành trước giai cấp tư sản và vai trò nòng cốt trong sự nghiệp CNH-HĐH.",
+            "relatedSectionId": "c2-3.1",
+            "children": [
+              {
+                "id": "sys-c2-p3-a1",
+                "label": "Đặc điểm lịch sử và biến đổi thời kỳ Đổi mới",
+                "level": "argument",
+                "summary": "Gắn bó tự nhiên với nông dân, sớm giác ngộ lý tưởng cách mạng dưới ngọn cờ của Đảng và Hồ Chí Minh.",
+                "relatedSectionId": "c2-3.1",
+                "children": [
+                  {
+                    "id": "sys-c2-p3-a1-e1",
+                    "label": "Phản bác luận điệu cho rằng GCCN VN số lượng ít hoặc Hồ Chí Minh xuất thân trí thức nên không thể lãnh đạo",
+                    "level": "evidence",
+                    "relatedSectionId": "c2-3.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c2-p3-a2",
+                "label": "Nội dung SMLS và 5 giải pháp xây dựng GCCN Việt Nam",
+                "level": "argument",
+                "summary": "Đi đầu trong CNH-HĐH gắn kinh tế tri thức; giữ vững bản chất công nhân của Đảng; trí thức hóa GCCN.",
+                "relatedSectionId": "c2-3.2",
+                "children": [
+                  {
+                    "id": "sys-c2-p3-a2-e1",
+                    "label": "Nghị quyết Hội nghị TW 6 khóa X (2008) và Đại hội XI (2011), XII (2016)",
+                    "level": "evidence",
+                    "relatedSectionId": "c2-3.3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "coreFlow": [
+        {
+          "stage": "origin",
+          "stageLabel": "1. Nguồn gốc hình thành",
+          "title": "Sản phẩm tất yếu của nền đại công nghiệp",
+          "points": [
+            "Ra đời cùng phương thức sản xuất đại công nghiệp cơ khí.",
+            "Đại diện cho lực lượng sản xuất có trình độ xã hội hóa ngày càng cao.",
+            "Tại Việt Nam, GCCN ra đời từ khai thác thuộc địa, trước giai cấp tư sản dân tộc."
+          ]
+        },
+        {
+          "stage": "essence",
+          "stageLabel": "2. Bản chất giai cấp",
+          "title": "Lao động công nghiệp & không sở hữu TLSX chủ yếu",
+          "points": [
+            "Trực tiếp hoặc gián tiếp vận hành công cụ sản xuất công nghiệp.",
+            "Bán sức lao động và bị bóc lột giá trị thặng dư trong CNTB.",
+            "Không có lợi ích riêng dựa trên tư hữu nên lợi ích cơ bản thống nhất với nhân dân lao động."
+          ],
+          "highlight": "Địa vị kinh tế là điều kiện khách quan quan trọng nhất."
+        },
+        {
+          "stage": "characteristics",
+          "stageLabel": "3. Đặc điểm & Điều kiện",
+          "title": "Tính kỷ luật, cách mạng triệt để & vai trò Đảng Cộng sản",
+          "points": [
+            "Tính tổ chức, kỷ luật lao động cao nhất trong các giai cấp.",
+            "Thực hiện SMLS trên 3 lĩnh vực: Kinh tế, Chính trị - XH, Văn hóa - Tư tưởng.",
+            "Đảng Cộng sản là nhân tố chủ quan quan trọng nhất bảo đảm thắng lợi."
+          ]
+        },
+        {
+          "stage": "role",
+          "stageLabel": "4. Vai trò lịch sử",
+          "title": "Xóa bỏ chế độ bóc lột và giải phóng toàn xã hội",
+          "points": [
+            "Phá bỏ QHSX tư nhân lỗi thời, xây dựng QHSX công hữu.",
+            "Giành chính quyền, thiết lập nhà nước kiểu mới của đại đa số.",
+            "Ngày nay dù 'trí tuệ hóa' và 'trung lưu hóa', SMLS vẫn không hề thay đổi."
+          ]
+        },
+        {
+          "stage": "vietnam",
+          "stageLabel": "5. Thực tiễn Việt Nam",
+          "title": "Đi đầu CNH-HĐH và giữ vững vai trò lãnh đạo qua Đảng",
+          "points": [
+            "Phát triển kinh tế thị trường định hướng XHCN gắn với kinh tế tri thức.",
+            "Giữ vững bản chất giai cấp công nhân của Đảng, chỉnh đốn Đảng.",
+            "Đào tạo nghề, trí thức hóa công nhân theo Nghị quyết TW 6 khóa X (2008)."
+          ],
+          "highlight": "Trí thức hóa công nhân là khâu đột phá nâng cao chất lượng GCCN Việt Nam."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "m-c2-1",
+          "year": "1848",
+          "event": "Tuyên ngôn của Đảng Cộng sản khẳng định giai cấp vô sản là sản phẩm của bản thân nền đại công nghiệp",
+          "author": "C. Mác và Ph. Ăngghen",
+          "work": "Tuyên ngôn của Đảng Cộng sản",
+          "significance": "Luận chứng lần đầu tiên một cách có hệ thống sứ mệnh lịch sử toàn thế giới của GCCN.",
+          "sourceRef": "CHUONG II - SMLS CUA GCCN.pdf; CNXHKH _ tailieu.pdf"
+        },
+        {
+          "id": "m-c2-2",
+          "year": "1917",
+          "event": "Cách mạng Tháng Mười Nga thắng lợi",
+          "author": "V.I. Lênin",
+          "significance": "Giai cấp công nhân Nga giành chính quyền, hiện thực hóa sứ mệnh lịch sử của giai cấp công nhân trên phạm vi một quốc gia rộng lớn.",
+          "sourceRef": "CHUONG II - SMLS CUA GCCN.pdf; NỘI DUNG ÔN TẬP MÔN CHỦ NGHĨA XÃ HỘI KHOA HỌC.pdf"
+        },
+        {
+          "id": "m-c2-3",
+          "year": "2008",
+          "event": "Hội nghị lần thứ sáu BCHTW khóa X ban hành Nghị quyết về tiếp tục xây dựng giai cấp công nhân Việt Nam thời kỳ đẩy mạnh CNH-HĐH",
+          "author": "Đảng Cộng sản Việt Nam",
+          "work": "Văn kiện Hội nghị lần thứ sáu BCHTW khóa X",
+          "significance": "Định hình quan điểm, mục tiêu và giải pháp xây dựng GCCN Việt Nam gắn với trí thức hóa và liên minh công - nông - trí.",
+          "sourceRef": "CHUONG II - SMLS CUA GCCN.pdf"
+        },
+        {
+          "id": "m-c2-4",
+          "year": "2011 & 2016",
+          "event": "Đại hội XI và Đại hội XII tiếp tục khẳng định vai trò GCCN Việt Nam",
+          "author": "Đảng Cộng sản Việt Nam",
+          "work": "Văn kiện Đại hội đại biểu toàn quốc lần thứ XI, XII",
+          "significance": "Nhấn mạnh giữ vững bản chất giai cấp công nhân của Đảng và phát huy vai trò đi đầu của GCCN trong CNH-HĐH.",
+          "sourceRef": "CHUONG II - SMLS CUA GCCN.pdf; NỘI DUNG ÔN TẬP MÔN CHỦ NGHĨA XÃ HỘI KHOA HỌC.pdf"
+        }
+      ],
+      "cheatSheet": {
+        "coreThesis": "Do địa vị kinh tế gắn với đại công nghiệp và địa vị chính trị - xã hội không có TLSX, giai cấp công nhân mang sứ mệnh xóa bỏ CNTB và xây dựng CNXH thông qua đội tiên phong là Đảng Cộng sản.",
+        "mustMemorizeKeywords": [
+          "2 phương diện xác định GCCN",
+          "Địa vị kinh tế (khách quan nhất)",
+          "Đảng Cộng sản (chủ quan nhất)",
+          "Trí tuệ hóa & Trung lưu hóa",
+          "Ra đời trước giai cấp tư sản VN"
+        ],
+        "coreDefinitions": [
+          {
+            "term": "Phương diện kinh tế - xã hội của GCCN",
+            "brief": "Là sản phẩm và chủ thể của nền sản xuất đại công nghiệp, lao động trực tiếp hoặc gián tiếp vận hành máy móc xã hội hóa cao."
+          },
+          {
+            "term": "Phương diện chính trị - xã hội của GCCN",
+            "brief": "Trong CNTB, là giai cấp không có tư liệu sản xuất, phải bán sức lao động và bị bóc lột giá trị thặng dư."
+          },
+          {
+            "term": "Đảng Cộng sản",
+            "brief": "Đội tiên phong của GCCN, kết hợp CN Mác - Lênin với phong trào công nhân (Việt Nam thêm phong trào yêu nước)."
+          }
+        ],
+        "quickBullets": [
+          "Điều kiện khách quan quan trọng nhất: Địa vị kinh tế của GCCN.",
+          "Nhân tố chủ quan quan trọng nhất: Đảng Cộng sản.",
+          "Đặc điểm SMLS: Xóa bỏ triệt để chế độ tư hữu TLSX, giải phóng bản thân đồng thời giải phóng nhân loại.",
+          "GCCN hiện đại có xu hướng trí tuệ hóa, trung lưu hóa nhưng vẫn bị bóc lột giá trị thặng dư.",
+          "GCCN Việt Nam ra đời trước tư sản dân tộc, gắn bó máu thịt với nông dân."
+        ],
+        "examFocus": [
+          "Phân biệt câu hỏi 'điều kiện khách quan quan trọng nhất' (địa vị kinh tế) vs 'nhân tố chủ quan quan trọng nhất' (Đảng Cộng sản).",
+          "Phản bác 3 luận điệu: 'trung lưu hóa', 'máy móc thay thế công nhân', 'trí thức thay GCCN'.",
+          "Quy luật ra đời ĐCSVN có thêm yếu tố 'phong trào yêu nước'."
+        ]
+      }
+    },
+    {
+      "chapterId": "chuong-3",
+      "chapterNumber": 3,
+      "roman": "III",
+      "title": "Chủ nghĩa xã hội và thời kỳ quá độ lên chủ nghĩa xã hội",
+      "logicTree": {
+        "id": "sys-c3-root",
+        "label": "Chương III: Chủ nghĩa xã hội và thời kỳ quá độ lên CNXH",
+        "level": "chapter",
+        "summary": "Lý luận về CNXH, tính tất yếu và đặc điểm thời kỳ quá độ cùng con đường quá độ bỏ qua chế độ TBCN ở Việt Nam.",
+        "children": [
+          {
+            "id": "sys-c3-p1",
+            "label": "1. Chủ nghĩa xã hội",
+            "level": "pillar",
+            "summary": "Vị trí giai đoạn đầu của hình thái CSCN, hai điều kiện ra đời và 6 đặc trưng bản chất.",
+            "relatedSectionId": "c3-1.1",
+            "children": [
+              {
+                "id": "sys-c3-p1-a1",
+                "label": "4 góc độ tiếp cận & giai đoạn đầu hình thái KT-XH CSCN",
+                "level": "argument",
+                "summary": "Phân biệt phong trào, tư tưởng, khoa học và chế độ xã hội; phân phối theo lao động ở giai đoạn CNXH.",
+                "relatedSectionId": "c3-1.1",
+                "children": [
+                  {
+                    "id": "sys-c3-p1-a1-e1",
+                    "label": "Phê phán Cương lĩnh Gôta (1875) phân chia giai đoạn thấp và giai đoạn cao của xã hội CSCN",
+                    "level": "evidence",
+                    "relatedSectionId": "c3-1.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c3-p1-a2",
+                "label": "2 điều kiện ra đời và 6 đặc trưng bản chất của CNXH",
+                "level": "argument",
+                "summary": "Điều kiện kinh tế (LLSX xã hội hóa) + chính trị - xã hội (CMVS) tạo nên chế độ do nhân dân làm chủ.",
+                "relatedSectionId": "c3-1.3",
+                "children": [
+                  {
+                    "id": "sys-c3-p1-a2-e1",
+                    "label": "6 đặc trưng: giải phóng con người; công hữu TLSX; nhân dân làm chủ; nhà nước kiểu mới; văn hóa cao; bình đẳng dân tộc",
+                    "level": "evidence",
+                    "relatedSectionId": "c3-1.3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sys-c3-p2",
+            "label": "2. Thời kỳ quá độ lên chủ nghĩa xã hội",
+            "level": "pillar",
+            "summary": "Tính tất yếu khách quan, phân loại trực tiếp/gián tiếp và đặc điểm đan xen trên 4 lĩnh vực.",
+            "relatedSectionId": "c3-2.1",
+            "children": [
+              {
+                "id": "sys-c3-p2-a1",
+                "label": "4 lý do tất yếu & 2 hình thức quá độ",
+                "level": "argument",
+                "summary": "Không thể tự phát hình thành CNXH trong lòng CNTB; phân biệt quá độ trực tiếp và gián tiếp.",
+                "relatedSectionId": "c3-2.1",
+                "children": [
+                  {
+                    "id": "sys-c3-p2-a1-e1",
+                    "label": "V.I. Lênin khẳng định giữa CNTB và CNCS tất yếu có một thời kỳ quá độ nhất định",
+                    "level": "evidence",
+                    "relatedSectionId": "c3-2.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c3-p2-a2",
+                "label": "Đặc điểm đan xen cũ – mới trên 4 lĩnh vực",
+                "level": "argument",
+                "summary": "Kinh tế nhiều thành phần; chuyên chính vô sản; đa dạng tư tưởng; còn phân hóa giai cấp.",
+                "relatedSectionId": "c3-2.2",
+                "children": [
+                  {
+                    "id": "sys-c3-p2-a2-e1",
+                    "label": "5 thành phần kinh tế ở nước Nga trong thời kỳ quá độ theo V.I. Lênin",
+                    "level": "evidence",
+                    "relatedSectionId": "c3-2.2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sys-c3-p3",
+            "label": "3. Quá độ lên chủ nghĩa xã hội ở Việt Nam",
+            "level": "pillar",
+            "summary": "Bỏ qua chế độ TBCN một cách biện chứng cùng 8 đặc trưng và 8 phương hướng của Cương lĩnh 2011.",
+            "relatedSectionId": "c3-3.1",
+            "children": [
+              {
+                "id": "sys-c3-p3-a1",
+                "label": "Nội dung 'bỏ qua chế độ tư bản chủ nghĩa'",
+                "level": "argument",
+                "summary": "Bỏ qua địa vị thống trị của QHSX và KTTT tư bản chủ nghĩa nhưng kế thừa thành tựu KHCN và quản lý.",
+                "relatedSectionId": "c3-3.1",
+                "children": [
+                  {
+                    "id": "sys-c3-p3-a1-e1",
+                    "label": "Xuất phát điểm thuộc địa nửa phong kiến và sự lựa chọn từ Cương lĩnh năm 1930",
+                    "level": "evidence",
+                    "relatedSectionId": "c3-3.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c3-p3-a2",
+                "label": "8 đặc trưng và 8 phương hướng xây dựng CNXH",
+                "level": "argument",
+                "summary": "Phát triển từ 6 đặc trưng (Cương lĩnh 1991) lên 8 đặc trưng (Cương lĩnh 2011).",
+                "relatedSectionId": "c3-3.2",
+                "children": [
+                  {
+                    "id": "sys-c3-p3-a2-e1",
+                    "label": "Cương lĩnh bổ sung, phát triển năm 2011: 'Dân giàu, nước mạnh, dân chủ, công bằng, văn minh'",
+                    "level": "evidence",
+                    "relatedSectionId": "c3-3.2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "coreFlow": [
+        {
+          "stage": "origin",
+          "stageLabel": "1. Điều kiện ra đời",
+          "title": "Mâu thuẫn LLSX – QHSX và cách mạng vô sản",
+          "points": [
+            "Kinh tế: LLSX xã hội hóa mâu thuẫn với QHSX tư nhân TBCN.",
+            "Chính trị - XH: Giai cấp công nhân trưởng thành, lãnh đạo cách mạng giành chính quyền.",
+            "Thời kỳ quá độ là bước chuyển tiếp tất yếu để kiến tạo cơ sở của xã hội mới."
+          ]
+        },
+        {
+          "stage": "essence",
+          "stageLabel": "2. Bản chất CNXH",
+          "title": "Giai đoạn đầu của hình thái KT-XH cộng sản chủ nghĩa",
+          "points": [
+            "Giải phóng con người toàn diện, xóa bỏ áp bức bóc lột.",
+            "Xã hội do nhân dân lao động làm chủ.",
+            "Nền kinh tế phát triển cao dựa trên công hữu TLSX chủ yếu."
+          ],
+          "highlight": "6 đặc trưng bản chất của CNXH theo chủ nghĩa Mác - Lênin."
+        },
+        {
+          "stage": "characteristics",
+          "stageLabel": "3. Đặc điểm quá độ",
+          "title": "Đan xen và đấu tranh giữa cái cũ và cái mới",
+          "points": [
+            "Kinh tế nhiều thành phần tồn tại khách quan.",
+            "Chính trị: thiết lập chuyên chính vô sản, đấu tranh giai cấp hình thức mới.",
+            "Văn hóa - xã hội: đan xen tư tưởng cũ - mới, thu hẹp dần bất bình đẳng."
+          ]
+        },
+        {
+          "stage": "role",
+          "stageLabel": "4. Ý nghĩa con đường",
+          "title": "Phân biệt quá độ trực tiếp và quá độ gián tiếp",
+          "points": [
+            "Quá độ trực tiếp: từ các nước tư bản phát triển cao.",
+            "Quá độ gián tiếp: từ nước tiền tư bản/trung bình đi lên CNXH.",
+            "Tạo tiền đề vật chất - kỹ thuật và văn hóa cho giai đoạn cao CNCS."
+          ]
+        },
+        {
+          "stage": "vietnam",
+          "stageLabel": "5. Thực tiễn Việt Nam",
+          "title": "Quá độ bỏ qua chế độ TBCN, 8 đặc trưng và 8 phương hướng",
+          "points": [
+            "Bỏ qua địa vị thống trị của QHSX và KTTT TBCN, kế thừa KHCN và quản lý hiện đại.",
+            "Phát triển từ 6 đặc trưng (1991) lên 8 đặc trưng (Cương lĩnh 2011).",
+            "Triển khai đồng bộ 8 phương hướng xây dựng CNXH gắn với Đổi mới."
+          ],
+          "highlight": "Mục tiêu tổng quát: Dân giàu, nước mạnh, dân chủ, công bằng, văn minh."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "m-c3-1",
+          "year": "1930",
+          "event": "Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam xác định con đường cách mạng Việt Nam",
+          "author": "Đảng Cộng sản Việt Nam (Nguyễn Ái Quốc soạn thảo)",
+          "work": "Cương lĩnh chính trị đầu tiên (1930)",
+          "significance": "Khẳng định làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản — bỏ qua giai đoạn phát triển TBCN.",
+          "sourceRef": "CHUONG III - CNXH VA THOI KY QUA DO LEN CNXH O VN.pdf"
+        },
+        {
+          "id": "m-c3-2",
+          "year": "1986",
+          "event": "Đại hội VI của Đảng khởi xướng công cuộc Đổi mới toàn diện",
+          "author": "Đảng Cộng sản Việt Nam",
+          "work": "Văn kiện Đại hội VI (1986)",
+          "significance": "Chuyển đổi tư duy kinh tế, thừa nhận nền kinh tế nhiều thành phần vận động theo cơ chế thị trường định hướng XHCN.",
+          "sourceRef": "NỘI DUNG ÔN TẬP MÔN CHỦ NGHĨA XÃ HỘI KHOA HỌC.pdf"
+        },
+        {
+          "id": "m-c3-3",
+          "year": "1991",
+          "event": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH (Cương lĩnh 1991)",
+          "author": "Đảng Cộng sản Việt Nam",
+          "work": "Cương lĩnh 1991 (Đại hội VII)",
+          "significance": "Xác định mô hình CNXH ở Việt Nam với 6 đặc trưng cơ bản đầu tiên.",
+          "sourceRef": "CHUONG III - CNXH VA THOI KY QUA DO LEN CNXH O VN.pdf"
+        },
+        {
+          "id": "m-c3-4",
+          "year": "2011",
+          "event": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH (bổ sung, phát triển năm 2011)",
+          "author": "Đảng Cộng sản Việt Nam",
+          "work": "Cương lĩnh 2011 (Đại hội XI)",
+          "significance": "Hoàn thiện mô hình CNXH ở Việt Nam với 8 đặc trưng và 8 phương hướng cơ bản.",
+          "sourceRef": "CHUONG III - CNXH VA THOI KY QUA DO LEN CNXH O VN.pdf; NỘI DUNG ÔN TẬP MÔN CHỦ NGHĨA XÃ HỘI KHOA HỌC.pdf"
+        },
+        {
+          "id": "m-c3-5",
+          "year": "2016",
+          "event": "Tổng kết 30 năm Đổi mới đi lên CNXH ở Việt Nam (Đại hội XII)",
+          "author": "Đảng Cộng sản Việt Nam",
+          "significance": "Khẳng định nhận thức ngày càng sáng tỏ về con đường quá độ bỏ qua chế độ TBCN và nền kinh tế thị trường định hướng XHCN.",
+          "sourceRef": "CHUONG III - CNXH VA THOI KY QUA DO LEN CNXH O VN.pdf"
+        }
+      ],
+      "cheatSheet": {
+        "coreThesis": "CNXH là giai đoạn đầu của hình thái KT-XH cộng sản chủ nghĩa; thời kỳ quá độ là tất yếu khách quan với sự đan xen cũ - mới; Việt Nam thực hiện quá độ gián tiếp bỏ qua chế độ TBCN theo 8 đặc trưng và 8 phương hướng.",
+        "mustMemorizeKeywords": [
+          "4 góc độ tiếp cận CNXH",
+          "6 đặc trưng CNXH (Mác-Lênin)",
+          "Quá độ trực tiếp vs Gián tiếp",
+          "Bỏ qua địa vị thống trị QHSX & KTTT TBCN",
+          "8 đặc trưng & 8 phương hướng (Cương lĩnh 2011)"
+        ],
+        "coreDefinitions": [
+          {
+            "term": "Thời kỳ quá độ lên CNXH",
+            "brief": "Thời kỳ cải biến cách mạng sâu sắc, triệt để trên mọi lĩnh vực từ xã hội cũ sang CNXH."
+          },
+          {
+            "term": "Quá độ bỏ qua chế độ TBCN",
+            "brief": "Bỏ qua sự thống trị của QHSX và KTTT TBCN, nhưng tiếp thu thành tựu KHCN và quản lý hiện đại của nhân loại."
+          },
+          {
+            "term": "Đặc trưng bao trùm (Cương lĩnh 2011)",
+            "brief": "Dân giàu, nước mạnh, dân chủ, công bằng, văn minh."
+          }
+        ],
+        "quickBullets": [
+          "Điều kiện kinh tế ra đời CNXH: LLSX xã hội hóa mâu thuẫn với QHSX tư nhân TBCN.",
+          "Đặc điểm kinh tế thời kỳ quá độ: tồn tại nền kinh tế nhiều thành phần.",
+          "Cương lĩnh 1991 có 6 đặc trưng; Cương lĩnh 2011 bổ sung thành 8 đặc trưng và 8 phương hướng.",
+          "Không có giai đoạn quá độ tự phát; bắt buộc phải qua cải biến cách mạng dưới sự lãnh đạo của Đảng."
+        ],
+        "examFocus": [
+          "Phân biệt 6 đặc trưng CNXH (chung của Mác-Lênin) với 8 đặc trưng CNXH ở Việt Nam (Cương lĩnh 2011).",
+          "Hiểu đúng ý nghĩa 'bỏ qua chế độ TBCN': KHÔNG phải bỏ qua toàn bộ thành tựu kinh tế - kỹ thuật.",
+          "Nhớ 4 lý do tất yếu của thời kỳ quá độ lên CNXH."
+        ]
+      }
+    },
+    {
+      "chapterId": "chuong-4",
+      "chapterNumber": 4,
+      "roman": "IV",
+      "title": "Dân chủ xã hội chủ nghĩa và Nhà nước xã hội chủ nghĩa",
+      "logicTree": {
+        "id": "sys-c4-root",
+        "label": "Chương IV: Dân chủ XHCN và Nhà nước XHCN",
+        "level": "chapter",
+        "summary": "Lý luận về dân chủ, dân chủ XHCN, nhà nước XHCN và thực tiễn xây dựng Nhà nước pháp quyền XHCN ở Việt Nam.",
+        "children": [
+          {
+            "id": "sys-c4-p1",
+            "label": "1. Dân chủ và dân chủ xã hội chủ nghĩa",
+            "level": "pillar",
+            "summary": "Từ khái niệm 3 phương diện đến bản chất ưu việt của nền dân chủ XHCN.",
+            "relatedSectionId": "c4-1.1",
+            "children": [
+              {
+                "id": "sys-c4-p1-a1",
+                "label": "Quan niệm dân chủ và tiến trình 3 nền dân chủ",
+                "level": "argument",
+                "summary": "Dân chủ chủ nô → Dân chủ tư sản → Dân chủ XHCN (phong kiến không có nền dân chủ).",
+                "relatedSectionId": "c4-1.1",
+                "children": [
+                  {
+                    "id": "sys-c4-p1-a1-e1",
+                    "label": "Ph. Ăngghen gọi hình thức tự quản công xã thị tộc là 'dân chủ nguyên thủy'",
+                    "level": "evidence",
+                    "relatedSectionId": "c4-1.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c4-p1-a2",
+                "label": "Quá trình ra đời và bản chất 3 mặt của dân chủ XHCN",
+                "level": "argument",
+                "summary": "Phôi thai từ Công xã Pari 1871, xác lập năm 1917; bản chất chính trị, kinh tế và văn hóa - tư tưởng.",
+                "relatedSectionId": "c4-1.2",
+                "children": [
+                  {
+                    "id": "sys-c4-p1-a2-e1",
+                    "label": "V.I. Lênin: dân chủ vô sản 'gấp triệu lần dân chủ tư sản'",
+                    "level": "evidence",
+                    "relatedSectionId": "c4-1.2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sys-c4-p2",
+            "label": "2. Nhà nước xã hội chủ nghĩa",
+            "level": "pillar",
+            "summary": "Nhà nước kiểu mới mang bản chất giai cấp công nhân, gắn kết hữu cơ với dân chủ XHCN.",
+            "relatedSectionId": "c4-2.1",
+            "children": [
+              {
+                "id": "sys-c4-p2-a1",
+                "label": "Sự ra đời, bản chất ('nửa nhà nước') và 2 nhóm chức năng",
+                "level": "argument",
+                "summary": "Chức năng tổ chức - xây dựng là chủ yếu bên cạnh chức năng trấn áp kẻ chống phá.",
+                "relatedSectionId": "c4-2.1",
+                "children": [
+                  {
+                    "id": "sys-c4-p2-a1-e1",
+                    "label": "Nhà nước Xô-viết sau Cách mạng Tháng Mười Nga (1917) là Nhà nước XHCN đầu tiên",
+                    "level": "evidence",
+                    "relatedSectionId": "c4-2.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c4-p2-a2",
+                "label": "Mối quan hệ biện chứng giữa dân chủ XHCN và Nhà nước XHCN",
+                "level": "argument",
+                "summary": "Dân chủ là nền tảng; Nhà nước là công cụ thực thi và bảo vệ quyền làm chủ.",
+                "relatedSectionId": "c4-2.2",
+                "children": [
+                  {
+                    "id": "sys-c4-p2-a2-e1",
+                    "label": "Nhân dân bầu chọn, giám sát đại biểu; Nhà nước thể chế hóa thành pháp luật",
+                    "level": "evidence",
+                    "relatedSectionId": "c4-2.2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sys-c4-p3",
+            "label": "3. Dân chủ XHCN và Nhà nước pháp quyền XHCN Việt Nam",
+            "level": "pillar",
+            "summary": "Hình thức dân chủ trực tiếp/gián tiếp và 6 đặc điểm Nhà nước pháp quyền XHCN Việt Nam.",
+            "relatedSectionId": "c4-3.1",
+            "children": [
+              {
+                "id": "sys-c4-p3-a1",
+                "label": "Dân chủ XHCN Việt Nam: lịch sử từ 1945 và hai hình thức thực thi",
+                "level": "argument",
+                "summary": "Kết hợp dân chủ trực tiếp và dân chủ gián tiếp trên tư tưởng 'lấy dân làm gốc'.",
+                "relatedSectionId": "c4-3.1",
+                "children": [
+                  {
+                    "id": "sys-c4-p3-a1-e1",
+                    "label": "Cách mạng Tháng Tám (2/9/1945) và Tổng tuyển cử đầu tiên năm 1946",
+                    "level": "evidence",
+                    "relatedSectionId": "c4-3.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c4-p3-a2",
+                "label": "6 đặc điểm Nhà nước pháp quyền XHCN & giải pháp hoàn thiện",
+                "level": "argument",
+                "summary": "Quyền lực thống nhất có phân công, phối hợp, kiểm soát; cải cách hành chính và chống tham nhũng.",
+                "relatedSectionId": "c4-3.2",
+                "children": [
+                  {
+                    "id": "sys-c4-p3-a2-e1",
+                    "label": "Cương lĩnh năm 2011 khẳng định Nhà nước pháp quyền XHCN của dân, do dân, vì dân",
+                    "level": "evidence",
+                    "relatedSectionId": "c4-3.2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "coreFlow": [
+        {
+          "stage": "origin",
+          "stageLabel": "1. Nguồn gốc & Tiến trình",
+          "title": "Từ Hy Lạp cổ đại đến nền dân chủ XHCN",
+          "points": [
+            "Khái niệm gốc Hy Lạp 'demos - kratos': quyền lực thuộc về nhân dân.",
+            "Lịch sử trải qua 3 nền dân chủ: chủ nô → tư sản → xã hội chủ nghĩa.",
+            "Công xã Pari (1871) đặt phôi thai, CMT10 Nga (1917) xác lập dân chủ và nhà nước XHCN."
+          ]
+        },
+        {
+          "stage": "essence",
+          "stageLabel": "2. Bản chất cốt lõi",
+          "title": "Quyền lực đại đa số nhân dân và nhà nước kiểu mới",
+          "points": [
+            "Dân chủ XHCN: Đảng Cộng sản lãnh đạo, công hữu TLSX, hệ tư tưởng Mác - Lênin.",
+            "Nhà nước XHCN: 'nửa nhà nước', mang bản chất GCCN và tính nhân dân rộng rãi.",
+            "Hồ Chí Minh: dân là chủ, Chính phủ là đầy tớ trung thành của nhân dân."
+          ],
+          "highlight": "Dân chủ vô sản gấp triệu lần dân chủ tư sản (V.I. Lênin)."
+        },
+        {
+          "stage": "characteristics",
+          "stageLabel": "3. Chức năng & Đặc điểm",
+          "title": "Tổ chức xây dựng là chủ yếu & quan hệ biện chứng",
+          "points": [
+            "Nhà nước XHCN coi trọng chức năng tổ chức, xây dựng hơn trấn áp.",
+            "Dân chủ là nền tảng của Nhà nước; Nhà nước là công cụ thực thi dân chủ.",
+            "Thể hiện ở cả hình thức dân chủ trực tiếp và dân chủ gián tiếp."
+          ]
+        },
+        {
+          "stage": "role",
+          "stageLabel": "4. Mô hình pháp quyền",
+          "title": "6 đặc điểm Nhà nước pháp quyền XHCN Việt Nam",
+          "points": [
+            "Thượng tôn Hiến pháp và pháp luật, tôn trọng quyền con người.",
+            "Quyền lực nhà nước THỐNG NHẤT nhưng có phân công, phối hợp và kiểm soát.",
+            "Đặt dưới sự lãnh đạo của Đảng Cộng sản Việt Nam."
+          ]
+        },
+        {
+          "stage": "vietnam",
+          "stageLabel": "5. Thực tiễn Việt Nam",
+          "title": "Phát huy dân chủ và xây dựng Nhà nước từ 1945 đến nay",
+          "points": [
+            "Hình thành từ Cách mạng Tháng Tám 1945 và Tổng tuyển cử 1946.",
+            "Từ Đổi mới 1986: dân chủ vừa là mục tiêu vừa là động lực phát triển.",
+            "Cải cách hành chính - tư pháp, phòng chống tham nhũng, mở rộng giám sát phản biện."
+          ],
+          "highlight": "Phương châm: Dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "m-c4-1",
+          "year": "1871",
+          "event": "Công xã Pari ra đời",
+          "significance": "Bước phôi thai của nền dân chủ XHCN và hình thái nhà nước kiểu mới của giai cấp công nhân.",
+          "sourceRef": "CHUONG IV - DAN CHU XHCN VA NHA NUOC XHCN.pptx.pdf"
+        },
+        {
+          "id": "m-c4-2",
+          "year": "1917",
+          "event": "Cách mạng Tháng Mười Nga thành công, thành lập Nhà nước Xô-viết",
+          "author": "V.I. Lênin",
+          "significance": "Xác lập chính thức nền dân chủ xã hội chủ nghĩa và Nhà nước XHCN đầu tiên trên thế giới.",
+          "sourceRef": "CHUONG IV - DAN CHU XHCN VA NHA NUOC XHCN.pptx.pdf; NỘI DUNG ÔN TẬP MÔN CHỦ NGHĨA XÃ HỘI KHOA HỌC.pdf"
+        },
+        {
+          "id": "m-c4-3",
+          "year": "2/9/1945",
+          "event": "Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa",
+          "author": "Hồ Chí Minh",
+          "significance": "Xác lập chế độ dân chủ nhân dân đầu tiên ở Đông Nam Á, chuyển người dân từ thân phận nô lệ thành người làm chủ.",
+          "sourceRef": "CHUONG IV - DAN CHU XHCN VA NHA NUOC XHCN.pptx.pdf; NỘI DUNG ÔN TẬP MÔN CHỦ NGHĨA XÃ HỘI KHOA HỌC.pdf"
+        },
+        {
+          "id": "m-c4-4",
+          "year": "1946",
+          "event": "Tổng tuyển cử đầu tiên bầu Quốc hội nước Việt Nam Dân chủ Cộng hòa",
+          "author": "Hồ Chí Minh",
+          "significance": "Hiện thực hóa quyền bầu cử và ứng cử phổ thông, khẳng định quyền làm chủ của toàn thể quốc dân.",
+          "sourceRef": "CNXHKH _ tailieu.pdf"
+        },
+        {
+          "id": "m-c4-5",
+          "year": "1975 & 1986",
+          "event": "Thống nhất đất nước (1975) và khởi xướng công cuộc Đổi mới tại Đại hội VI (1986)",
+          "author": "Đảng Cộng sản Việt Nam",
+          "significance": "Mở ra giai đoạn xây dựng nền dân chủ XHCN trên cả nước và từng bước hoàn thiện Nhà nước pháp quyền XHCN.",
+          "sourceRef": "CHUONG IV - DAN CHU XHCN VA NHA NUOC XHCN.pptx.pdf"
+        },
+        {
+          "id": "m-c4-6",
+          "year": "2011",
+          "event": "Cương lĩnh bổ sung, phát triển năm 2011 xác lập đặc trưng Nhà nước pháp quyền XHCN",
+          "author": "Đảng Cộng sản Việt Nam",
+          "work": "Cương lĩnh 2011",
+          "significance": "Khẳng định mô hình Nhà nước pháp quyền XHCN của nhân dân, do nhân dân, vì nhân dân do Đảng lãnh đạo.",
+          "sourceRef": "CHUONG IV - DAN CHU XHCN VA NHA NUOC XHCN.pptx.pdf"
+        }
+      ],
+      "cheatSheet": {
+        "coreThesis": "Dân chủ XHCN là nền dân chủ của đại đa số nhân dân lao động; Nhà nước XHCN là công cụ thực thi quyền làm chủ ấy; tại Việt Nam, hệ thống chính trị hướng tới hoàn thiện Nhà nước pháp quyền XHCN thống nhất quyền lực và thượng tôn pháp luật.",
+        "mustMemorizeKeywords": [
+          "3 phương diện của dân chủ",
+          "3 nền dân chủ (chủ nô, tư sản, XHCN)",
+          "Nhà nước 'nửa nhà nước'",
+          "Chức năng tổ chức - xây dựng (chủ yếu)",
+          "Quyền lực thống nhất có phân công, phối hợp, kiểm soát"
+        ],
+        "coreDefinitions": [
+          {
+            "term": "Dân chủ",
+            "brief": "Quyền lực thuộc về nhân dân; là hình thái nhà nước và nguyên tắc tổ chức, quản lý xã hội."
+          },
+          {
+            "term": "Chức năng chủ yếu của Nhà nước XHCN",
+            "brief": "Chức năng tổ chức, xây dựng xã hội mới (kinh tế, văn hóa, xã hội) bên cạnh chức năng trấn áp."
+          },
+          {
+            "term": "Nhà nước pháp quyền XHCN Việt Nam",
+            "brief": "Thượng tôn Hiến pháp và pháp luật; quyền lực thống nhất có phân công, phối hợp và kiểm soát giữa lập pháp, hành pháp, tư pháp."
+          }
+        ],
+        "quickBullets": [
+          "Chế độ phong kiến KHÔNG có nền dân chủ (quân chủ chuyên chế).",
+          "Phôi thai dân chủ XHCN: Công xã Pari (1871); ra đời chính thức: CMT10 Nga (1917).",
+          "Dân chủ XHCN là nền tảng của Nhà nước XHCN; Nhà nước XHCN là công cụ thực thi dân chủ.",
+          "6 đặc điểm Nhà nước pháp quyền XHCN Việt Nam: thượng tôn pháp luật, quyền lực thống nhất, ĐCSVN lãnh đạo, tôn trọng quyền con người, tập trung dân chủ."
+        ],
+        "examFocus": [
+          "Phân biệt 'tam quyền phân lập' tư sản vs 'quyền lực thống nhất có phân công, phối hợp, kiểm soát' ở Việt Nam.",
+          "Nhớ câu nói của V.I. Lênin về dân chủ vô sản ('gấp triệu lần dân chủ tư sản') và Nhà nước XHCN ('nửa nhà nước').",
+          "Dân chủ trực tiếp vs dân chủ gián tiếp ở Việt Nam."
+        ]
+      }
+    },
+    {
+      "chapterId": "chuong-5",
+      "chapterNumber": 5,
+      "roman": "V",
+      "title": "Cơ cấu xã hội - giai cấp và liên minh giai cấp, tầng lớp trong TKQĐ lên CNXH",
+      "logicTree": {
+        "id": "sys-c5-root",
+        "label": "Chương V: Cơ cấu XH-GC và Liên minh giai cấp, tầng lớp",
+        "level": "chapter",
+        "summary": "Vị trí trung tâm của cơ cấu xã hội - giai cấp, quy luật biến đổi và vai trò liên minh công - nông - trí thức.",
+        "children": [
+          {
+            "id": "sys-c5-p1",
+            "label": "1. Cơ cấu xã hội - giai cấp trong TKQĐ lên CNXH",
+            "level": "pillar",
+            "summary": "Giữ vị trí hàng đầu trong cơ cấu xã hội và biến đổi theo 3 quy luật gắn với cơ cấu kinh tế.",
+            "relatedSectionId": "c5-1.1",
+            "children": [
+              {
+                "id": "sys-c5-p1-a1",
+                "label": "Khái niệm & vị trí quan trọng hàng đầu",
+                "level": "argument",
+                "summary": "Chi phối các cơ cấu xã hội khác do gắn trực tiếp với quyền sở hữu TLSX, nhà nước và phân phối.",
+                "relatedSectionId": "c5-1.1",
+                "children": [
+                  {
+                    "id": "sys-c5-p1-a1-e1",
+                    "label": "Làm căn cứ hoạch định chính sách kinh tế - xã hội của Đảng và Nhà nước",
+                    "level": "evidence",
+                    "relatedSectionId": "c5-1.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c5-p1-a2",
+                "label": "3 quy luật biến đổi trong thời kỳ quá độ",
+                "level": "argument",
+                "summary": "Bị quy định bởi cơ cấu kinh tế; đa dạng tầng lớp mới; vừa đấu tranh vừa liên minh.",
+                "relatedSectionId": "c5-1.2",
+                "children": [
+                  {
+                    "id": "sys-c5-p1-a2-e1",
+                    "label": "Kinh tế nhiều thành phần làm xuất hiện tầng lớp doanh nhân, tiểu chủ, trung lưu",
+                    "level": "evidence",
+                    "relatedSectionId": "c5-1.2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sys-c5-p2",
+            "label": "2. Tính tất yếu của liên minh giai cấp, tầng lớp",
+            "level": "pillar",
+            "summary": "Đáp ứng đòi hỏi chính trị giữ chính quyền và đòi hỏi kinh tế gắn kết công - nông - khoa học.",
+            "relatedSectionId": "c5-2.1",
+            "children": [
+              {
+                "id": "sys-c5-p2-a1",
+                "label": "Tính tất yếu từ góc độ chính trị và kinh tế",
+                "level": "argument",
+                "summary": "Bài học thất bại ở châu Âu thế kỷ XIX do thiếu liên minh nông dân; V.I. Lênin nhấn mạnh liên minh mang tính nguyên tắc.",
+                "relatedSectionId": "c5-2.1",
+                "children": [
+                  {
+                    "id": "sys-c5-p2-a1-e1",
+                    "label": "Công xã Pari (18/3/1871) và luận điểm của V.I. Lênin về chuyên chính vô sản (1917)",
+                    "level": "evidence",
+                    "relatedSectionId": "c5-2.1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sys-c5-p3",
+            "label": "3. Cơ cấu XH-GC và liên minh ở Việt Nam hiện nay",
+            "level": "pillar",
+            "summary": "Vai trò các giai cấp tầng lớp và 3 nội dung liên minh (kinh tế, chính trị, văn hóa - xã hội).",
+            "relatedSectionId": "c5-3.1",
+            "children": [
+              {
+                "id": "sys-c5-p3-a1",
+                "label": "Vị trí công nhân, nông dân, trí thức, doanh nhân Việt Nam",
+                "level": "argument",
+                "summary": "Công nhân lãnh đạo; nông dân vị trí chiến lược; trí thức sáng tạo KHCN; doanh nhân đóng góp kinh tế.",
+                "relatedSectionId": "c5-3.1",
+                "children": [
+                  {
+                    "id": "sys-c5-p3-a1-e1",
+                    "label": "Văn kiện Hội nghị TW 6, 7 khóa X (2008) và Đại hội XI, XII (2011, 2016)",
+                    "level": "evidence",
+                    "relatedSectionId": "c5-3.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c5-p3-a2",
+                "label": "3 nội dung liên minh & 5 phương hướng tăng cường",
+                "level": "argument",
+                "summary": "Nội dung kinh tế là cơ bản, quyết định nhất; gắn CNH-HĐH với chính sách xã hội đồng bộ.",
+                "relatedSectionId": "c5-3.2",
+                "children": [
+                  {
+                    "id": "sys-c5-p3-a2-e1",
+                    "label": "Thỏa mãn lợi ích kinh tế chung là động lực gắn kết bền vững các giai cấp, tầng lớp",
+                    "level": "evidence",
+                    "relatedSectionId": "c5-3.2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "coreFlow": [
+        {
+          "stage": "origin",
+          "stageLabel": "1. Cơ sở hình thành",
+          "title": "Cơ cấu kinh tế nhiều thành phần quy định cơ cấu XH-GC",
+          "points": [
+            "Cơ cấu XH-GC tồn tại khách quan qua quan hệ sở hữu, quản lý và phân phối.",
+            "Khi cơ cấu kinh tế TKQĐ biến đổi, cơ cấu XH-GC biến đổi theo.",
+            "Bài học Công xã Pari 1871 khẳng định không thể cô lập giai cấp công nhân."
+          ]
+        },
+        {
+          "stage": "essence",
+          "stageLabel": "2. Vị trí & Bản chất",
+          "title": "Vị trí quan trọng hàng đầu chi phối toàn bộ cơ cấu xã hội",
+          "points": [
+            "Quy định trực tiếp bản chất chính trị, nhà nước và đường lối phát triển.",
+            "V.I. Lênin: chuyên chính vô sản là hình thức đặc biệt của liên minh giai cấp.",
+            "Liên minh gắn kết dựa trên lợi ích kinh tế và mục tiêu chính trị chung."
+          ],
+          "highlight": "Nội dung kinh tế là nội dung cơ bản, quyết định nhất của liên minh."
+        },
+        {
+          "stage": "characteristics",
+          "stageLabel": "3. Quy luật vận động",
+          "title": "Đa dạng hóa tầng lớp & vừa đấu tranh vừa liên minh",
+          "points": [
+            "Xuất hiện tầng lớp mới: doanh nhân, tiểu chủ, tầng lớp trung lưu.",
+            "Mối quan hệ vừa đấu tranh xóa bỏ bất bình đẳng, vừa liên minh hợp tác.",
+            "Xu hướng chung là từng bước xích lại gần nhau về lợi ích và đời sống."
+          ]
+        },
+        {
+          "stage": "role",
+          "stageLabel": "4. Vai trò liên minh",
+          "title": "Động lực giữ vững chính quyền và CNH-HĐH đất nước",
+          "points": [
+            "Chính trị: tạo nền tảng cho Mặt trận Tổ quốc và khối đại đoàn kết.",
+            "Kinh tế: kết hợp công nghiệp – nông nghiệp – khoa học công nghệ.",
+            "Văn hóa - xã hội: nâng cao dân trí, thực hiện tiến bộ và công bằng xã hội."
+          ]
+        },
+        {
+          "stage": "vietnam",
+          "stageLabel": "5. Thực tiễn Việt Nam",
+          "title": "Liên minh công - nông - trí thức & vai trò đội ngũ doanh nhân",
+          "points": [
+            "GCCN lãnh đạo thông qua ĐCSVN; GCND giữ vị trí chiến lược nông thôn mới.",
+            "Trí thức là lực lượng sáng tạo chủ lực trong kinh tế tri thức.",
+            "Phát triển đội ngũ doanh nhân Việt Nam có năng lực và trách nhiệm xã hội."
+          ],
+          "highlight": "Đại đoàn kết toàn dân tộc trên nền tảng liên minh công - nông - trí thức."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "m-c5-1",
+          "year": "18/3/1871",
+          "event": "Khởi nghĩa Công xã Pari",
+          "author": "C. Mác và Ph. Ăngghen",
+          "significance": "Bài học lịch sử chỉ ra giai cấp công nhân thất bại nếu không thiết lập được liên minh chặt chẽ với giai cấp nông dân.",
+          "sourceRef": "CHUONG V - CO CAU XH-GC VA LIEN MINH GC, TANG LOP TRONG TKQĐ LEN CNXH.pdf"
+        },
+        {
+          "id": "m-c5-2",
+          "year": "1917",
+          "event": "V.I. Lênin tổng kết thực tiễn cách mạng Nga về liên minh công - nông",
+          "author": "V.I. Lênin",
+          "significance": "Khẳng định liên minh công - nông là vấn đề mang tính nguyên tắc bảo đảm thắng lợi của cách mạng và chuyên chính vô sản.",
+          "sourceRef": "Tuyển Tập - 150 Câu Hỏi Ngân Hàng Đề.pdf; Ngân Hàng Câu Hỏi Trắc Nghiệm 450 Câu (Năm 2024).pdf"
+        },
+        {
+          "id": "m-c5-3",
+          "year": "2008",
+          "event": "Hội nghị lần thứ sáu và thứ bảy BCHTW khóa X ban hành các nghị quyết về công nhân, nông dân - nông thôn và trí thức",
+          "author": "Đảng Cộng sản Việt Nam",
+          "work": "Văn kiện Hội nghị TW 6, 7 khóa X",
+          "significance": "Hoàn thiện chủ trương xây dựng từng lực lượng nòng cốt của khối liên minh trong thời kỳ đẩy mạnh CNH-HĐH.",
+          "sourceRef": "CHUONG V - CO CAU XH-GC VA LIEN MINH GC, TANG LOP TRONG TKQĐ LEN CNXH.pdf"
+        },
+        {
+          "id": "m-c5-4",
+          "year": "2011 & 2016",
+          "event": "Cương lĩnh 2011 và Văn kiện Đại hội XII khẳng định tăng cường khối liên minh và xây dựng đội ngũ doanh nhân",
+          "author": "Đảng Cộng sản Việt Nam",
+          "work": "Cương lĩnh 2011; Văn kiện Đại hội XII",
+          "significance": "Định vị vai trò chiến lược của liên minh công - nông - trí thức cùng sự đồng hành của đội ngũ doanh nhân.",
+          "sourceRef": "CHUONG V - CO CAU XH-GC VA LIEN MINH GC, TANG LOP TRONG TKQĐ LEN CNXH.pdf"
+        }
+      ],
+      "cheatSheet": {
+        "coreThesis": "Cơ cấu XH-GC là cơ cấu trung tâm chi phối mọi cơ cấu xã hội khác; sự biến đổi của nó do cơ cấu kinh tế quy định và đòi hỏi tất yếu khối liên minh công - nông - trí thức với nội dung kinh tế giữ vai trò quyết định nhất.",
+        "mustMemorizeKeywords": [
+          "Vị trí quan trọng hàng đầu",
+          "Bị quy định bởi cơ cấu kinh tế",
+          "Vừa đấu tranh vừa liên minh",
+          "Nội dung kinh tế (quyết định nhất)",
+          "Công - Nông - Trí thức & Doanh nhân"
+        ],
+        "coreDefinitions": [
+          {
+            "term": "Cơ cấu xã hội - giai cấp",
+            "brief": "Hệ thống giai cấp, tầng lớp khách quan qua quan hệ sở hữu TLSX, quản lý sản xuất và địa vị chính trị - xã hội."
+          },
+          {
+            "term": "Nội dung cơ bản, quyết định nhất của liên minh",
+            "brief": "Nội dung kinh tế — gắn kết lợi ích kinh tế giữa công nghiệp, nông nghiệp và khoa học công nghệ."
+          },
+          {
+            "term": "Đội ngũ doanh nhân",
+            "brief": "Tầng lớp xã hội đặc biệt xuất hiện và lớn mạnh trong nền kinh tế thị trường định hướng XHCN ở Việt Nam."
+          }
+        ],
+        "quickBullets": [
+          "Cơ cấu XH-GC là cơ cấu quan trọng hàng đầu vì gắn với sở hữu TLSX và quyền lực nhà nước.",
+          "Mức độ liên minh phụ thuộc vào điều kiện kinh tế - xã hội của từng giai đoạn.",
+          "Đội ngũ trí thức là lực lượng lao động sáng tạo đặc biệt quan trọng trong kinh tế tri thức.",
+          "Liên minh chính trị đặt dưới sự lãnh đạo duy nhất của Đảng Cộng sản."
+        ],
+        "examFocus": [
+          "Nhớ câu hỏi kinh điển: Cơ cấu nào giữ vị trí quan trọng hàng đầu? → Cơ cấu xã hội - giai cấp.",
+          "Nội dung nào của liên minh là cơ bản, quyết định nhất? → Nội dung kinh tế.",
+          "Nguyên nhân thất bại của nhiều cuộc đấu tranh GCCN châu Âu thế kỷ XIX → thiếu liên minh với nông dân."
+        ]
+      }
+    },
+    {
+      "chapterId": "chuong-6",
+      "chapterNumber": 6,
+      "roman": "VI",
+      "title": "Vấn đề dân tộc và tôn giáo trong TKQĐ lên CNXH",
+      "logicTree": {
+        "id": "sys-c6-root",
+        "label": "Chương VI: Vấn đề dân tộc và tôn giáo trong TKQĐ lên CNXH",
+        "level": "chapter",
+        "summary": "Lý luận Mác - Lênin và đường lối, chính sách của Đảng, Nhà nước Việt Nam về dân tộc, tôn giáo và mối quan hệ giữa chúng.",
+        "children": [
+          {
+            "id": "sys-c6-p1",
+            "label": "1. Vấn đề dân tộc trong thời kỳ quá độ lên CNXH",
+            "level": "pillar",
+            "summary": "Khái niệm dân tộc theo 2 nghĩa, 2 xu hướng khách quan, Cương lĩnh dân tộc và 6 đặc điểm dân tộc Việt Nam.",
+            "relatedSectionId": "c6-1.1",
+            "children": [
+              {
+                "id": "sys-c6-p1-a1",
+                "label": "Khái niệm dân tộc (nghĩa rộng & nghĩa hẹp) và sự hình thành Đông - Tây",
+                "level": "argument",
+                "summary": "Phương Tây gắn với xác lập PTSX TBCN; phương Đông gắn với nền văn hóa và tâm lý chín muồi.",
+                "relatedSectionId": "c6-1.1",
+                "children": [
+                  {
+                    "id": "sys-c6-p1-a1-e1",
+                    "label": "Nghĩa rộng: chung phương thức sinh hoạt kinh tế là quan trọng nhất; nghĩa hẹp: ý thức tự giác tộc người",
+                    "level": "evidence",
+                    "relatedSectionId": "c6-1.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c6-p1-a2",
+                "label": "2 xu hướng khách quan và Cương lĩnh dân tộc 3 nội dung",
+                "level": "argument",
+                "summary": "Tách ra độc lập vs Liên hiệp lại; Bình đẳng – Tự quyết – Liên hiệp công nhân tất cả các dân tộc.",
+                "relatedSectionId": "c6-1.2",
+                "children": [
+                  {
+                    "id": "sys-c6-p1-a2-e1",
+                    "label": "Liên hiệp công nhân tất cả các dân tộc thống nhất giải phóng dân tộc với giải phóng giai cấp",
+                    "level": "evidence",
+                    "relatedSectionId": "c6-1.2"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c6-p1-a3",
+                "label": "6 đặc điểm dân tộc Việt Nam và chính sách dân tộc",
+                "level": "argument",
+                "summary": "54 dân tộc cư trú xen kẽ, chênh lệch dân số & trình độ phát triển, vị trí chiến lược.",
+                "relatedSectionId": "c6-1.3",
+                "children": [
+                  {
+                    "id": "sys-c6-p1-a3-e1",
+                    "label": "Nghị quyết số 24-NQ/TW (12/3/2003) về công tác dân tộc",
+                    "level": "evidence",
+                    "relatedSectionId": "c6-1.3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sys-c6-p2",
+            "label": "2. Vấn đề tôn giáo trong thời kỳ quá độ lên CNXH",
+            "level": "pillar",
+            "summary": "Bản chất, 3 nguồn gốc, 3 tính chất, 4 nguyên tắc giải quyết và chính sách tôn giáo ở Việt Nam.",
+            "relatedSectionId": "c6-2.1",
+            "children": [
+              {
+                "id": "sys-c6-p2-a1",
+                "label": "Bản chất, nguồn gốc, tính chất và phân biệt tín ngưỡng - mê tín",
+                "level": "argument",
+                "summary": "Phản ánh hư ảo hiện thực khách quan; chỉ mang tính chính trị khi xuất hiện giai cấp đối kháng.",
+                "relatedSectionId": "c6-2.1",
+                "children": [
+                  {
+                    "id": "sys-c6-p2-a1-e1",
+                    "label": "4 nguyên tắc giải quyết: tôn trọng tự do, gắn cải tạo XH, phân biệt chính trị - tư tưởng, quan điểm lịch sử cụ thể",
+                    "level": "evidence",
+                    "relatedSectionId": "c6-2.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c6-p2-a2",
+                "label": "Đặc điểm tôn giáo ở Việt Nam & chính sách của Đảng, Nhà nước",
+                "level": "argument",
+                "summary": "Đa tôn giáo chung sống hòa bình; công tác tôn giáo cốt lõi là vận động quần chúng.",
+                "relatedSectionId": "c6-2.2",
+                "children": [
+                  {
+                    "id": "sys-c6-p2-a2-e1",
+                    "label": "Nghị quyết 25-NQ/TW (2003) và Luật Tín ngưỡng, tôn giáo 02/2016/QH14 (18/11/2016)",
+                    "level": "evidence",
+                    "relatedSectionId": "c6-2.2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sys-c6-p3",
+            "label": "3. Quan hệ dân tộc và tôn giáo ở Việt Nam",
+            "level": "pillar",
+            "summary": "Đặc điểm gắn với tín ngưỡng truyền thống và định hướng giải quyết trên nền tảng cộng đồng quốc gia.",
+            "relatedSectionId": "c6-3.1",
+            "children": [
+              {
+                "id": "sys-c6-p3-a1",
+                "label": "Đặc điểm & định hướng giải quyết quan hệ dân tộc - tôn giáo",
+                "level": "argument",
+                "summary": "Gắn kết cộng đồng quốc gia thống nhất, bảo đảm tự do tín ngưỡng và đấu tranh chống lợi dụng chia rẽ.",
+                "relatedSectionId": "c6-3.2",
+                "children": [
+                  {
+                    "id": "sys-c6-p3-a1-e1",
+                    "label": "Chủ động phòng ngừa hiện tượng tôn giáo mới bị lợi dụng ở vùng dân tộc thiểu số",
+                    "level": "evidence",
+                    "relatedSectionId": "c6-3.1"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "coreFlow": [
+        {
+          "stage": "origin",
+          "stageLabel": "1. Nguồn gốc hình thành",
+          "title": "PTSX quyết định dân tộc; 3 nguồn gốc sinh ra tôn giáo",
+          "points": [
+            "Cộng đồng người phát triển từ thị tộc → bộ lạc → bộ tộc → dân tộc do PTSX quyết định.",
+            "Tôn giáo nảy sinh từ 3 nguồn gốc: tự nhiên - KT-XH, nhận thức và tâm lý.",
+            "Hai xu hướng khách quan: tách ra độc lập và liên hiệp lại giữa các dân tộc."
+          ]
+        },
+        {
+          "stage": "essence",
+          "stageLabel": "2. Bản chất & Nguyên tắc",
+          "title": "Cương lĩnh dân tộc 3 điểm & bản chất xã hội - văn hóa của tôn giáo",
+          "points": [
+            "Cương lĩnh dân tộc: Bình đẳng – Tự quyết – Liên hiệp công nhân tất cả các dân tộc.",
+            "Tôn giáo là hiện tượng xã hội - văn hóa do con người sáng tạo ra, thế giới quan duy tâm.",
+            "Phân biệt tôn giáo, tín ngưỡng và mê tín dị đoan."
+          ],
+          "highlight": "Liên hiệp công nhân tất cả các dân tộc là sợi chỉ đỏ xuyên suốt Cương lĩnh dân tộc."
+        },
+        {
+          "stage": "characteristics",
+          "stageLabel": "3. Tính chất & Quy tắc",
+          "title": "3 tính chất của tôn giáo & 4 nguyên tắc giải quyết trong TKQĐ",
+          "points": [
+            "Tính lịch sử, tính quần chúng và tính chính trị của tôn giáo.",
+            "Tôn trọng tự do tín ngưỡng và không tín ngưỡng.",
+            "Phân biệt hai mặt chính trị và tư tưởng; có quan điểm lịch sử - cụ thể."
+          ]
+        },
+        {
+          "stage": "role",
+          "stageLabel": "4. Vai trò khối đoàn kết",
+          "title": "Gắn kết giải phóng dân tộc, giải phóng giai cấp và ổn định xã hội",
+          "points": [
+            "Đoàn kết dân tộc là vấn đề chiến lược cơ bản, lâu dài của cách mạng.",
+            "Công tác tôn giáo cốt lõi là công tác vận động quần chúng.",
+            "Phát huy giá trị đạo đức, văn hóa tốt đẹp của tôn giáo trong xây dựng CNXH."
+          ]
+        },
+        {
+          "stage": "vietnam",
+          "stageLabel": "5. Thực tiễn Việt Nam",
+          "title": "54 dân tộc cư trú xen kẽ & đa tôn giáo chung sống hòa bình",
+          "points": [
+            "6 đặc điểm dân tộc VN (Kinh ~85,7%, 53 DTTS ~14,3% ở địa bàn chiến lược).",
+            "Tín ngưỡng truyền thống chi phối mạnh mẽ quan hệ dân tộc - tôn giáo.",
+            "Thực thi NQ 24, NQ 25 (2003) và Luật Tín ngưỡng, tôn giáo (2016)."
+          ],
+          "highlight": "Mọi giải pháp đặt trên nền tảng cộng đồng quốc gia - dân tộc thống nhất."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "m-c6-1",
+          "year": "1945 & 1946",
+          "event": "Nhà nước Việt Nam Dân chủ Cộng hòa xác lập quyền bình đẳng dân tộc và tự do tín ngưỡng từ những sắc lệnh, Hiến pháp đầu tiên",
+          "author": "Hồ Chí Minh",
+          "significance": "Đặt nền móng pháp lý cho chính sách đại đoàn kết 54 dân tộc và tôn trọng tự do tín ngưỡng, tôn giáo.",
+          "sourceRef": "CHUONG VI - VAN DE DAN TOC VA TON GIAO TRONG TKQĐ LEN CNXH.pdf; Ngân Hàng Câu Hỏi Trắc Nghiệm 450 Câu (Năm 2024).pdf"
+        },
+        {
+          "id": "m-c6-2",
+          "year": "12/3/2003",
+          "event": "Ban hành Nghị quyết số 24-NQ/TW (về công tác dân tộc) và Nghị quyết số 25-NQ/TW (về công tác tôn giáo)",
+          "author": "Ban Chấp hành Trung ương Đảng khóa IX",
+          "work": "Nghị quyết 24-NQ/TW & Nghị quyết 25-NQ/TW",
+          "significance": "Xác định vấn đề dân tộc là chiến lược cơ bản, lâu dài và xác lập 5 quan điểm cốt lõi về công tác tôn giáo thời kỳ mới.",
+          "sourceRef": "CHUONG VI - VAN DE DAN TOC VA TON GIAO TRONG TKQĐ LEN CNXH.pdf"
+        },
+        {
+          "id": "m-c6-3",
+          "year": "2011",
+          "event": "Cương lĩnh 2011 khẳng định chính sách bình đẳng, đoàn kết, tôn trọng và giúp nhau cùng phát triển giữa các dân tộc",
+          "author": "Đảng Cộng sản Việt Nam",
+          "work": "Cương lĩnh bổ sung, phát triển năm 2011",
+          "significance": "Nâng tầm quan hệ dân tộc trở thành một trong 8 đặc trưng của CNXH ở Việt Nam.",
+          "sourceRef": "CHUONG VI - VAN DE DAN TOC VA TON GIAO TRONG TKQĐ LEN CNXH.pdf"
+        },
+        {
+          "id": "m-c6-4",
+          "year": "18/11/2016",
+          "event": "Quốc hội khóa XIV thông qua Luật Tín ngưỡng, tôn giáo (Luật số 02/2016/QH14)",
+          "author": "Quốc hội nước CHXHCN Việt Nam",
+          "work": "Luật Tín ngưỡng, tôn giáo năm 2016",
+          "significance": "Thể chế hóa quyền tự do tín ngưỡng, tôn giáo và quản lý nhà nước đối với hoạt động tôn giáo bằng luật.",
+          "sourceRef": "CHUONG VI - VAN DE DAN TOC VA TON GIAO TRONG TKQĐ LEN CNXH.pdf"
+        }
+      ],
+      "cheatSheet": {
+        "coreThesis": "Vấn đề dân tộc gắn với hai xu hướng khách quan và Cương lĩnh dân tộc 3 nguyên tắc; vấn đề tôn giáo đòi hỏi tôn trọng tự do tín ngưỡng gắn với phân biệt mặt tư tưởng và mặt chính trị; tại Việt Nam mọi giải pháp đặt trong cộng đồng quốc gia thống nhất.",
+        "mustMemorizeKeywords": [
+          "Nghĩa rộng (5 đặc trưng) vs Nghĩa hẹp (3 tiêu chí)",
+          "Cương lĩnh dân tộc (Bình đẳng, Tự quyết, Liên hiệp công nhân)",
+          "3 nguồn gốc & 3 tính chất tôn giáo",
+          "4 nguyên tắc giải quyết tôn giáo",
+          "Công tác vận động quần chúng"
+        ],
+        "coreDefinitions": [
+          {
+            "term": "Đặc trưng quan trọng nhất (dân tộc nghĩa rộng)",
+            "brief": "Có chung một phương thức sinh hoạt kinh tế."
+          },
+          {
+            "term": "Tiêu chí quan trọng nhất (tộc người nghĩa hẹp)",
+            "brief": "Ý thức tự giác tộc người."
+          },
+          {
+            "term": "Nội dung cốt lõi của công tác tôn giáo",
+            "brief": "Công tác vận động quần chúng."
+          }
+        ],
+        "quickBullets": [
+          "Ở phương Tây, dân tộc xuất hiện khi PTSX TBCN thay thế PTSX phong kiến; ở phương Đông, hình thành trên cơ sở văn hóa - tâm lý chín muồi.",
+          "Việt Nam có 54 dân tộc cư trú xen kẽ, dân tộc Kinh chiếm ~85,7%, 53 DTTS chiếm ~14,3%.",
+          "Tính chính trị của tôn giáo chỉ xuất hiện khi xã hội có phân chia giai cấp.",
+          "Nghị quyết 24 (dân tộc) và Nghị quyết 25 (tôn giáo) ban hành ngày 12/3/2003."
+        ],
+        "examFocus": [
+          "Phân biệt câu hỏi về dân tộc nghĩa rộng (kinh tế chung) vs dân tộc nghĩa hẹp (ý thức tự giác tộc người).",
+          "Thuộc 3 nguyên tắc Cương lĩnh dân tộc và vị trí liên kết của 'Liên hiệp công nhân tất cả các dân tộc'.",
+          "Phân biệt tín ngưỡng truyền thống vs tôn giáo vs mê tín dị đoan."
+        ]
+      }
+    },
+    {
+      "chapterId": "chuong-7",
+      "chapterNumber": 7,
+      "roman": "VII",
+      "title": "Vấn đề gia đình trong thời kỳ quá độ lên CNXH",
+      "logicTree": {
+        "id": "sys-c7-root",
+        "label": "Chương VII: Vấn đề gia đình trong TKQĐ lên CNXH",
+        "level": "chapter",
+        "summary": "Khái niệm, vị trí, 4 chức năng, 4 cơ sở xây dựng và xu hướng biến đổi gia đình Việt Nam hiện nay.",
+        "children": [
+          {
+            "id": "sys-c7-p1",
+            "label": "1. Khái niệm, vị trí và 4 chức năng của gia đình",
+            "level": "pillar",
+            "summary": "Tế bào của xã hội dựa trên hôn nhân và huyết thống, thực hiện 4 chức năng thiết yếu.",
+            "relatedSectionId": "c7-1.1",
+            "children": [
+              {
+                "id": "sys-c7-p1-a1",
+                "label": "Khái niệm & 3 vị trí: tế bào, tổ ấm, cầu nối",
+                "level": "argument",
+                "summary": "Hôn nhân là nền tảng pháp lý; huyết thống là yếu tố gắn kết tự nhiên mạnh nhất.",
+                "relatedSectionId": "c7-1.2",
+                "children": [
+                  {
+                    "id": "sys-c7-p1-a1-e1",
+                    "label": "Hồ Chí Minh: 'Nhiều gia đình cộng lại mới thành xã hội... Hạt nhân của xã hội là gia đình'",
+                    "level": "evidence",
+                    "relatedSectionId": "c7-1.2"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c7-p1-a2",
+                "label": "4 chức năng cơ bản của gia đình",
+                "level": "argument",
+                "summary": "Tái sản xuất con người (đặc thù); nuôi dưỡng giáo dục; kinh tế tiêu dùng; tâm sinh lý - tình cảm (thường xuyên).",
+                "relatedSectionId": "c7-1.3",
+                "children": [
+                  {
+                    "id": "sys-c7-p1-a2-e1",
+                    "label": "Ph. Ăngghen: sản xuất tư liệu sinh hoạt và sản xuất ra chính bản thân con người",
+                    "level": "evidence",
+                    "relatedSectionId": "c7-1.3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sys-c7-p2",
+            "label": "2. Cơ sở xây dựng gia đình trong TKQĐ lên CNXH",
+            "level": "pillar",
+            "summary": "4 cơ sở đồng bộ từ kinh tế, chính trị, văn hóa đến chế độ hôn nhân tiến bộ.",
+            "relatedSectionId": "c7-2.1",
+            "children": [
+              {
+                "id": "sys-c7-p2-a1",
+                "label": "Cơ sở kinh tế - xã hội, chính trị - xã hội và văn hóa",
+                "level": "argument",
+                "summary": "Xóa bỏ tư hữu TLSX để giải phóng phụ nữ; nhà nước bảo vệ bằng luật; văn hóa mới xóa hủ tục.",
+                "relatedSectionId": "c7-2.1",
+                "children": [
+                  {
+                    "id": "sys-c7-p2-a1-e1",
+                    "label": "Luật Hôn nhân và Gia đình số 52/2014/QH13 (19/6/2014)",
+                    "level": "evidence",
+                    "relatedSectionId": "c7-2.2"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c7-p2-a2",
+                "label": "Chế độ hôn nhân tiến bộ (3 trụ cột)",
+                "level": "argument",
+                "summary": "Tự nguyện trên cơ sở tình yêu; một vợ một chồng - bình đẳng; bảo đảm về pháp lý.",
+                "relatedSectionId": "c7-2.4",
+                "children": [
+                  {
+                    "id": "sys-c7-p2-a2-e1",
+                    "label": "Ph. Ăngghen: chỉ hôn nhân dựa trên tình yêu được duy trì mới hợp đạo đức",
+                    "level": "evidence",
+                    "relatedSectionId": "c7-2.4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sys-c7-p3",
+            "label": "3. Xây dựng gia đình Việt Nam trong thời kỳ quá độ",
+            "level": "pillar",
+            "summary": "Nhận diện 3 chiều biến đổi và triển khai 4 phương hướng xây dựng gia đình văn hóa.",
+            "relatedSectionId": "c7-3.1",
+            "children": [
+              {
+                "id": "sys-c7-p3-a1",
+                "label": "Biến đổi quy mô, chức năng và quan hệ gia đình Việt Nam",
+                "level": "argument",
+                "summary": "Thu nhỏ thành gia đình hạt nhân; chuyển sang kinh tế hàng hóa; tăng vai trò tình cảm.",
+                "relatedSectionId": "c7-3.1",
+                "children": [
+                  {
+                    "id": "sys-c7-p3-a1-e1",
+                    "label": "Tổng điều tra dân số 1/4/2019: 96,2 triệu dân và biến đổi cơ cấu hộ gia đình",
+                    "level": "evidence",
+                    "relatedSectionId": "c7-3.1"
+                  }
+                ]
+              },
+              {
+                "id": "sys-c7-p3-a2",
+                "label": "4 phương hướng cơ bản xây dựng gia đình Việt Nam",
+                "level": "argument",
+                "summary": "Lãnh đạo của Đảng; phát triển kinh tế hộ; kết hợp truyền thống - hiện đại; phong trào gia đình văn hóa.",
+                "relatedSectionId": "c7-3.2",
+                "children": [
+                  {
+                    "id": "sys-c7-p3-a2-e1",
+                    "label": "Chỉ thị 06-CT/TW (24/6/2021) và Chiến lược phát triển gia đình đến năm 2030 (QĐ 2238/QĐ-TTg)",
+                    "level": "evidence",
+                    "relatedSectionId": "c7-3.2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "coreFlow": [
+        {
+          "stage": "origin",
+          "stageLabel": "1. Cơ sở hình thành",
+          "title": "Hôn nhân, huyết thống và 4 cơ sở trong TKQĐ",
+          "points": [
+            "Hình thành chủ yếu từ quan hệ hôn nhân và quan hệ huyết thống.",
+            "Trong TKQĐ, xây dựng trên 4 cơ sở: KT-XH, CT-XH, văn hóa, hôn nhân tiến bộ.",
+            "Xóa bỏ tư hữu TLSX là điều kiện kinh tế để giải phóng phụ nữ."
+          ]
+        },
+        {
+          "stage": "essence",
+          "stageLabel": "2. Vị trí cốt lõi",
+          "title": "Tế bào của xã hội, tổ ấm cá nhân và cầu nối cộng đồng",
+          "points": [
+            "Tế bào quyết định sự tồn tại và tái tạo nguồn nhân lực của xã hội.",
+            "Tổ ấm mang lại hạnh phúc, cân bằng đời sống tinh thần.",
+            "Hôn nhân tiến bộ bảo đảm tự nguyện, một vợ một chồng, bình đẳng và pháp lý."
+          ],
+          "highlight": "Gia đình tốt thì xã hội mới tốt (Hồ Chí Minh)."
+        },
+        {
+          "stage": "characteristics",
+          "stageLabel": "3. Chức năng cơ bản",
+          "title": "4 chức năng thiết yếu gắn với đời sống gia đình",
+          "points": [
+            "Tái sản xuất ra con người: chức năng đặc thù không thể thay thế.",
+            "Nuôi dưỡng, giáo dục và phát triển nhân cách thế hệ trẻ.",
+            "Kinh tế - tiêu dùng và thỏa mãn nhu cầu tâm sinh lý (thường xuyên)."
+          ]
+        },
+        {
+          "stage": "role",
+          "stageLabel": "4. Xu hướng biến đổi",
+          "title": "Từ truyền thống nhiều thế hệ sang gia đình hạt nhân",
+          "points": [
+            "Quy mô thu nhỏ, chuyển sang mô hình gia đình hạt nhân 2 thế hệ.",
+            "Chuyển kinh tế tự cấp sang kinh tế hàng hóa và đầu tư giáo dục.",
+            "Độ bền vững ngày càng phụ thuộc vào tâm lý, tình cảm và bình đẳng."
+          ]
+        },
+        {
+          "stage": "vietnam",
+          "stageLabel": "5. Thực tiễn Việt Nam",
+          "title": "Xây dựng gia đình no ấm, tiến bộ, hạnh phúc, văn minh",
+          "points": [
+            "Hoàn thiện Luật Hôn nhân và Gia đình (2014) và Chiến lược đến năm 2030.",
+            "Kế thừa truyền thống hiếu nghĩa, kết hợp giá trị bình đẳng, dân chủ hiện đại.",
+            "Lan tỏa phong trào Gia đình văn hóa và kỷ niệm Ngày Gia đình Việt Nam (28/6)."
+          ],
+          "highlight": "Ngày Gia đình Việt Nam: 28/6 hằng năm; Chiến lược đến năm 2030 (QĐ 2238/QĐ-TTg)."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "m-c7-1",
+          "year": "28/6/2001",
+          "event": "Chính phủ chọn ngày 28/6 hằng năm làm Ngày Gia đình Việt Nam",
+          "significance": "Khẳng định vị trí tế bào xã hội của gia đình và đề cao trách nhiệm chăm lo xây dựng gia đình Việt Nam.",
+          "sourceRef": "Ngân Hàng Câu Hỏi Trắc Nghiệm 450 Câu (Năm 2024).pdf"
+        },
+        {
+          "id": "m-c7-2",
+          "year": "29/5/2012",
+          "event": "Thủ tướng Chính phủ ban hành Quyết định 629/QĐ-TTg phê duyệt Chiến lược phát triển gia đình Việt Nam đến năm 2020, tầm nhìn 2030",
+          "author": "Thủ tướng Chính phủ",
+          "work": "Quyết định 629/QĐ-TTg",
+          "significance": "Đặt khung chiến lược quốc gia đầu tiên dài hạn về xây dựng gia đình Việt Nam trong thời kỳ CNH-HĐH.",
+          "sourceRef": "CHUONG VII - VAN DE GIA DINH TRONG TKQĐ LEN CNXH.pdf"
+        },
+        {
+          "id": "m-c7-3",
+          "year": "19/6/2014",
+          "event": "Quốc hội thông qua Luật Hôn nhân và Gia đình số 52/2014/QH13",
+          "author": "Quốc hội nước CHXHCN Việt Nam",
+          "work": "Luật Hôn nhân và Gia đình 2014",
+          "significance": "Hoàn thiện chuẩn mực pháp lý bảo vệ hôn nhân tự nguyện, tiến bộ, bình đẳng vợ chồng và quyền lợi trẻ em.",
+          "sourceRef": "CHUONG VII - VAN DE GIA DINH TRONG TKQĐ LEN CNXH.pdf; BTL Tham Khảo-CC06 (9.5đ).pdf"
+        },
+        {
+          "id": "m-c7-4",
+          "year": "1/4/2019",
+          "event": "Tổng điều tra dân số và nhà ở cho thấy dân số Việt Nam đạt 96.208.984 người cùng xu hướng thu nhỏ quy mô hộ gia đình",
+          "significance": "Cung cấp cơ sở thực tiễn về quá trình hạt nhân hóa và chuyển biến cơ cấu nhân khẩu học gia đình Việt Nam.",
+          "sourceRef": "CHUONG VII - VAN DE GIA DINH TRONG TKQĐ LEN CNXH.pdf"
+        },
+        {
+          "id": "m-c7-5",
+          "year": "2021",
+          "event": "Ban Bí thư ban hành Chỉ thị 06-CT/TW (24/6/2021) và Chính phủ phê duyệt Quyết định 2238/QĐ-TTg (30/12/2021) về Chiến lược phát triển gia đình đến năm 2030",
+          "author": "Ban Bí thư Trung ương Đảng & Thủ tướng Chính phủ",
+          "work": "Chỉ thị 06-CT/TW; Quyết định 2238/QĐ-TTg",
+          "significance": "Xác định mục tiêu xây dựng gia đình Việt Nam no ấm, tiến bộ, hạnh phúc, văn minh trong giai đoạn mới.",
+          "sourceRef": "BTL Tham Khảo-CC06 (9.5đ).pdf"
+        }
+      ],
+      "cheatSheet": {
+        "coreThesis": "Gia đình là tế bào xã hội hình thành từ hôn nhân và huyết thống, thực hiện 4 chức năng cơ bản; trong TKQĐ gia đình được xây dựng trên 4 cơ sở và đang biến đổi theo hướng hạt nhân hóa, đề cao bình đẳng và tình cảm.",
+        "mustMemorizeKeywords": [
+          "Tế bào, tổ ấm, cầu nối",
+          "Tái sản xuất con người (đặc thù)",
+          "Tâm sinh lý - tình cảm (thường xuyên)",
+          "3 trụ cột hôn nhân tiến bộ",
+          "Gia đình hạt nhân & Ngày 28/6"
+        ],
+        "coreDefinitions": [
+          {
+            "term": "Chức năng đặc thù của gia đình",
+            "brief": "Chức năng tái sản xuất ra con người."
+          },
+          {
+            "term": "Chức năng thường xuyên của gia đình",
+            "brief": "Chức năng thỏa mãn nhu cầu tâm sinh lý, duy trì tình cảm gia đình."
+          },
+          {
+            "term": "Chế độ hôn nhân tiến bộ",
+            "brief": "Hôn nhân tự nguyện; một vợ một chồng - vợ chồng bình đẳng; được bảo đảm về pháp lý."
+          }
+        ],
+        "quickBullets": [
+          "Mối quan hệ tự nhiên, mạnh mẽ nhất gắn kết thành viên gia đình: quan hệ huyết thống.",
+          "Chế độ hôn nhân một vợ một chồng xuất hiện lần đầu trong xã hội chiếm hữu nô lệ, nhưng trước CNXH chỉ ràng buộc người phụ nữ.",
+          "Hồ Chí Minh: 'Nếu không giải phóng phụ nữ là xây dựng chủ nghĩa xã hội chỉ một nửa'.",
+          "Ngày Gia đình Việt Nam: 28/6."
+        ],
+        "examFocus": [
+          "Phân biệt câu hỏi 'chức năng đặc thù' (tái sản xuất con người) vs 'chức năng thường xuyên' (tâm sinh lý, tình cảm).",
+          "Nhớ đủ 3 nội dung của chế độ hôn nhân tiến bộ.",
+          "Độ bền vững gia đình Việt Nam hiện đại phụ thuộc nhiều vào yếu tố tâm lý, tình cảm và kinh tế."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "drive_success": false,
+  "drive_error": "Failed to download the following files:\n- source_docs\\CNXHKH",
+  "downloaded_files": [],
+  "local_files": [],
+  "inventory": [
+    {
+      "name": "2. GIÁO TRÌNH CHỦ NGHĨA XÃ HỘI KHOA HỌC (K-2021).pdf",
+      "path": "2. GIÁO TRÌNH CHỦ NGHĨA XÃ HỘI KHOA HỌC (K-2021).pdf",
+      "size": 29655248,
+      "origin": "root"
+    },
+    {
+      "name": "BK.SP1035 - CÁCH THỨC ĐÁNH GIÁ MÔN CNXHKH - HK261.pdf",
+      "path": "BK.SP1035 - CÁCH THỨC ĐÁNH GIÁ MÔN CNXHKH - HK261.pdf",
+      "size": 196014,
+      "origin": "root"
+    },
+    {
+      "name": "CNXHKH _ tailieu.pdf",
+      "path": "CNXHKH _ tailieu.pdf",
+      "size": 354703,
+      "origin": "root"
+    },
+    {
+      "name": "DCMH.SP1035_Scientific Socialism.pdf",
+      "path": "DCMH.SP1035_Scientific Socialism.pdf",
+      "size": 662507,
+      "origin": "root"
+    },
+    {
+      "name": "NỘI DUNG ÔN TẬP MÔN CHỦ NGHĨA XÃ HỘI KHOA HỌC.pdf",
+      "path": "NỘI DUNG ÔN TẬP MÔN CHỦ NGHĨA XÃ HỘI KHOA HỌC.pdf",
+      "size": 1008770,
+      "origin": "root"
+    },
+    {
+      "name": "BTL Chủ Nghĩa Xã Hội Khoa Học - Nhóm 08 - L02 - (8.5đ).docx",
+      "path": "source_docs\\SP1035 - CNXHKH\\Bài Tập Lớn\\BTL Chủ Nghĩa Xã Hội Khoa Học - Nhóm 08 - L02 - (8.5đ).docx",
+      "size": 1039084,
+      "origin": "source_docs"
+    },
+    {
+      "name": "BTL Chủ Nghĩa Xã Hội Khoa Học - Nhóm 08 - L02 - (8.5đ).pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Bài Tập Lớn\\BTL Chủ Nghĩa Xã Hội Khoa Học - Nhóm 08 - L02 - (8.5đ).pdf",
+      "size": 1743164,
+      "origin": "source_docs"
+    },
+    {
+      "name": "BTL Tham Khảo-CC06 (9.5đ).pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Bài Tập Lớn\\BTL Tham Khảo\\BTL Tham Khảo-CC06 (9.5đ).pdf",
+      "size": 701211,
+      "origin": "source_docs"
+    },
+    {
+      "name": "BTL Tham Khảo-DL04.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Bài Tập Lớn\\BTL Tham Khảo\\BTL Tham Khảo-DL04.pdf",
+      "size": 1148657,
+      "origin": "source_docs"
+    },
+    {
+      "name": "Bài KTTN Số 1 (LMS).docx",
+      "path": "source_docs\\SP1035 - CNXHKH\\Trắc Nghiệm + Ôn Tập\\Bài KTTN Số 1 (LMS).docx",
+      "size": 54891,
+      "origin": "source_docs"
+    },
+    {
+      "name": "Bài KTTN Số 2 (LMS).docx",
+      "path": "source_docs\\SP1035 - CNXHKH\\Trắc Nghiệm + Ôn Tập\\Bài KTTN Số 2 (LMS).docx",
+      "size": 63714,
+      "origin": "source_docs"
+    },
+    {
+      "name": "Bài KTTN Số 3 (LMS).docx",
+      "path": "source_docs\\SP1035 - CNXHKH\\Trắc Nghiệm + Ôn Tập\\Bài KTTN Số 3 (LMS).docx",
+      "size": 69174,
+      "origin": "source_docs"
+    },
+    {
+      "name": "Bài Kiểm Tra Giới Thiệu Môn Học.docx",
+      "path": "source_docs\\SP1035 - CNXHKH\\Trắc Nghiệm + Ôn Tập\\Bài Kiểm Tra Giới Thiệu Môn Học.docx",
+      "size": 1330675,
+      "origin": "source_docs"
+    },
+    {
+      "name": "CHU DE 1 - SMLS GCCN.docx",
+      "path": "source_docs\\SP1035 - CNXHKH\\Bài Tập Lớn\\Chủ Đề BTL\\CHU DE 1 - SMLS GCCN.docx",
+      "size": 95469,
+      "origin": "source_docs"
+    },
+    {
+      "name": "CHU DE 2 - DAN CHU.docx",
+      "path": "source_docs\\SP1035 - CNXHKH\\Bài Tập Lớn\\Chủ Đề BTL\\CHU DE 2 - DAN CHU.docx",
+      "size": 91052,
+      "origin": "source_docs"
+    },
+    {
+      "name": "CHU DE 3 - NHA NUOC.docx",
+      "path": "source_docs\\SP1035 - CNXHKH\\Bài Tập Lớn\\Chủ Đề BTL\\CHU DE 3 - NHA NUOC.docx",
+      "size": 91260,
+      "origin": "source_docs"
+    },
+    {
+      "name": "CHUONG I - NHAP MON CNXHKH.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Slide Bài Giảng (Thầy Re)\\CHUONG I - NHAP MON CNXHKH.pdf",
+      "size": 5870144,
+      "origin": "source_docs",
+      "duplicate_in_root": "CHUONG I - NHAP MON CNXHKH.pdf"
+    },
+    {
+      "name": "CHUONG II - SMLS CUA GCCN.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Slide Bài Giảng (Thầy Re)\\CHUONG II - SMLS CUA GCCN.pdf",
+      "size": 6193139,
+      "origin": "source_docs",
+      "duplicate_in_root": "CHUONG II - SMLS CUA GCCN.pdf"
+    },
+    {
+      "name": "CHUONG III - CNXH VA THOI KY QUA DO LEN CNXH O VN.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Slide Bài Giảng (Thầy Re)\\CHUONG III - CNXH VA THOI KY QUA DO LEN CNXH O VN.pdf",
+      "size": 6595610,
+      "origin": "source_docs",
+      "duplicate_in_root": "CHUONG III - CNXH VA THOI KY QUA DO LEN CNXH O VN.pdf"
+    },
+    {
+      "name": "CHUONG IV - DAN CHU XHCN VA NHA NUOC XHCN.pptx.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Slide Bài Giảng (Thầy Re)\\CHUONG IV - DAN CHU XHCN VA NHA NUOC XHCN.pptx.pdf",
+      "size": 31985096,
+      "origin": "source_docs",
+      "duplicate_in_root": "CHUONG IV - DAN CHU XHCN VA NHA NUOC XHCN.pptx.pdf"
+    },
+    {
+      "name": "CHUONG V - CO CAU XH-GC VA LIEN MINH GC, TANG LOP TRONG TKQĐ LEN CNXH.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Slide Bài Giảng (Thầy Re)\\CHUONG V - CO CAU XH-GC VA LIEN MINH GC, TANG LOP TRONG TKQĐ LEN CNXH.pdf",
+      "size": 6366925,
+      "origin": "source_docs",
+      "duplicate_in_root": "CHUONG V - CO CAU XH-GC VA LIEN MINH GC, TANG LOP TRONG TKQĐ LEN CNXH.pdf"
+    },
+    {
+      "name": "CHUONG VI - VAN DE DAN TOC VA TON GIAO TRONG TKQĐ LEN CNXH.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Slide Bài Giảng (Thầy Re)\\CHUONG VI - VAN DE DAN TOC VA TON GIAO TRONG TKQĐ LEN CNXH.pdf",
+      "size": 7329309,
+      "origin": "source_docs",
+      "duplicate_in_root": "CHUONG VI - VAN DE DAN TOC VA TON GIAO TRONG TKQĐ LEN CNXH.pdf"
+    },
+    {
+      "name": "CHUONG VII - VAN DE GIA DINH TRONG TKQĐ LEN CNXH.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Slide Bài Giảng (Thầy Re)\\CHUONG VII - VAN DE GIA DINH TRONG TKQĐ LEN CNXH.pdf",
+      "size": 5942569,
+      "origin": "source_docs",
+      "duplicate_in_root": "CHUONG VII - VAN DE GIA DINH TRONG TKQĐ LEN CNXH.pdf"
+    },
+    {
+      "name": "GIÁO TRÌNH CHỦ NGHĨA XÃ HỘI KHOA HỌC (K-2021).pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Slide Bài Giảng (Thầy Re)\\GIÁO TRÌNH CHỦ NGHĨA XÃ HỘI KHOA HỌC (K-2021).pdf",
+      "size": 29655248,
+      "origin": "source_docs"
+    },
+    {
+      "name": "Kiểm Tra Theo Nhóm (Tự Luận).docx",
+      "path": "source_docs\\SP1035 - CNXHKH\\Câu Hỏi Thảo Luận\\Kiểm Tra Theo Nhóm (Tự Luận).docx",
+      "size": 29287,
+      "origin": "source_docs"
+    },
+    {
+      "name": "Lưu Ý - CNXHKH (Nên Đọc).pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Lưu Ý - CNXHKH (Nên Đọc).pdf",
+      "size": 311533,
+      "origin": "source_docs"
+    },
+    {
+      "name": "NGTK-2020.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Bài Tập Lớn\\Niên Giám Thống Kê\\NGTK-2020.pdf",
+      "size": 16587405,
+      "origin": "source_docs"
+    },
+    {
+      "name": "NGTK-2021.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Bài Tập Lớn\\Niên Giám Thống Kê\\NGTK-2021.pdf",
+      "size": 14701017,
+      "origin": "source_docs"
+    },
+    {
+      "name": "NGTK-2022.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Bài Tập Lớn\\Niên Giám Thống Kê\\NGTK-2022.pdf",
+      "size": 15673689,
+      "origin": "source_docs"
+    },
+    {
+      "name": "NGTK-2023.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Bài Tập Lớn\\Niên Giám Thống Kê\\NGTK-2023.pdf",
+      "size": 15864236,
+      "origin": "source_docs"
+    },
+    {
+      "name": "NGTK-2024.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Bài Tập Lớn\\Niên Giám Thống Kê\\NGTK-2024.pdf",
+      "size": 10547856,
+      "origin": "source_docs"
+    },
+    {
+      "name": "Ngân Hàng Câu Hỏi Trắc Nghiệm 450 Câu (Năm 2024).pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Trắc Nghiệm + Ôn Tập\\Ngân Hàng Câu Hỏi Trắc Nghiệm 450 Câu (Năm 2024).pdf",
+      "size": 2844453,
+      "origin": "source_docs"
+    },
+    {
+      "name": "SP1035_CĐR TỪNG CHƯƠNG_TRỌNG TÂM.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Slide Bài Giảng (Thầy Re)\\SP1035_CĐR TỪNG CHƯƠNG_TRỌNG TÂM.pdf",
+      "size": 162839,
+      "origin": "source_docs"
+    },
+    {
+      "name": "Tuyển Tập - 150 Câu Hỏi Ngân Hàng Đề.pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\Trắc Nghiệm + Ôn Tập\\Tuyển Tập - 150 Câu Hỏi Ngân Hàng Đề.pdf",
+      "size": 528269,
+      "origin": "source_docs"
+    },
+    {
+      "name": "ĐCMH_SP1035 (HK252).pdf",
+      "path": "source_docs\\SP1035 - CNXHKH\\ĐCMH_SP1035 (HK252).pdf",
+      "size": 621305,
+      "origin": "source_docs"
+    }
+  ]
+}
