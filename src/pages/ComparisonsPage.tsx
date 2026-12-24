@@ -139,7 +139,18 @@ export function ComparisonsPage({ params, onNavigate }: ComparisonsPageProps) {
         />
       ) : (
         <div className="space-y-6">
-          {filteredMatrices.map((mat) => (
+          {filteredMatrices.map((mat) => {
+            const expectedValueCount = mat.rows[0]?.values.length ?? 0;
+            const includesCriterionHeader =
+              expectedValueCount > 0 && mat.columns.length === expectedValueCount + 1;
+            const criterionHeader = includesCriterionHeader
+              ? mat.columns[0]
+              : 'Tiêu chí so sánh';
+            const valueColumns = includesCriterionHeader
+              ? mat.columns.slice(1)
+              : mat.columns;
+
+            return (
             <article
               key={mat.id}
               className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900/70"
@@ -184,9 +195,11 @@ export function ComparisonsPage({ params, onNavigate }: ComparisonsPageProps) {
                         scope="col"
                         className="sticky left-0 z-10 w-48 border-r border-slate-200 bg-slate-50 px-4 py-3 text-xs font-bold tracking-wide text-slate-600 uppercase dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
                       >
-                        Tiêu chí so sánh
+                        {searchQuery.trim()
+                          ? highlightMatches(criterionHeader, searchQuery, 'search')
+                          : criterionHeader}
                       </th>
-                      {mat.columns.map((col, idx) => (
+                      {valueColumns.map((col, idx) => (
                         <th
                           key={idx}
                           scope="col"
@@ -253,7 +266,8 @@ export function ComparisonsPage({ params, onNavigate }: ComparisonsPageProps) {
                 </div>
               )}
             </article>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

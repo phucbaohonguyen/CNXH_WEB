@@ -135,8 +135,30 @@ async function run() {
     await page.goto(`${BASE_URL}#/so-sanh`, { waitUntil: 'networkidle' });
     const tableCount = await page.locator('table').count();
     assert(tableCount >= 9, `Expected >=9 comparison matrices, got ${tableCount}`);
+    const tableIssues = await page.evaluate(() => {
+      const issues = [];
+      const tables = Array.from(document.querySelectorAll('table'));
+      tables.forEach((table, tIdx) => {
+        const thCount = table.querySelectorAll('thead th').length;
+        const rows = Array.from(table.querySelectorAll('tbody tr'));
+        rows.forEach((row, rIdx) => {
+          const cells = Array.from(row.querySelectorAll('th, td'));
+          if (cells.length !== thCount) {
+            issues.push(`Table ${tIdx + 1} row ${rIdx + 1}: ${cells.length} cells != ${thCount} headers`);
+          }
+          const tds = Array.from(row.querySelectorAll('td'));
+          tds.forEach((td, cIdx) => {
+            if (!td.textContent || !td.textContent.trim()) {
+              issues.push(`Table ${tIdx + 1} row ${rIdx + 1} col ${cIdx + 1}: empty td`);
+            }
+          });
+        });
+      });
+      return issues;
+    });
+    assert(tableIssues.length === 0, `Comparison table alignment issues:\n${tableIssues.join('\n')}`);
     await checkNoOverflow(page, 'desktop-comparisons');
-    console.log(`✓ Comparisons page verified (${tableCount} matrices)`);
+    console.log(`✓ Comparisons page verified (${tableCount} matrices, all columns aligned & non-empty)`);
 
     // 4. Concept Map (graph.json)
     await page.goto(`${BASE_URL}#/so-do`, { waitUntil: 'networkidle' });
