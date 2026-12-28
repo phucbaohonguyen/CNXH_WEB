@@ -1,10 +1,12 @@
 import rawComparisons from '../data/comparisons.json';
+import rawFinalExams from '../data/finalExams.json';
 import rawGraph from '../data/graph.json';
 import rawQuizzes from '../data/quizzes.json';
 import rawSystematization from '../data/systematization.json';
 import rawTheory from '../data/theory.json';
 import type {
   ComparisonData,
+  FinalExamsData,
   GraphData,
   LogicTreeNode,
   QuizData,
@@ -79,12 +81,25 @@ function safeParseComparisons(raw: unknown): ComparisonData {
   }
 }
 
+function safeParseFinalExams(raw: unknown): FinalExamsData {
+  try {
+    const obj = raw as Partial<FinalExamsData>;
+    return {
+      generatedAt: typeof obj?.generatedAt === 'string' ? obj.generatedAt : '',
+      exams: Array.isArray(obj?.exams) ? obj.exams : [],
+    };
+  } catch {
+    return { generatedAt: '', exams: [] };
+  }
+}
+
 export const theoryData: TheoryData = safeParseTheory(rawTheory);
 export const systematizationData: SystematizationData =
   safeParseSystematization(rawSystematization);
 export const quizData: QuizData = safeParseQuizzes(rawQuizzes);
 export const graphData: GraphData = safeParseGraph(rawGraph);
 export const comparisonData: ComparisonData = safeParseComparisons(rawComparisons);
+export const finalExamsData: FinalExamsData = safeParseFinalExams(rawFinalExams);
 
 export interface FlashcardItem {
   id: string;

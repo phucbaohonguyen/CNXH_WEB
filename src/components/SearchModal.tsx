@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookOpen,
   CheckSquare,
+  FileCheck2,
   GitCompare,
   Layers,
   Search,
@@ -11,6 +12,7 @@ import {
 import type { LogicTreeNode } from '../types/study';
 import {
   comparisonData,
+  finalExamsData,
   quizData,
   systematizationData,
   theoryData,
@@ -25,7 +27,7 @@ interface SearchModalProps {
 
 interface SearchHit {
   id: string;
-  group: 'systematization' | 'theory' | 'comparisons' | 'quiz';
+  group: 'systematization' | 'theory' | 'comparisons' | 'finalExams' | 'quiz';
   title: string;
   snippet: string;
   badge: string;
@@ -79,6 +81,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
         systematization: [] as SearchHit[],
         theory: [] as SearchHit[],
         comparisons: [] as SearchHit[],
+        finalExams: [] as SearchHit[],
         quiz: [] as SearchHit[],
       };
     }
@@ -202,6 +205,33 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
       }
     }
 
+    const finalExamHits: SearchHit[] = [];
+    for (const exam of finalExamsData.exams) {
+      for (const question of exam.questions) {
+        const hay = [
+          exam.code,
+          exam.title,
+          question.question,
+          question.options.A,
+          question.options.B,
+          question.options.C,
+          question.options.D,
+          question.explanation,
+          ...(question.keywords ?? []),
+        ].join(' ');
+        if (matchesVietnamese(hay, q)) {
+          finalExamHits.push({
+            id: `final-${question.id}`,
+            group: 'finalExams',
+            title: question.question,
+            snippet: question.explanation,
+            badge: `Đề CK ${exam.code} · Câu ${question.number}`,
+            hash: `#/de-thi-ck/${encodeURIComponent(exam.id)}?q=${question.number}`,
+          });
+        }
+      }
+    }
+
     const quizHits: SearchHit[] = [];
     for (const question of quizData.questions) {
       const hay = [
@@ -229,6 +259,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
       systematization: sysHits.slice(0, 8),
       theory: theoryHits.slice(0, 8),
       comparisons: compHits.slice(0, 6),
+      finalExams: finalExamHits.slice(0, 8),
       quiz: quizHits.slice(0, 8),
     };
   }, [query]);
@@ -237,6 +268,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
     results.systematization.length +
     results.theory.length +
     results.comparisons.length +
+    results.finalExams.length +
     results.quiz.length;
 
   const handleSelect = (hash: string) => {
@@ -273,6 +305,12 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
       label: 'Bảng so sánh',
       icon: GitCompare,
       items: results.comparisons,
+    },
+    {
+      key: 'finalExams',
+      label: 'Đề thi cuối kỳ (CK)',
+      icon: FileCheck2,
+      items: results.finalExams,
     },
     {
       key: 'quiz',

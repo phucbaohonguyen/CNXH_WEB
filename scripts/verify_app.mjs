@@ -242,6 +242,41 @@ async function run() {
     assert(resultText.includes('Chương'), 'Exam result chapter breakdown missing');
     console.log('✓ Exam Mode (timer, grid, flag, submit, breakdown) verified');
 
+    // 6b. Final Exams (Đề thi CK) — 4 authentic papers, instant detailed explanations, timed mode
+    await page.goto(`${BASE_URL}#/de-thi-ck`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('text=Đề thi cuối kỳ (CK)');
+    const feOverview = await page.locator('body').innerText();
+    for (const code of ['1714', '2218', '2115', '2214']) {
+      assert(feOverview.includes(`Mã đề ${code}`), `Missing final exam Mã đề ${code}`);
+    }
+    await checkNoOverflow(page, 'desktop-final-exams');
+
+    // Open Mã đề 1714, click option C on Q1 -> verify immediate detailed explanation renders
+    await page.goto(`${BASE_URL}#/de-thi-ck/de-ck-1714`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('#fe-q-1');
+    await page.locator('#fe-q-1 button').filter({ hasText: 'trực tiếp và gián tiếp' }).first().click();
+    await page.waitForSelector('#fe-q-1 >> text=Giải thích chi tiết');
+    const feExp1 = await page.locator('#fe-q-1').innerText();
+    assert(feExp1.includes('Đáp án đúng: C'), 'Final exam Q1 did not show Đáp án đúng: C');
+    assert(feExp1.includes('quá độ trực tiếp') && feExp1.includes('quá độ gián tiếp'), 'Final exam Q1 explanation missing content');
+
+    // Toggle "Tất cả 40 câu" and verify all 40 questions render + inline explanation on Q2
+    await page.getByRole('button', { name: 'Tất cả 40 câu' }).click();
+    const feArticleCount = await page.locator('article[id^="fe-q-"]').count();
+    assert(feArticleCount === 40, `Expected 40 questions in full view, got ${feArticleCount}`);
+    await page.locator('#fe-q-2 button').filter({ hasText: 'đấu tranh giai cấp' }).first().click();
+    await page.waitForSelector('#fe-q-2 >> text=Giải thích chi tiết');
+
+    // Timed 50-minute simulation on Mã đề 2218
+    await page.goto(`${BASE_URL}#/de-thi-ck/de-ck-2218?mode=timed`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('text=50:');
+    await page.locator('#fe-q-1 button').filter({ hasText: 'Tăng trưởng và phát triển kinh tế nhanh' }).first().click();
+    await page.getByRole('button', { name: 'Nộp bài' }).click();
+    await page.locator('dialog[open]').getByRole('button', { name: 'Nộp bài' }).click();
+    await page.waitForSelector('text=Kết quả bài thi cuối kỳ');
+    await page.waitForSelector('#fe-q-1 >> text=Giải thích chi tiết');
+    console.log('✓ Final Exams (4 papers, 40-q view, instant explanations, timed 50m mode) verified');
+
     // 7. Flashcards
     await page.goto(`${BASE_URL}#/the-ghi-nho`, { waitUntil: 'networkidle' });
     await page.keyboard.press('Space');
@@ -288,7 +323,9 @@ async function run() {
       persistedNote === 'Ghi chú kiểm thử Chương 1 - CNXHKH',
       `Chapter note did not persist: ${persistedNote}`
     );
-    console.log('✓ Theme & localStorage persistence across reload verified');
+    await page.goto(`${BASE_URL}#/de-thi-ck/de-ck-1714`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('#fe-q-1 >> text=Giải thích chi tiết');
+    console.log('✓ Theme, chapter note & Final Exam localStorage persistence across reload verified');
 
     // 10. JSON Export & Import (valid round-trip + malformed JSON rejection)
     await page.goto(`${BASE_URL}#/`, { waitUntil: 'networkidle' });
@@ -327,6 +364,8 @@ async function run() {
       '#/so-sanh',
       '#/so-do',
       '#/trac-nghiem',
+      '#/de-thi-ck',
+      '#/de-thi-ck/de-ck-1714',
       '#/the-ghi-nho',
     ];
     for (const r of mobileRoutes) {

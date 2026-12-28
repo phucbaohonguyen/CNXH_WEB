@@ -3,6 +3,7 @@ import {
   BookOpen,
   CheckSquare,
   Compass,
+  FileCheck2,
   GitCompare,
   GraduationCap,
   Layers,
@@ -33,6 +34,7 @@ const NAV_ITEMS: {
   { page: 'comparisons', label: 'So sánh', hash: '#/so-sanh', icon: GitCompare },
   { page: 'concept-map', label: 'Sơ đồ', hash: '#/so-do', icon: Compass },
   { page: 'quiz', label: 'Trắc nghiệm', hash: '#/trac-nghiem', icon: CheckSquare },
+  { page: 'final-exams', label: 'Đề thi CK', hash: '#/de-thi-ck', icon: FileCheck2 },
   { page: 'flashcards', label: 'Thẻ ghi nhớ', hash: '#/the-ghi-nho', icon: Layers },
 ];
 

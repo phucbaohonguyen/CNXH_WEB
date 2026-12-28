@@ -7,6 +7,7 @@ import { StudyStateProvider, useStudyState } from './hooks/useStudyState';
 import { ComparisonsPage } from './pages/ComparisonsPage';
 import { ConceptMapPage } from './pages/ConceptMapPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { FinalExamsPage } from './pages/FinalExamsPage';
 import { FlashcardsPage } from './pages/FlashcardsPage';
 import { QuizPage } from './pages/QuizPage';
 import { TheoryPage } from './pages/TheoryPage';
@@ -63,6 +64,13 @@ function AppShell() {
         )}
         {route.page === 'quiz' && (
           <QuizPage params={route.params} onNavigate={navigate} />
+        )}
+        {route.page === 'final-exams' && (
+          <FinalExamsPage
+            examId={route.examId}
+            params={route.params}
+            onNavigate={navigate}
+          />
         )}
         {route.page === 'flashcards' && (
           <FlashcardsPage params={route.params} onNavigate={navigate} />

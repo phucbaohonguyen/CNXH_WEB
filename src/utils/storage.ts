@@ -2,6 +2,7 @@ import type {
   AnsweredQuestionRecord,
   ExamAttempt,
   ExamChapterBreakdown,
+  FinalExamAttempt,
   FlashcardProgress,
   FlashcardStatus,
   OptionKey,
@@ -47,6 +48,8 @@ export function getDefaultStudyState(): StudyProgressState {
     flaggedIds: [],
     examHistory: [],
     flashcards: {},
+    finalExamAnswers: {},
+    finalExamHistory: [],
     lastVisited: undefined,
   };
 }
@@ -151,6 +154,41 @@ function validateFlashcardProgress(raw: unknown): FlashcardProgress | null {
   };
 }
 
+function validateFinalExamAttempt(raw: unknown): FinalExamAttempt | null {
+  if (!isPlainObject(raw)) return null;
+  if (
+    typeof raw.id !== 'string' ||
+    typeof raw.examId !== 'string' ||
+    typeof raw.examCode !== 'string' ||
+    typeof raw.examTitle !== 'string' ||
+    typeof raw.createdAt !== 'string' ||
+    typeof raw.totalQuestions !== 'number' ||
+    !Number.isFinite(raw.totalQuestions) ||
+    typeof raw.correctCount !== 'number' ||
+    !Number.isFinite(raw.correctCount) ||
+    typeof raw.score10 !== 'number' ||
+    !Number.isFinite(raw.score10) ||
+    typeof raw.durationSeconds !== 'number' ||
+    !Number.isFinite(raw.durationSeconds) ||
+    typeof raw.timeUsedSeconds !== 'number' ||
+    !Number.isFinite(raw.timeUsedSeconds)
+  ) {
+    return null;
+  }
+  return {
+    id: raw.id,
+    examId: raw.examId,
+    examCode: raw.examCode,
+    examTitle: raw.examTitle,
+    createdAt: raw.createdAt,
+    totalQuestions: raw.totalQuestions,
+    correctCount: raw.correctCount,
+    score10: raw.score10,
+    durationSeconds: raw.durationSeconds,
+    timeUsedSeconds: raw.timeUsedSeconds,
+  };
+}
+
 /**
  * Kiểm tra chặt chẽ cấu trúc dữ liệu StudyProgressState (strict schema validation).
  */
@@ -225,6 +263,33 @@ export function validateStudyStateStrict(raw: unknown): {
     flashcards[cid] = validProg;
   }
 
+  const finalExamAnswers: Record<string, OptionKey> = {};
+  if (raw.finalExamAnswers !== undefined) {
+    if (!isPlainObject(raw.finalExamAnswers)) {
+      return { valid: false, error: 'Trường finalExamAnswers không hợp lệ.' };
+    }
+    for (const [qid, opt] of Object.entries(raw.finalExamAnswers)) {
+      if (typeof opt !== 'string' || !VALID_OPTIONS.has(opt as OptionKey)) {
+        return { valid: false, error: `Đáp án đề thi CK "${qid}" không hợp lệ.` };
+      }
+      finalExamAnswers[qid] = opt as OptionKey;
+    }
+  }
+
+  const finalExamHistory: FinalExamAttempt[] = [];
+  if (raw.finalExamHistory !== undefined) {
+    if (!Array.isArray(raw.finalExamHistory)) {
+      return { valid: false, error: 'Lịch sử thi cuối kỳ finalExamHistory không hợp lệ.' };
+    }
+    for (const att of raw.finalExamHistory) {
+      const validAtt = validateFinalExamAttempt(att);
+      if (!validAtt) {
+        return { valid: false, error: 'Một bản ghi trong finalExamHistory không đúng định dạng.' };
+      }
+      finalExamHistory.push(validAtt);
+    }
+  }
+
   if (raw.lastVisited !== undefined && typeof raw.lastVisited !== 'string') {
     return { valid: false, error: 'Trường lastVisited không hợp lệ.' };
   }
@@ -241,6 +306,8 @@ export function validateStudyStateStrict(raw: unknown): {
       flaggedIds: Array.from(new Set(raw.flaggedIds)),
       examHistory,
       flashcards,
+      finalExamAnswers,
+      finalExamHistory,
       lastVisited: raw.lastVisited,
     },
   };

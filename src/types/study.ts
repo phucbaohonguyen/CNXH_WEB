@@ -259,5 +259,59 @@ export interface StudyProgressState {
   flaggedIds: string[];
   examHistory: ExamAttempt[];
   flashcards: Record<string, FlashcardProgress>;
+  finalExamAnswers?: Record<string, OptionKey>;
+  finalExamHistory?: FinalExamAttempt[];
   lastVisited?: string;
+}
+
+export interface FinalExamQuestion {
+  id: string;
+  examId: string;
+  number: number;
+  loCode?: string;
+  points: number;
+  chapterId: string;
+  chapterNumber: number;
+  question: string;
+  options: Record<OptionKey, string>;
+  correctAnswer: OptionKey;
+  answerSource: string;
+  explanation: string;
+  keywords: string[];
+  trapHint?: string;
+  relatedTheorySectionId?: string;
+  relatedSystematizationNodeId?: string;
+}
+
+export interface FinalExamPaper {
+  id: string;
+  code: string;
+  title: string;
+  semester: string;
+  examDate: string;
+  school: string;
+  courseCode: string;
+  durationMinutes: number;
+  questionCount: number;
+  hasOfficialKey: boolean;
+  answerSourceNote: string;
+  questions: FinalExamQuestion[];
+}
+
+export interface FinalExamsData {
+  generatedAt: string;
+  exams: FinalExamPaper[];
+}
+
+export interface FinalExamAttempt {
+  id: string;
+  examId: string;
+  examCode: string;
+  examTitle: string;
+  createdAt: string;
+  totalQuestions: number;
+  correctCount: number;
+  score10: number;
+  durationSeconds: number;
+  timeUsedSeconds: number;
 }

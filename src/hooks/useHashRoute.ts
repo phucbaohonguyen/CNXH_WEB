@@ -6,11 +6,13 @@ export type AppPage =
   | 'comparisons'
   | 'concept-map'
   | 'quiz'
+  | 'final-exams'
   | 'flashcards';
 
 export interface ParsedRoute {
   page: AppPage;
   chapterId?: string;
+  examId?: string;
   params: Record<string, string>;
   rawHash: string;
 }
@@ -56,6 +58,14 @@ export function parseHashUrl(hash: string): ParsedRoute {
   }
   if (root === 'trac-nghiem') {
     return { page: 'quiz', params, rawHash: hash || '#/' };
+  }
+  if (root === 'de-thi-ck') {
+    return {
+      page: 'final-exams',
+      examId: segments[1],
+      params,
+      rawHash: hash || '#/',
+    };
   }
   if (root === 'the-ghi-nho') {
     return { page: 'flashcards', params, rawHash: hash || '#/' };

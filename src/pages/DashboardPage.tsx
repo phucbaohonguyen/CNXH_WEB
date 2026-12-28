@@ -7,6 +7,7 @@ import {
   ClipboardList,
   Compass,
   Download,
+  FileCheck2,
   Flame,
   GitCompare,
   Layers,
@@ -127,6 +128,13 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
   };
 
   const quickActions = [
+    {
+      title: 'Đề thi cuối kỳ (4 đề gốc)',
+      desc: '160 câu đề thật ĐH Bách Khoa (1714, 2218, 2115, 2214) có giải thích chi tiết',
+      icon: FileCheck2,
+      color: 'bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300',
+      hash: '#/de-thi-ck',
+    },
     {
       title: 'Thi thử tổng hợp',
       desc: 'Đề thi bấm giờ, trộn câu & đáp án, phân tích điểm theo chương',

@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type {
   ExamAttempt,
+  FinalExamAttempt,
   FlashcardStatus,
   OptionKey,
   QuizQuestion,
@@ -24,6 +25,9 @@ interface StudyStateContextValue {
   toggleFlagQuestion: (questionId: string) => void;
   removeMistake: (questionId: string) => void;
   saveExamAttempt: (attempt: ExamAttempt) => void;
+  setFinalExamAnswer: (questionId: string, selected: OptionKey) => void;
+  resetFinalExamAnswers: (examQuestionIds: string[]) => void;
+  saveFinalExamAttempt: (attempt: FinalExamAttempt) => void;
   rateFlashcard: (cardId: string, status: FlashcardStatus) => void;
   setLastVisited: (hash: string) => void;
   exportState: () => string;
@@ -168,6 +172,36 @@ export function StudyStateProvider({ children }: { children: React.ReactNode }) 
     }));
   }, []);
 
+  const setFinalExamAnswer = useCallback((questionId: string, selected: OptionKey) => {
+    setState((prev) => ({
+      ...prev,
+      finalExamAnswers: {
+        ...(prev.finalExamAnswers ?? {}),
+        [questionId]: selected,
+      },
+    }));
+  }, []);
+
+  const resetFinalExamAnswers = useCallback((examQuestionIds: string[]) => {
+    setState((prev) => {
+      const nextAnswers = { ...(prev.finalExamAnswers ?? {}) };
+      for (const qid of examQuestionIds) {
+        delete nextAnswers[qid];
+      }
+      return {
+        ...prev,
+        finalExamAnswers: nextAnswers,
+      };
+    });
+  }, []);
+
+  const saveFinalExamAttempt = useCallback((attempt: FinalExamAttempt) => {
+    setState((prev) => ({
+      ...prev,
+      finalExamHistory: [attempt, ...(prev.finalExamHistory ?? [])].slice(0, 50),
+    }));
+  }, []);
+
   const rateFlashcard = useCallback((cardId: string, status: FlashcardStatus) => {
     setState((prev) => {
       const existing = prev.flashcards[cardId];
@@ -222,6 +256,9 @@ export function StudyStateProvider({ children }: { children: React.ReactNode }) 
         toggleFlagQuestion,
         removeMistake,
         saveExamAttempt,
+        setFinalExamAnswer,
+        resetFinalExamAnswers,
+        saveFinalExamAttempt,
         rateFlashcard,
         setLastVisited,
         exportState,
