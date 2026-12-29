@@ -260,6 +260,7 @@ export interface StudyProgressState {
   examHistory: ExamAttempt[];
   flashcards: Record<string, FlashcardProgress>;
   finalExamAnswers?: Record<string, OptionKey>;
+  finalExamMistakeIds?: string[];
   finalExamHistory?: FinalExamAttempt[];
   lastVisited?: string;
 }

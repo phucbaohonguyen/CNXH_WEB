@@ -25,7 +25,15 @@ interface StudyStateContextValue {
   toggleFlagQuestion: (questionId: string) => void;
   removeMistake: (questionId: string) => void;
   saveExamAttempt: (attempt: ExamAttempt) => void;
-  setFinalExamAnswer: (questionId: string, selected: OptionKey) => void;
+  resetQuizAnswers: (questionIds: string[]) => void;
+  setFinalExamAnswer: (
+    questionId: string,
+    selected: OptionKey,
+    correctAnswer?: OptionKey
+  ) => void;
+  clearFinalExamAnswer: (questionId: string) => void;
+  recordFinalExamMistakes: (wrongIds: string[], correctIds: string[]) => void;
+  removeFinalExamMistake: (questionId: string) => void;
   resetFinalExamAnswers: (examQuestionIds: string[]) => void;
   saveFinalExamAttempt: (attempt: FinalExamAttempt) => void;
   rateFlashcard: (cardId: string, status: FlashcardStatus) => void;
@@ -172,13 +180,76 @@ export function StudyStateProvider({ children }: { children: React.ReactNode }) 
     }));
   }, []);
 
-  const setFinalExamAnswer = useCallback((questionId: string, selected: OptionKey) => {
+  const resetQuizAnswers = useCallback((questionIds: string[]) => {
+    setState((prev) => {
+      const nextAnswered = { ...prev.answeredQuestions };
+      for (const qid of questionIds) {
+        delete nextAnswered[qid];
+      }
+      return {
+        ...prev,
+        answeredQuestions: nextAnswered,
+      };
+    });
+  }, []);
+
+  const setFinalExamAnswer = useCallback(
+    (questionId: string, selected: OptionKey, correctAnswer?: OptionKey) => {
+      setState((prev) => {
+        const currentMistakes = prev.finalExamMistakeIds ?? [];
+        let nextMistakes = currentMistakes;
+        if (correctAnswer !== undefined) {
+          if (selected !== correctAnswer && !currentMistakes.includes(questionId)) {
+            nextMistakes = [...currentMistakes, questionId];
+          } else if (selected === correctAnswer && currentMistakes.includes(questionId)) {
+            nextMistakes = currentMistakes.filter((id) => id !== questionId);
+          }
+        }
+        return {
+          ...prev,
+          finalExamAnswers: {
+            ...(prev.finalExamAnswers ?? {}),
+            [questionId]: selected,
+          },
+          finalExamMistakeIds: nextMistakes,
+        };
+      });
+    },
+    []
+  );
+
+  const clearFinalExamAnswer = useCallback((questionId: string) => {
+    setState((prev) => {
+      const nextAnswers = { ...(prev.finalExamAnswers ?? {}) };
+      delete nextAnswers[questionId];
+      return {
+        ...prev,
+        finalExamAnswers: nextAnswers,
+      };
+    });
+  }, []);
+
+  const recordFinalExamMistakes = useCallback(
+    (wrongIds: string[], correctIds: string[]) => {
+      setState((prev) => {
+        const nextSet = new Set(prev.finalExamMistakeIds ?? []);
+        for (const id of correctIds) nextSet.delete(id);
+        for (const id of wrongIds) nextSet.add(id);
+        return {
+          ...prev,
+          finalExamMistakeIds: Array.from(nextSet),
+        };
+      });
+    },
+    []
+  );
+
+  const removeFinalExamMistake = useCallback((questionId: string) => {
     setState((prev) => ({
       ...prev,
-      finalExamAnswers: {
-        ...(prev.finalExamAnswers ?? {}),
-        [questionId]: selected,
-      },
+      finalExamMistakeIds: (prev.finalExamMistakeIds ?? []).filter(
+        (id) => id !== questionId
+      ),
     }));
   }, []);
 
@@ -256,7 +327,11 @@ export function StudyStateProvider({ children }: { children: React.ReactNode }) 
         toggleFlagQuestion,
         removeMistake,
         saveExamAttempt,
+        resetQuizAnswers,
         setFinalExamAnswer,
+        clearFinalExamAnswer,
+        recordFinalExamMistakes,
+        removeFinalExamMistake,
         resetFinalExamAnswers,
         saveFinalExamAttempt,
         rateFlashcard,

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -54,6 +54,7 @@ interface QuestionBlockProps {
   isFlagged: boolean;
   onSelectOption: (key: OptionKey) => void;
   onToggleFlag: () => void;
+  onRetryQuestion?: () => void;
   onNavigate: (hash: string) => void;
 }
 
@@ -65,9 +66,11 @@ function FinalExamQuestionBlock({
   isFlagged,
   onSelectOption,
   onToggleFlag,
+  onRetryQuestion,
   onNavigate,
 }: QuestionBlockProps) {
   const keywords = question.keywords ?? [];
+  const isWrong = selectedOption !== null && selectedOption !== question.correctAnswer;
 
   return (
     <article
@@ -92,19 +95,35 @@ function FinalExamQuestionBlock({
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={onToggleFlag}
-          aria-pressed={isFlagged}
-          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-            isFlagged
-              ? 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
-              : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
-          }`}
-        >
-          <Flag className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{isFlagged ? 'Đã gắn cờ' : 'Gắn cờ'}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {showFeedback && selectedOption !== null && onRetryQuestion && (
+            <button
+              type="button"
+              onClick={onRetryQuestion}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+                isWrong
+                  ? 'border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-950'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+              }`}
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Chọn lại câu này</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onToggleFlag}
+            aria-pressed={isFlagged}
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+              isFlagged
+                ? 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+            }`}
+          >
+            <Flag className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{isFlagged ? 'Đã gắn cờ' : 'Gắn cờ'}</span>
+          </button>
+        </div>
       </div>
 
       <h3 className="mt-4 text-base leading-relaxed font-bold text-slate-900 sm:text-lg dark:text-slate-100">
@@ -218,6 +237,16 @@ function FinalExamQuestionBlock({
           </div>
 
           <div className="flex flex-wrap gap-2">
+            {isWrong && onRetryQuestion && (
+              <button
+                type="button"
+                onClick={onRetryQuestion}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Chọn lại câu này</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() =>
@@ -262,26 +291,37 @@ function FinalExamRunner({
   initialMode,
   initialView,
   initialQuestionNum,
+  initialRetryWrong,
   onNavigate,
 }: {
   exam: FinalExamPaper;
   initialMode: 'practice' | 'timed';
   initialView: 'single' | 'all';
   initialQuestionNum?: number;
+  initialRetryWrong?: boolean;
   onNavigate: (hash: string) => void;
 }) {
   const {
     state,
     setFinalExamAnswer,
+    clearFinalExamAnswer,
+    recordFinalExamMistakes,
     resetFinalExamAnswers,
     saveFinalExamAttempt,
     toggleFlagQuestion,
   } = useStudyState();
 
-  const [mode, setMode] = useState<'practice' | 'timed'>(initialMode);
+  const [mode, setMode] = useState<'practice' | 'timed'>(
+    initialRetryWrong ? 'practice' : initialMode
+  );
   const [viewMode, setViewMode] = useState<'single' | 'all'>(initialView);
   const [currentIdx, setCurrentIdx] = useState(() => {
-    if (initialQuestionNum && initialQuestionNum >= 1 && initialQuestionNum <= exam.questions.length) {
+    if (
+      !initialRetryWrong &&
+      initialQuestionNum &&
+      initialQuestionNum >= 1 &&
+      initialQuestionNum <= exam.questions.length
+    ) {
       return initialQuestionNum - 1;
     }
     return 0;
@@ -289,35 +329,199 @@ function FinalExamRunner({
   const [showTrapKeywords, setShowTrapKeywords] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
 
+  // Wrong-question retry mode (practice over a subset of wrong IDs)
+  const [retryWrongIds, setRetryWrongIds] = useState<string[] | null>(null);
+
   // Timed exam state
   const [timedAnswers, setTimedAnswers] = useState<Record<string, OptionKey>>({});
   const [secondsLeft, setSecondsLeft] = useState(exam.durationMinutes * 60);
   const [timedSubmitted, setTimedSubmitted] = useState(false);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const [lastAttempt, setLastAttempt] = useState<FinalExamAttempt | null>(null);
+  const [timedReviewFilter, setTimedReviewFilter] = useState<'all' | 'wrong' | 'flagged'>('all');
+  const [retryingTimedIds, setRetryingTimedIds] = useState<string[]>([]);
+  const [retryingTimedAnswers, setRetryingTimedAnswers] = useState<Record<string, OptionKey>>({});
 
-  useEffect(() => {
-    setMode(initialMode);
-  }, [initialMode]);
+  const examIds = useMemo(() => exam.questions.map((q) => q.id), [exam.questions]);
+  const examIdsRef = useRef(examIds);
+  examIdsRef.current = examIds;
 
-  useEffect(() => {
-    if (initialQuestionNum && initialQuestionNum >= 1 && initialQuestionNum <= exam.questions.length) {
-      setCurrentIdx(initialQuestionNum - 1);
-    }
-  }, [initialQuestionNum, exam.questions.length]);
+  const initializedRef = useRef(false);
+  const prevInitialModeRef = useRef(initialMode);
+  const completionRecordedRef = useRef(false);
+  const sessionStartRef = useRef(Date.now());
+  const shouldAutoResetOnUnmountRef = useRef(false);
+  const retryIdsToResetOnUnmountRef = useRef<string[] | null>(null);
 
   const savedAnswers = state.finalExamAnswers ?? {};
+  const savedMistakeIds = state.finalExamMistakeIds ?? [];
+
+  const resetTimedSession = useCallback(() => {
+    setTimedAnswers({});
+    setSecondsLeft(exam.durationMinutes * 60);
+    setTimedSubmitted(false);
+    setLastAttempt(null);
+    setCurrentIdx(0);
+    setRetryWrongIds(null);
+    setTimedReviewFilter('all');
+    setRetryingTimedIds([]);
+    setRetryingTimedAnswers({});
+  }, [exam.durationMinutes]);
+
+  const startRetryWrong = useCallback(
+    (ids: string[]) => {
+      if (ids.length === 0) return;
+      const ordered = exam.questions.map((q) => q.id).filter((id) => ids.includes(id));
+      if (ordered.length === 0) return;
+      resetFinalExamAnswers(ordered);
+      setMode('practice');
+      setTimedSubmitted(false);
+      setTimedAnswers({});
+      setTimedReviewFilter('all');
+      setRetryingTimedIds([]);
+      setRetryingTimedAnswers({});
+      setRetryWrongIds(ordered);
+      setCurrentIdx(0);
+    },
+    [exam.questions, resetFinalExamAnswers]
+  );
+
+  // Initial mount logic: auto-reset previously completed practice paper OR enter retryWrong mode
+  useEffect(() => {
+    if (initializedRef.current) return;
+    initializedRef.current = true;
+
+    const existingAnswers = state.finalExamAnswers ?? {};
+    const existingMistakes = state.finalExamMistakeIds ?? [];
+
+    if (initialRetryWrong) {
+      const mistakeSet = new Set(existingMistakes);
+      const ids = exam.questions
+        .filter(
+          (q) =>
+            mistakeSet.has(q.id) ||
+            (existingAnswers[q.id] !== undefined &&
+              existingAnswers[q.id] !== q.correctAnswer)
+        )
+        .map((q) => q.id);
+      if (ids.length > 0) {
+        startRetryWrong(ids);
+      }
+      return;
+    }
+
+    if (initialMode === 'practice' && !initialQuestionNum) {
+      const answeredAll = exam.questions.every((q) => Boolean(existingAnswers[q.id]));
+      if (answeredAll) {
+        const wrongIds = exam.questions
+          .filter((q) => existingAnswers[q.id] !== q.correctAnswer)
+          .map((q) => q.id);
+        if (wrongIds.length > 0) {
+          recordFinalExamMistakes(wrongIds, []);
+        }
+        completionRecordedRef.current = true;
+        resetFinalExamAnswers(exam.questions.map((q) => q.id));
+        sessionStartRef.current = Date.now();
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Auto-reset completed practice paper (or fully finished retry session on blank exam) on unmount
+  useEffect(() => {
+    return () => {
+      if (shouldAutoResetOnUnmountRef.current) {
+        resetFinalExamAnswers(examIdsRef.current);
+      } else if (retryIdsToResetOnUnmountRef.current) {
+        resetFinalExamAnswers(retryIdsToResetOnUnmountRef.current);
+      }
+    };
+  }, [resetFinalExamAnswers]);
+
+  useEffect(() => {
+    if (prevInitialModeRef.current !== initialMode) {
+      prevInitialModeRef.current = initialMode;
+      if (initialMode === 'timed') {
+        resetTimedSession();
+      } else if (!initialRetryWrong) {
+        setRetryWrongIds(null);
+      }
+      setMode(initialMode);
+    }
+  }, [initialMode, initialRetryWrong, resetTimedSession]);
+
+  useEffect(() => {
+    if (
+      !retryWrongIds &&
+      initialQuestionNum &&
+      initialQuestionNum >= 1 &&
+      initialQuestionNum <= exam.questions.length
+    ) {
+      setCurrentIdx(initialQuestionNum - 1);
+    }
+  }, [initialQuestionNum, exam.questions.length, retryWrongIds]);
+
   const activeAnswers = mode === 'timed' ? timedAnswers : savedAnswers;
+
+  const timedWrongIds = useMemo(() => {
+    if (!timedSubmitted) return [];
+    return exam.questions
+      .filter((q) => timedAnswers[q.id] !== q.correctAnswer)
+      .map((q) => q.id);
+  }, [exam.questions, timedAnswers, timedSubmitted]);
+
+  const timedFlaggedCount = useMemo(() => {
+    if (!timedSubmitted) return 0;
+    return exam.questions.filter((q) => state.flaggedIds.includes(q.id)).length;
+  }, [exam.questions, state.flaggedIds, timedSubmitted]);
+
+  const displayedQuestions = useMemo(() => {
+    if (retryWrongIds !== null) {
+      const idSet = new Set(retryWrongIds);
+      return exam.questions.filter((q) => idSet.has(q.id));
+    }
+    if (mode === 'timed' && timedSubmitted) {
+      if (timedReviewFilter === 'wrong') {
+        return exam.questions.filter((q) => timedAnswers[q.id] !== q.correctAnswer);
+      }
+      if (timedReviewFilter === 'flagged') {
+        return exam.questions.filter((q) => state.flaggedIds.includes(q.id));
+      }
+    }
+    return exam.questions;
+  }, [
+    exam.questions,
+    mode,
+    retryWrongIds,
+    state.flaggedIds,
+    timedAnswers,
+    timedReviewFilter,
+    timedSubmitted,
+  ]);
+
+  useEffect(() => {
+    setCurrentIdx((prev) =>
+      displayedQuestions.length === 0
+        ? 0
+        : Math.min(prev, displayedQuestions.length - 1)
+    );
+  }, [displayedQuestions.length]);
 
   const submitTimedExam = useCallback(() => {
     setConfirmSubmitOpen(false);
     if (timedSubmitted) return;
     let correct = 0;
+    const wrongIds: string[] = [];
+    const correctIds: string[] = [];
     for (const q of exam.questions) {
       if (timedAnswers[q.id] === q.correctAnswer) {
         correct += 1;
+        correctIds.push(q.id);
+      } else {
+        wrongIds.push(q.id);
       }
     }
+    recordFinalExamMistakes(wrongIds, correctIds);
     const totalSec = exam.durationMinutes * 60;
     const usedSec = Math.max(0, totalSec - secondsLeft);
     const score10 = Number((correct * 0.25).toFixed(2));
@@ -336,7 +540,17 @@ function FinalExamRunner({
     saveFinalExamAttempt(attempt);
     setLastAttempt(attempt);
     setTimedSubmitted(true);
-  }, [exam, secondsLeft, timedAnswers, timedSubmitted, saveFinalExamAttempt]);
+    setTimedReviewFilter('all');
+    setRetryingTimedIds([]);
+    setRetryingTimedAnswers({});
+  }, [
+    exam,
+    recordFinalExamMistakes,
+    saveFinalExamAttempt,
+    secondsLeft,
+    timedAnswers,
+    timedSubmitted,
+  ]);
 
   useEffect(() => {
     if (mode !== 'timed' || timedSubmitted) return;
@@ -358,10 +572,58 @@ function FinalExamRunner({
     }
   }, [mode, timedSubmitted, secondsLeft, submitTimedExam]);
 
+  const handleSelectOption = useCallback(
+    (questionId: string, key: OptionKey) => {
+      const q = exam.questions.find((item) => item.id === questionId);
+      if (mode === 'timed') {
+        if (!timedSubmitted) {
+          setTimedAnswers((prev) => ({ ...prev, [questionId]: key }));
+        } else if (retryingTimedIds.includes(questionId)) {
+          setRetryingTimedAnswers((prev) => ({ ...prev, [questionId]: key }));
+          if (q) {
+            if (key === q.correctAnswer) {
+              recordFinalExamMistakes([], [questionId]);
+            } else {
+              recordFinalExamMistakes([questionId], []);
+            }
+          }
+        }
+      } else {
+        setFinalExamAnswer(questionId, key, q?.correctAnswer);
+      }
+    },
+    [
+      exam.questions,
+      mode,
+      recordFinalExamMistakes,
+      retryingTimedIds,
+      setFinalExamAnswer,
+      timedSubmitted,
+    ]
+  );
+
+  const handleRetrySingleQuestion = useCallback(
+    (questionId: string) => {
+      if (mode === 'timed' && timedSubmitted) {
+        setRetryingTimedIds((prev) =>
+          prev.includes(questionId) ? prev : [...prev, questionId]
+        );
+        setRetryingTimedAnswers((prev) => {
+          const next = { ...prev };
+          delete next[questionId];
+          return next;
+        });
+      } else if (mode === 'practice') {
+        clearFinalExamAnswer(questionId);
+      }
+    },
+    [clearFinalExamAnswer, mode, timedSubmitted]
+  );
+
   // Keyboard shortcuts for single-question view
   useEffect(() => {
     if (viewMode !== 'single') return;
-    const currentQ = exam.questions[currentIdx];
+    const currentQ = displayedQuestions[currentIdx];
     if (!currentQ) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -370,35 +632,19 @@ function FinalExamRunner({
       const key = e.key.toUpperCase();
       if (key === '1' || key === 'A') {
         e.preventDefault();
-        if (mode === 'timed' && !timedSubmitted) {
-          setTimedAnswers((prev) => ({ ...prev, [currentQ.id]: 'A' }));
-        } else if (mode === 'practice') {
-          setFinalExamAnswer(currentQ.id, 'A');
-        }
+        handleSelectOption(currentQ.id, 'A');
       } else if (key === '2' || key === 'B') {
         e.preventDefault();
-        if (mode === 'timed' && !timedSubmitted) {
-          setTimedAnswers((prev) => ({ ...prev, [currentQ.id]: 'B' }));
-        } else if (mode === 'practice') {
-          setFinalExamAnswer(currentQ.id, 'B');
-        }
+        handleSelectOption(currentQ.id, 'B');
       } else if (key === '3' || key === 'C') {
         e.preventDefault();
-        if (mode === 'timed' && !timedSubmitted) {
-          setTimedAnswers((prev) => ({ ...prev, [currentQ.id]: 'C' }));
-        } else if (mode === 'practice') {
-          setFinalExamAnswer(currentQ.id, 'C');
-        }
+        handleSelectOption(currentQ.id, 'C');
       } else if (key === '4' || key === 'D') {
         e.preventDefault();
-        if (mode === 'timed' && !timedSubmitted) {
-          setTimedAnswers((prev) => ({ ...prev, [currentQ.id]: 'D' }));
-        } else if (mode === 'practice') {
-          setFinalExamAnswer(currentQ.id, 'D');
-        }
+        handleSelectOption(currentQ.id, 'D');
       } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
         e.preventDefault();
-        setCurrentIdx((i) => Math.min(exam.questions.length - 1, i + 1));
+        setCurrentIdx((i) => Math.min(displayedQuestions.length - 1, i + 1));
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         setCurrentIdx((i) => Math.max(0, i - 1));
@@ -409,20 +655,128 @@ function FinalExamRunner({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [currentIdx, exam.questions, mode, setFinalExamAnswer, timedSubmitted, toggleFlagQuestion, viewMode]);
+  }, [currentIdx, displayedQuestions, handleSelectOption, toggleFlagQuestion, viewMode]);
 
   const stats = useMemo(() => {
     let answered = 0;
     let correct = 0;
+    const wrongIds: string[] = [];
+    const correctIds: string[] = [];
     for (const q of exam.questions) {
       const sel = activeAnswers[q.id];
       if (sel) {
         answered += 1;
-        if (sel === q.correctAnswer) correct += 1;
+        if (sel === q.correctAnswer) {
+          correct += 1;
+          correctIds.push(q.id);
+        } else {
+          wrongIds.push(q.id);
+        }
       }
     }
-    return { answered, correct, score10: Number((correct * 0.25).toFixed(2)) };
+    return {
+      answered,
+      correct,
+      wrongIds,
+      correctIds,
+      score10: Number((correct * 0.25).toFixed(2)),
+    };
   }, [activeAnswers, exam.questions]);
+
+  const retryStats = useMemo(() => {
+    if (!retryWrongIds) {
+      return { answered: 0, correct: 0, stillWrongIds: [] as string[] };
+    }
+    let answered = 0;
+    let correct = 0;
+    const stillWrongIds: string[] = [];
+    const idSet = new Set(retryWrongIds);
+    for (const q of exam.questions) {
+      if (!idSet.has(q.id)) continue;
+      const sel = savedAnswers[q.id];
+      if (sel) {
+        answered += 1;
+        if (sel === q.correctAnswer) {
+          correct += 1;
+        } else {
+          stillWrongIds.push(q.id);
+        }
+      }
+    }
+    return { answered, correct, stillWrongIds };
+  }, [exam.questions, retryWrongIds, savedAnswers]);
+
+  // All wrong IDs associated with this exam (currently wrong or stored in finalExamMistakeIds)
+  const examWrongIds = useMemo(() => {
+    const mistakeSet = new Set(savedMistakeIds);
+    return exam.questions
+      .filter((q) => {
+        if (mistakeSet.has(q.id)) return true;
+        if (mode === 'practice') {
+          const sel = savedAnswers[q.id];
+          return Boolean(sel && sel !== q.correctAnswer);
+        }
+        return timedSubmitted && timedAnswers[q.id] !== q.correctAnswer;
+      })
+      .map((q) => q.id);
+  }, [exam.questions, mode, savedAnswers, savedMistakeIds, timedAnswers, timedSubmitted]);
+
+  // Record completion attempt & enable auto-reset on unmount when full practice paper is finished
+  const isPracticeComplete =
+    mode === 'practice' && !retryWrongIds && stats.answered === exam.questionCount;
+
+  useEffect(() => {
+    shouldAutoResetOnUnmountRef.current = isPracticeComplete;
+    if (isPracticeComplete && !completionRecordedRef.current) {
+      completionRecordedRef.current = true;
+      recordFinalExamMistakes(stats.wrongIds, stats.correctIds);
+      const elapsedSec = Math.max(
+        1,
+        Math.round((Date.now() - sessionStartRef.current) / 1000)
+      );
+      saveFinalExamAttempt({
+        id: `fe-prac-${Date.now()}`,
+        examId: exam.id,
+        examCode: exam.code,
+        examTitle: `${exam.title} (Luyện tập)`,
+        createdAt: new Date().toISOString(),
+        totalQuestions: exam.questions.length,
+        correctCount: stats.correct,
+        score10: stats.score10,
+        durationSeconds: exam.durationMinutes * 60,
+        timeUsedSeconds: elapsedSec,
+      });
+    } else if (!isPracticeComplete) {
+      completionRecordedRef.current = false;
+    }
+  }, [
+    exam.code,
+    exam.durationMinutes,
+    exam.id,
+    exam.questionCount,
+    exam.questions.length,
+    exam.title,
+    isPracticeComplete,
+    recordFinalExamMistakes,
+    saveFinalExamAttempt,
+    stats.correct,
+    stats.correctIds,
+    stats.score10,
+    stats.wrongIds,
+  ]);
+
+  // Keep retryIdsToResetOnUnmountRef synced so completed retry answers don't linger when rest is blank
+  useEffect(() => {
+    if (retryWrongIds && retryStats.answered === retryWrongIds.length) {
+      const retrySet = new Set(retryWrongIds);
+      const hasOtherAnswers = exam.questions.some(
+        (q) => !retrySet.has(q.id) && Boolean(savedAnswers[q.id])
+      );
+      retryIdsToResetOnUnmountRef.current = hasOtherAnswers ? null : retryWrongIds;
+    } else {
+      retryIdsToResetOnUnmountRef.current = null;
+    }
+  }, [exam.questions, retryStats.answered, retryWrongIds, savedAnswers]);
 
   const chapterBreakdown = useMemo(() => {
     const map = new Map<number, { chapterNumber: number; correct: number; total: number }>();
@@ -439,36 +793,36 @@ function FinalExamRunner({
     return Array.from(map.values()).sort((a, b) => a.chapterNumber - b.chapterNumber);
   }, [exam.questions, timedAnswers]);
 
-  const handleSelectOption = (questionId: string, key: OptionKey) => {
-    if (mode === 'timed') {
-      if (timedSubmitted) return;
-      setTimedAnswers((prev) => ({ ...prev, [questionId]: key }));
-    } else {
-      setFinalExamAnswer(questionId, key);
-    }
-  };
-
   const switchMode = (nextMode: 'practice' | 'timed') => {
     if (nextMode === 'timed') {
-      setTimedAnswers({});
-      setSecondsLeft(exam.durationMinutes * 60);
-      setTimedSubmitted(false);
-      setLastAttempt(null);
+      resetTimedSession();
+    } else {
+      setRetryWrongIds(null);
       setCurrentIdx(0);
     }
+    prevInitialModeRef.current = nextMode;
     setMode(nextMode);
     onNavigate(`#/de-thi-ck/${encodeURIComponent(exam.id)}?mode=${nextMode}`);
   };
 
-  const jumpToQuestion = (idx: number) => {
+  const handleRestartFullPractice = () => {
+    resetFinalExamAnswers(examIds);
+    setRetryWrongIds(null);
+    setCurrentIdx(0);
+    sessionStartRef.current = Date.now();
+    completionRecordedRef.current = false;
+    shouldAutoResetOnUnmountRef.current = false;
+  };
+
+  const jumpToQuestion = (idx: number, qNumber: number) => {
     setCurrentIdx(idx);
     if (viewMode === 'all') {
-      const el = document.getElementById(`fe-q-${idx + 1}`);
+      const el = document.getElementById(`fe-q-${qNumber}`);
       el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
-  const currentQuestion = exam.questions[currentIdx];
+  const currentQuestion = displayedQuestions[currentIdx] ?? null;
 
   return (
     <div className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
@@ -591,11 +945,26 @@ function FinalExamRunner({
                 }`}
               >
                 <List className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Tất cả 40 câu</span>
+                <span>
+                  {retryWrongIds
+                    ? `Tất cả ${retryWrongIds.length} câu`
+                    : `Tất cả ${exam.questionCount} câu`}
+                </span>
               </button>
             </div>
 
-            {mode === 'practice' && stats.answered > 0 && (
+            {mode === 'practice' && !retryWrongIds && examWrongIds.length > 0 && (
+              <button
+                type="button"
+                onClick={() => startRetryWrong(examWrongIds)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-rose-300 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Làm lại câu sai ({examWrongIds.length})</span>
+              </button>
+            )}
+
+            {mode === 'practice' && stats.answered > 0 && !isPracticeComplete && (
               <button
                 type="button"
                 onClick={() => setResetOpen(true)}
@@ -620,6 +989,120 @@ function FinalExamRunner({
         </div>
       </section>
 
+      {/* Practice Completion Banner */}
+      {isPracticeComplete && (
+        <section className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 shadow-xs dark:border-emerald-900 dark:bg-emerald-950/30">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white">
+                <Award className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <div>
+                <h2 className="font-serif text-lg font-bold text-slate-900 dark:text-slate-100">
+                  Hoàn thành đề luyện tập: {stats.correct}/{exam.questionCount} câu đúng ({stats.score10.toFixed(2)} / 10 điểm)
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+                  {stats.wrongIds.length > 0
+                    ? `Có ${stats.wrongIds.length} câu làm sai đã được lưu lại. `
+                    : 'Xuất sắc! Bạn đã trả lời đúng toàn bộ câu hỏi trong đề này. '}
+                  Khi bạn rời khỏi trang này hoặc mở lại đề, các đáp án sẽ tự động được đặt lại như ban đầu.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {stats.wrongIds.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => startRetryWrong(stats.wrongIds)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Làm lại {stats.wrongIds.length} câu đã làm sai</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleRestartFullPractice}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Làm lại đề từ đầu</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('#/de-thi-ck')}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              >
+                <span>Quay lại danh sách đề</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Retry Wrong Questions Banner */}
+      {retryWrongIds !== null && (
+        <section
+          className={`rounded-2xl border p-4 shadow-xs ${
+            retryStats.answered === retryWrongIds.length &&
+            retryStats.stillWrongIds.length === 0
+              ? 'border-emerald-300 bg-emerald-50/80 dark:border-emerald-800 dark:bg-emerald-950/35'
+              : 'border-rose-200 bg-rose-50/70 dark:border-rose-900 dark:bg-rose-950/30'
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                {retryStats.answered === retryWrongIds.length &&
+                retryStats.stillWrongIds.length === 0
+                  ? 'Tuyệt vời! Bạn đã làm đúng toàn bộ các câu từng sai trong đề này!'
+                  : `Đang ôn lại ${retryWrongIds.length} câu đã làm sai`}
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+                Tiến độ: {retryStats.answered}/{retryWrongIds.length} câu • Đúng:{' '}
+                {retryStats.correct} • Vẫn sai: {retryStats.stillWrongIds.length}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {retryStats.answered === retryWrongIds.length &&
+                retryStats.stillWrongIds.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => startRetryWrong(retryStats.stillWrongIds)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-rose-700"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>
+                      Tiếp tục làm lại {retryStats.stillWrongIds.length} câu vẫn sai
+                    </span>
+                  </button>
+                )}
+              {retryStats.answered === retryWrongIds.length &&
+                retryStats.stillWrongIds.length === 0 && (
+                  <button
+                    type="button"
+                    onClick={handleRestartFullPractice}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Làm lại cả đề từ đầu</span>
+                  </button>
+                )}
+              <button
+                type="button"
+                onClick={() => {
+                  setRetryWrongIds(null);
+                  setCurrentIdx(0);
+                }}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              >
+                <span>Quay lại toàn bộ {exam.questionCount} câu</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Timed Exam Result Summary */}
       {mode === 'timed' && timedSubmitted && lastAttempt && (
         <section className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 shadow-xs dark:border-emerald-900 dark:bg-emerald-950/30">
@@ -638,14 +1121,26 @@ function FinalExamRunner({
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => switchMode('timed')}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
-            >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Thi lại đề này</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              {timedWrongIds.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => startRetryWrong(timedWrongIds)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Làm lại {timedWrongIds.length} câu đã làm sai</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={resetTimedSession}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Thi lại đề này</span>
+              </button>
+            </div>
           </div>
 
           <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
@@ -672,83 +1167,159 @@ function FinalExamRunner({
               );
             })}
           </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-emerald-200/70 pt-3 dark:border-emerald-900">
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              Lọc câu xem lại:
+            </span>
+            {(
+              [
+                ['all', `Tất cả (${exam.questionCount})`],
+                ['wrong', `Câu làm sai (${timedWrongIds.length})`],
+                ['flagged', `Đã gắn cờ (${timedFlaggedCount})`],
+              ] as const
+            ).map(([val, label]) => (
+              <button
+                key={val}
+                type="button"
+                onClick={() => {
+                  setTimedReviewFilter(val);
+                  setCurrentIdx(0);
+                }}
+                className={`cursor-pointer rounded-xl border px-3 py-1 text-xs font-semibold transition ${
+                  timedReviewFilter === val
+                    ? 'border-indigo-600 bg-indigo-600 text-white'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </section>
       )}
 
       {/* Main layout: Question(s) + Navigator Grid */}
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="min-w-0 space-y-4 lg:col-span-8">
-          {viewMode === 'single' && currentQuestion ? (
-            <>
-              <FinalExamQuestionBlock
-                question={currentQuestion}
-                selectedOption={activeAnswers[currentQuestion.id] ?? null}
-                showFeedback={
-                  mode === 'practice'
-                    ? Boolean(activeAnswers[currentQuestion.id])
-                    : timedSubmitted
-                }
-                showTrapKeywords={showTrapKeywords}
-                isFlagged={state.flaggedIds.includes(currentQuestion.id)}
-                onSelectOption={(key) => handleSelectOption(currentQuestion.id, key)}
-                onToggleFlag={() => toggleFlagQuestion(currentQuestion.id)}
-                onNavigate={onNavigate}
-              />
+          {displayedQuestions.length === 0 ? (
+            <EmptyState
+              title="Không có câu hỏi nào trong bộ lọc này"
+              description="Thử chuyển lại bộ lọc 'Tất cả' để xem toàn bộ đề thi."
+              actionLabel="Xem tất cả câu hỏi"
+              onAction={() => {
+                setTimedReviewFilter('all');
+                setCurrentIdx(0);
+              }}
+            />
+          ) : viewMode === 'single' && currentQuestion ? (
+            (() => {
+              const isRetryingThis =
+                mode === 'timed' && timedSubmitted && retryingTimedIds.includes(currentQuestion.id);
+              const qSelected = isRetryingThis
+                ? retryingTimedAnswers[currentQuestion.id] ?? null
+                : activeAnswers[currentQuestion.id] ?? null;
+              const qShowFeedback =
+                mode === 'practice'
+                  ? Boolean(qSelected)
+                  : timedSubmitted
+                    ? isRetryingThis
+                      ? qSelected !== null
+                      : true
+                    : false;
+              const canRetry = mode === 'practice' || (mode === 'timed' && timedSubmitted);
 
-              <div className="flex items-center justify-between gap-3">
-                <button
-                  type="button"
-                  disabled={currentIdx === 0}
-                  onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
-                >
-                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  <span>Câu trước</span>
-                </button>
+              return (
+                <>
+                  <FinalExamQuestionBlock
+                    question={currentQuestion}
+                    selectedOption={qSelected}
+                    showFeedback={qShowFeedback}
+                    showTrapKeywords={showTrapKeywords}
+                    isFlagged={state.flaggedIds.includes(currentQuestion.id)}
+                    onSelectOption={(key) => handleSelectOption(currentQuestion.id, key)}
+                    onToggleFlag={() => toggleFlagQuestion(currentQuestion.id)}
+                    onRetryQuestion={
+                      canRetry
+                        ? () => handleRetrySingleQuestion(currentQuestion.id)
+                        : undefined
+                    }
+                    onNavigate={onNavigate}
+                  />
 
-                <span className="text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">
-                  Câu {currentIdx + 1} / {exam.questions.length}
-                </span>
+                  <div className="flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      disabled={currentIdx === 0}
+                      onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+                    >
+                      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                      <span>Câu trước</span>
+                    </button>
 
-                <button
-                  type="button"
-                  disabled={currentIdx >= exam.questions.length - 1}
-                  onClick={() =>
-                    setCurrentIdx((i) => Math.min(exam.questions.length - 1, i + 1))
-                  }
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-45"
-                >
-                  <span>Câu tiếp</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-              <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-                Phím tắt: <kbd className="rounded border border-slate-300 px-1 py-0.5 dark:border-slate-600">1-4</kbd> /{' '}
-                <kbd className="rounded border border-slate-300 px-1 py-0.5 dark:border-slate-600">A-D</kbd> chọn đáp án •{' '}
-                <kbd className="rounded border border-slate-300 px-1 py-0.5 dark:border-slate-600">←</kbd>{' '}
-                <kbd className="rounded border border-slate-300 px-1 py-0.5 dark:border-slate-600">→</kbd> chuyển câu •{' '}
-                <kbd className="rounded border border-slate-300 px-1 py-0.5 dark:border-slate-600">F</kbd> gắn cờ
-              </p>
-            </>
+                    <span className="text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">
+                      {currentIdx + 1} / {displayedQuestions.length}
+                      {retryWrongIds ? ` (Câu #${currentQuestion.number})` : ''}
+                    </span>
+
+                    <button
+                      type="button"
+                      disabled={currentIdx >= displayedQuestions.length - 1}
+                      onClick={() =>
+                        setCurrentIdx((i) => Math.min(displayedQuestions.length - 1, i + 1))
+                      }
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-45"
+                    >
+                      <span>Câu tiếp</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                  <p className="text-center text-xs text-slate-500 dark:text-slate-400">
+                    Phím tắt: <kbd className="rounded border border-slate-300 px-1 py-0.5 dark:border-slate-600">1-4</kbd> /{' '}
+                    <kbd className="rounded border border-slate-300 px-1 py-0.5 dark:border-slate-600">A-D</kbd> chọn đáp án •{' '}
+                    <kbd className="rounded border border-slate-300 px-1 py-0.5 dark:border-slate-600">←</kbd>{' '}
+                    <kbd className="rounded border border-slate-300 px-1 py-0.5 dark:border-slate-600">→</kbd> chuyển câu •{' '}
+                    <kbd className="rounded border border-slate-300 px-1 py-0.5 dark:border-slate-600">F</kbd> gắn cờ
+                  </p>
+                </>
+              );
+            })()
           ) : (
             <div className="space-y-4">
-              {exam.questions.map((q) => (
-                <FinalExamQuestionBlock
-                  key={q.id}
-                  question={q}
-                  selectedOption={activeAnswers[q.id] ?? null}
-                  showFeedback={
-                    mode === 'practice'
-                      ? Boolean(activeAnswers[q.id])
-                      : timedSubmitted
-                  }
-                  showTrapKeywords={showTrapKeywords}
-                  isFlagged={state.flaggedIds.includes(q.id)}
-                  onSelectOption={(key) => handleSelectOption(q.id, key)}
-                  onToggleFlag={() => toggleFlagQuestion(q.id)}
-                  onNavigate={onNavigate}
-                />
-              ))}
+              {displayedQuestions.map((q) => {
+                const isRetryingThis =
+                  mode === 'timed' && timedSubmitted && retryingTimedIds.includes(q.id);
+                const qSelected = isRetryingThis
+                  ? retryingTimedAnswers[q.id] ?? null
+                  : activeAnswers[q.id] ?? null;
+                const qShowFeedback =
+                  mode === 'practice'
+                    ? Boolean(qSelected)
+                    : timedSubmitted
+                      ? isRetryingThis
+                        ? qSelected !== null
+                        : true
+                      : false;
+                const canRetry = mode === 'practice' || (mode === 'timed' && timedSubmitted);
+
+                return (
+                  <FinalExamQuestionBlock
+                    key={q.id}
+                    question={q}
+                    selectedOption={qSelected}
+                    showFeedback={qShowFeedback}
+                    showTrapKeywords={showTrapKeywords}
+                    isFlagged={state.flaggedIds.includes(q.id)}
+                    onSelectOption={(key) => handleSelectOption(q.id, key)}
+                    onToggleFlag={() => toggleFlagQuestion(q.id)}
+                    onRetryQuestion={
+                      canRetry ? () => handleRetrySingleQuestion(q.id) : undefined
+                    }
+                    onNavigate={onNavigate}
+                  />
+                );
+              })}
             </div>
           )}
         </div>
@@ -757,13 +1328,19 @@ function FinalExamRunner({
         <aside className="min-w-0 lg:col-span-4">
           <div className="sticky top-22 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/70">
             <h2 className="text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
-              Bảng điều hướng 40 câu
+              {retryWrongIds
+                ? `Câu sai cần ôn (${displayedQuestions.length})`
+                : `Bảng điều hướng (${displayedQuestions.length} câu)`}
             </h2>
             <div className="mt-3 grid grid-cols-8 gap-1.5 sm:grid-cols-10 lg:grid-cols-5">
-              {exam.questions.map((q, idx) => {
-                const sel = activeAnswers[q.id];
+              {displayedQuestions.map((q, idx) => {
+                const isRetryingThis =
+                  mode === 'timed' && timedSubmitted && retryingTimedIds.includes(q.id);
+                const sel = isRetryingThis
+                  ? retryingTimedAnswers[q.id]
+                  : activeAnswers[q.id];
                 const flagged = state.flaggedIds.includes(q.id);
-                const reveal = mode === 'practice' ? Boolean(sel) : timedSubmitted;
+                const reveal = mode === 'practice' ? Boolean(sel) : timedSubmitted && (!isRetryingThis || Boolean(sel));
                 const isCurrent = viewMode === 'single' && idx === currentIdx;
 
                 let cellStyle =
@@ -773,6 +1350,9 @@ function FinalExamRunner({
                     sel === q.correctAnswer
                       ? 'border-emerald-500 bg-emerald-100 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300'
                       : 'border-rose-500 bg-rose-100 text-rose-800 dark:border-rose-700 dark:bg-rose-950/70 dark:text-rose-300';
+                } else if (reveal && !sel && mode === 'timed' && timedSubmitted && !isRetryingThis) {
+                  cellStyle =
+                    'border-rose-300 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300';
                 } else if (sel) {
                   cellStyle =
                     'border-indigo-500 bg-indigo-100 text-indigo-800 dark:border-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-200';
@@ -785,7 +1365,7 @@ function FinalExamRunner({
                   <button
                     key={q.id}
                     type="button"
-                    onClick={() => jumpToQuestion(idx)}
+                    onClick={() => jumpToQuestion(idx, q.number)}
                     aria-label={`Đi tới câu ${q.number}`}
                     className={`relative flex h-9 cursor-pointer items-center justify-center rounded-lg border text-xs font-bold transition ${cellStyle}`}
                   >
@@ -831,8 +1411,7 @@ function FinalExamRunner({
         confirmLabel="Xóa đáp án & làm lại"
         cancelLabel="Hủy"
         onConfirm={() => {
-          resetFinalExamAnswers(exam.questions.map((q) => q.id));
-          setCurrentIdx(0);
+          handleRestartFullPractice();
           setResetOpen(false);
         }}
         onCancel={() => setResetOpen(false)}
@@ -852,7 +1431,7 @@ function FinalExamRunner({
 }
 
 export function FinalExamsPage({ examId, params, onNavigate }: FinalExamsPageProps) {
-  const { state } = useStudyState();
+  const { state, resetFinalExamAnswers, recordFinalExamMistakes } = useStudyState();
   const exams = finalExamsData.exams;
 
   if (exams.length === 0) {
@@ -877,11 +1456,12 @@ export function FinalExamsPage({ examId, params, onNavigate }: FinalExamsPagePro
       const parsedQ = params.q ? Number.parseInt(params.q, 10) : undefined;
       return (
         <FinalExamRunner
-          key={selectedExam.id}
+          key={`${selectedExam.id}-${params.retryWrong === '1' ? 'retry' : 'std'}`}
           exam={selectedExam}
           initialMode={initialMode}
           initialView={initialView}
           initialQuestionNum={Number.isFinite(parsedQ) ? parsedQ : undefined}
+          initialRetryWrong={params.retryWrong === '1'}
           onNavigate={onNavigate}
         />
       );
@@ -889,6 +1469,7 @@ export function FinalExamsPage({ examId, params, onNavigate }: FinalExamsPagePro
   }
 
   const savedAnswers = state.finalExamAnswers ?? {};
+  const mistakeIdSet = new Set(state.finalExamMistakeIds ?? []);
   const history = state.finalExamHistory ?? [];
   const totalQuestions = exams.reduce((acc, e) => acc + e.questionCount, 0);
 
@@ -922,6 +1503,15 @@ export function FinalExamsPage({ examId, params, onNavigate }: FinalExamsPagePro
           const correct = exam.questions.filter(
             (q) => savedAnswers[q.id] === q.correctAnswer
           ).length;
+          const isCompleted = answered === exam.questionCount;
+          const examMistakeIds = exam.questions
+            .filter(
+              (q) =>
+                mistakeIdSet.has(q.id) ||
+                (savedAnswers[q.id] !== undefined &&
+                  savedAnswers[q.id] !== q.correctAnswer)
+            )
+            .map((q) => q.id);
           const progressPct =
             exam.questionCount > 0 ? Math.round((answered / exam.questionCount) * 100) : 0;
 
@@ -941,17 +1531,25 @@ export function FinalExamsPage({ examId, params, onNavigate }: FinalExamsPagePro
                   <span className="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
                     Mã đề {exam.code}
                   </span>
-                  {exam.hasOfficialKey ? (
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                      <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                      Có bảng đáp án gốc
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                      <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                      Đối soát giáo trình & NHĐ
-                    </span>
-                  )}
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {examMistakeIds.length > 0 && (
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                        <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                        {examMistakeIds.length} câu cần ôn lại
+                      </span>
+                    )}
+                    {exam.hasOfficialKey ? (
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                        <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                        Có bảng đáp án gốc
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                        <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+                        Đối soát giáo trình & NHĐ
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <h2 className="mt-3 font-serif text-lg font-bold text-slate-900 dark:text-slate-100">
@@ -993,16 +1591,31 @@ export function FinalExamsPage({ examId, params, onNavigate }: FinalExamsPagePro
                 </div>
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-2.5 border-t border-slate-100 pt-4 dark:border-slate-800">
+              <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
                 <button
                   type="button"
-                  onClick={() =>
-                    onNavigate(`#/de-thi-ck/${encodeURIComponent(exam.id)}?mode=practice`)
-                  }
+                  onClick={() => {
+                    if (isCompleted) {
+                      const wrongIds = exam.questions
+                        .filter((q) => savedAnswers[q.id] !== q.correctAnswer)
+                        .map((q) => q.id);
+                      if (wrongIds.length > 0) {
+                        recordFinalExamMistakes(wrongIds, []);
+                      }
+                      resetFinalExamAnswers(exam.questions.map((q) => q.id));
+                    }
+                    onNavigate(`#/de-thi-ck/${encodeURIComponent(exam.id)}?mode=practice`);
+                  }}
                   className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-700"
                 >
                   <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Làm & xem giải thích ngay</span>
+                  <span>
+                    {isCompleted
+                      ? `Làm lại từ đầu (${exam.questionCount} câu)`
+                      : answered > 0
+                        ? 'Tiếp tục làm bài'
+                        : 'Làm & xem giải thích ngay'}
+                  </span>
                 </button>
                 <button
                   type="button"
@@ -1014,6 +1627,31 @@ export function FinalExamsPage({ examId, params, onNavigate }: FinalExamsPagePro
                   <Timer className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Thi thử 50 phút</span>
                 </button>
+                {examMistakeIds.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onNavigate(
+                        `#/de-thi-ck/${encodeURIComponent(exam.id)}?mode=practice&retryWrong=1`
+                      )
+                    }
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Làm lại {examMistakeIds.length} câu sai</span>
+                  </button>
+                )}
+                {answered > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => resetFinalExamAnswers(exam.questions.map((q) => q.id))}
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                    title="Xóa đáp án đã lưu của đề này"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Reset</span>
+                  </button>
+                )}
               </div>
             </article>
           );

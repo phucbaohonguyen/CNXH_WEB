@@ -79,6 +79,10 @@ export function ExamMode({ onNavigate }: ExamModeProps) {
   const [reviewFilter, setReviewFilter] = useState<
     'all' | 'wrong' | 'flagged' | 'unverified'
   >('all');
+  const [isWrongRetrySession, setIsWrongRetrySession] = useState(false);
+  const [inlineRetryState, setInlineRetryState] = useState<
+    Record<string, { active: boolean; selected: OptionKey | null }>
+  >({});
 
   const availablePool = useMemo(() => {
     const allowed = new Set(selectedChapterIds);
@@ -133,6 +137,59 @@ export function ExamMode({ onNavigate }: ExamModeProps) {
     setSecondsLeft(durSec);
     setLastAttempt(null);
     setReviewFilter('all');
+    setIsWrongRetrySession(false);
+    setInlineRetryState({});
+    setPhase('active');
+  };
+
+  const resetToSetup = () => {
+    setPhase('setup');
+    setExamItems([]);
+    setAnswers({});
+    setCurrentIdx(0);
+    setLastAttempt(null);
+    setReviewFilter('all');
+    setIsWrongRetrySession(false);
+    setInlineRetryState({});
+  };
+
+  const startWrongRetryExam = (wrongItems: PreparedExamItem[]) => {
+    if (wrongItems.length === 0) return;
+    const prepared: PreparedExamItem[] = wrongItems.map(({ question: q }) => {
+      if (!shuffleOptions) {
+        return {
+          question: q,
+          displayOptions: q.options,
+          optionOriginMap: { A: 'A', B: 'B', C: 'C', D: 'D' },
+        };
+      }
+      const perm = shuffleArray(OPTION_KEYS);
+      return {
+        question: q,
+        displayOptions: {
+          A: q.options[perm[0]],
+          B: q.options[perm[1]],
+          C: q.options[perm[2]],
+          D: q.options[perm[3]],
+        },
+        optionOriginMap: {
+          A: perm[0],
+          B: perm[1],
+          C: perm[2],
+          D: perm[3],
+        },
+      };
+    });
+    const durSec = Math.max(5, Math.ceil(prepared.length * 1.2)) * 60;
+    setExamItems(prepared);
+    setAnswers({});
+    setCurrentIdx(0);
+    setTotalDurationSec(durSec);
+    setSecondsLeft(durSec);
+    setLastAttempt(null);
+    setReviewFilter('all');
+    setIsWrongRetrySession(true);
+    setInlineRetryState({});
     setPhase('active');
   };
 
@@ -468,6 +525,11 @@ export function ExamMode({ onNavigate }: ExamModeProps) {
             <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
               Đã làm {answeredCount}/{examItems.length} câu
             </span>
+            {isWrongRetrySession && (
+              <span className="rounded-lg bg-rose-100 px-2.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-950/70 dark:text-rose-300">
+                Chế độ làm lại câu sai
+              </span>
+            )}
           </div>
 
           <button
@@ -595,6 +657,16 @@ export function ExamMode({ onNavigate }: ExamModeProps) {
       ? Math.round((lastAttempt.correctCount / lastAttempt.verifiedCount) * 100)
       : 0;
 
+  const wrongExamItems = examItems.filter((item) => {
+    const q = item.question;
+    const selectedDisplay = answers[q.id];
+    const selectedOrig = selectedDisplay
+      ? item.optionOriginMap[selectedDisplay]
+      : null;
+    const isVerified = q.answerStatus === 'verified' && q.correctAnswer !== null;
+    return isVerified && selectedOrig !== q.correctAnswer;
+  });
+
   const filteredReviewItems = examItems.filter((item) => {
     const q = item.question;
     const selectedDisplay = answers[q.id];
@@ -640,14 +712,26 @@ export function ExamMode({ onNavigate }: ExamModeProps) {
                 </span>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setPhase('setup')}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>Thi đề mới</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                {wrongExamItems.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => startWrongRetryExam(wrongExamItems)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-700"
+                  >
+                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                    <span>Làm lại {wrongExamItems.length} câu đã làm sai</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={resetToSetup}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  <span>Thi đề mới</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -740,6 +824,10 @@ export function ExamMode({ onNavigate }: ExamModeProps) {
           const isVerified =
             q.answerStatus === 'verified' && q.correctAnswer !== null;
           const isCorrect = isVerified && selectedOrig === q.correctAnswer;
+          const inlineRetry = inlineRetryState[q.id];
+          const isRetrying = Boolean(inlineRetry?.active);
+          const displaySelected = isRetrying ? inlineRetry?.selected ?? null : selectedDisplay;
+          const showReviewFeedback = isRetrying ? displaySelected !== null : true;
 
           return (
             <article
@@ -750,24 +838,54 @@ export function ExamMode({ onNavigate }: ExamModeProps) {
                 <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300">
                   Câu {idx + 1} · Chương {q.chapterNumber}
                 </span>
-                {isVerified ? (
-                  isCorrect ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                      Đúng
-                    </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {isVerified && !isCorrect && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setInlineRetryState((prev) => ({
+                          ...prev,
+                          [q.id]: { active: true, selected: null },
+                        }))
+                      }
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300"
+                    >
+                      <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                      <span>{isRetrying && displaySelected !== null ? 'Chọn lại' : 'Chọn lại câu này'}</span>
+                    </button>
+                  )}
+                  {isVerified ? (
+                    (() => {
+                      const effectiveOrig = displaySelected
+                        ? item.optionOriginMap[displaySelected]
+                        : null;
+                      const effectiveCorrect = effectiveOrig === q.correctAnswer;
+                      if (isRetrying && displaySelected === null) {
+                        return (
+                          <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-300">
+                            Chọn đáp án mới
+                          </span>
+                        );
+                      }
+                      return effectiveCorrect ? (
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                          <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                          Đúng
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-rose-700 dark:text-rose-400">
+                          <XCircle className="h-4 w-4" aria-hidden="true" />
+                          {displaySelected ? 'Sai' : 'Bỏ trống'}
+                        </span>
+                      );
+                    })()
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-rose-700 dark:text-rose-400">
-                      <XCircle className="h-4 w-4" aria-hidden="true" />
-                      {selectedDisplay ? 'Sai' : 'Bỏ trống'}
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-300">
+                      <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+                      Chưa xác thực đáp án
                     </span>
-                  )
-                ) : (
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-300">
-                    <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-                    Chưa xác thực đáp án
-                  </span>
-                )}
+                  )}
+                </div>
               </div>
 
               <p className="mt-2 font-semibold text-slate-900 dark:text-slate-100">
@@ -777,18 +895,39 @@ export function ExamMode({ onNavigate }: ExamModeProps) {
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 {OPTION_KEYS.map((dispKey) => {
                   const origKey = item.optionOriginMap[dispKey];
-                  const isPicked = selectedDisplay === dispKey;
-                  const isAns = isVerified && q.correctAnswer === origKey;
+                  const isPicked = displaySelected === dispKey;
+                  const isAns = showReviewFeedback && isVerified && q.correctAnswer === origKey;
+                  const optionClass = isAns
+                    ? 'border-emerald-400 bg-emerald-50 font-semibold text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200'
+                    : isPicked && showReviewFeedback
+                      ? 'border-rose-400 bg-rose-50 text-rose-950 dark:border-rose-700 dark:bg-rose-950/40 dark:text-rose-200'
+                      : isPicked
+                        ? 'border-indigo-500 bg-indigo-50 text-indigo-950 dark:border-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-200'
+                        : 'border-slate-200 bg-slate-50/60 text-slate-700 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-300';
+
+                  if (isRetrying) {
+                    return (
+                      <button
+                        key={dispKey}
+                        type="button"
+                        onClick={() => {
+                          setInlineRetryState((prev) => ({
+                            ...prev,
+                            [q.id]: { active: true, selected: dispKey },
+                          }));
+                          recordQuizAnswer(q, origKey);
+                        }}
+                        className={`cursor-pointer rounded-xl border px-3 py-2 text-left text-xs leading-relaxed transition hover:border-indigo-400 ${optionClass}`}
+                      >
+                        <strong>{dispKey}.</strong> {item.displayOptions[dispKey]}
+                      </button>
+                    );
+                  }
+
                   return (
                     <div
                       key={dispKey}
-                      className={`rounded-xl border px-3 py-2 text-xs leading-relaxed ${
-                        isAns
-                          ? 'border-emerald-400 bg-emerald-50 font-semibold text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200'
-                          : isPicked
-                            ? 'border-rose-400 bg-rose-50 text-rose-950 dark:border-rose-700 dark:bg-rose-950/40 dark:text-rose-200'
-                            : 'border-slate-200 bg-slate-50/60 text-slate-700 dark:border-slate-800 dark:bg-slate-950/40 dark:text-slate-300'
-                      }`}
+                      className={`rounded-xl border px-3 py-2 text-xs leading-relaxed ${optionClass}`}
                     >
                       <strong>{dispKey}.</strong> {item.displayOptions[dispKey]}
                     </div>
@@ -796,7 +935,7 @@ export function ExamMode({ onNavigate }: ExamModeProps) {
                 })}
               </div>
 
-              {q.explanation && (
+              {showReviewFeedback && q.explanation && (
                 <p className="mt-3 rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
                   <strong>Giải thích: </strong>
                   {q.explanation}

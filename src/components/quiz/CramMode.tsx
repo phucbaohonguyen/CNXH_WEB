@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Flame } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Flame, RotateCcw } from 'lucide-react';
 import { EmptyState } from '../common/EmptyState';
 import { useStudyState } from '../../hooks/useStudyState';
 import type { OptionKey } from '../../types/study';
@@ -37,6 +37,15 @@ export function CramMode({ onNavigate }: CramModeProps) {
     if (!currentQuestion) return;
     setSelectedMap((prev) => ({ ...prev, [currentQuestion.id]: key }));
     recordQuizAnswer(currentQuestion, key);
+  };
+
+  const handleRetryQuestion = () => {
+    if (!currentQuestion) return;
+    setSelectedMap((prev) => {
+      const next = { ...prev };
+      delete next[currentQuestion.id];
+      return next;
+    });
   };
 
   useEffect(() => {
@@ -122,9 +131,21 @@ export function CramMode({ onNavigate }: CramModeProps) {
           <span>Câu trước</span>
         </button>
 
-        <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">
-          {currentIdx + 1} / {cramDeck.length}
-        </span>
+        <div className="flex items-center gap-2">
+          {activeSelection && (
+            <button
+              type="button"
+              onClick={handleRetryQuestion}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Chọn lại</span>
+            </button>
+          )}
+          <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+            {currentIdx + 1} / {cramDeck.length}
+          </span>
+        </div>
 
         <button
           type="button"

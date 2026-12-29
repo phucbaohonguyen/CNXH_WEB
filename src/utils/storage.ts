@@ -49,6 +49,7 @@ export function getDefaultStudyState(): StudyProgressState {
     examHistory: [],
     flashcards: {},
     finalExamAnswers: {},
+    finalExamMistakeIds: [],
     finalExamHistory: [],
     lastVisited: undefined,
   };
@@ -276,6 +277,17 @@ export function validateStudyStateStrict(raw: unknown): {
     }
   }
 
+  let finalExamMistakeIds: string[] = [];
+  if (raw.finalExamMistakeIds !== undefined) {
+    if (!isStringArray(raw.finalExamMistakeIds)) {
+      return {
+        valid: false,
+        error: 'Danh sách câu sai đề thi CK finalExamMistakeIds không hợp lệ.',
+      };
+    }
+    finalExamMistakeIds = Array.from(new Set(raw.finalExamMistakeIds));
+  }
+
   const finalExamHistory: FinalExamAttempt[] = [];
   if (raw.finalExamHistory !== undefined) {
     if (!Array.isArray(raw.finalExamHistory)) {
@@ -307,6 +319,7 @@ export function validateStudyStateStrict(raw: unknown): {
       examHistory,
       flashcards,
       finalExamAnswers,
+      finalExamMistakeIds,
       finalExamHistory,
       lastVisited: raw.lastVisited,
     },
