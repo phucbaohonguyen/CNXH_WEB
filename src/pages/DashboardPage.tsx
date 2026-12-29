@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { ConfirmDialog } from '../components/common/ConfirmDialog';
 import { useStudyState } from '../hooks/useStudyState';
-import { buildFlashcards, quizData, theoryData } from '../utils/data';
+import { buildFlashcards, finalExamsData, quizData, theoryData } from '../utils/data';
 
 interface DashboardPageProps {
   onNavigate: (hash: string) => void;
@@ -129,8 +129,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
   const quickActions = [
     {
-      title: 'Đề thi cuối kỳ (4 đề gốc)',
-      desc: '160 câu đề thật ĐH Bách Khoa (1714, 2218, 2115, 2214) có giải thích chi tiết',
+      title: `Đề thi cuối kỳ (${finalExamsData.exams.length} đề)`,
+      desc: `${finalExamsData.exams.reduce((s, e) => s + e.questionCount, 0)} câu đề thật & đề thi thử ĐH Bách Khoa có giải thích chi tiết`,
       icon: FileCheck2,
       color: 'bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300',
       hash: '#/de-thi-ck',
