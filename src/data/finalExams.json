@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T13:41:51.789Z",
+  "generatedAt": "2026-12-29T14:16:16.460Z",
   "exams": [
     {
       "id": "de-ck-1714",
@@ -1253,9 +1253,9 @@
             "C": "văn hóa - xã hội",
             "D": "kinh tế, chính trị"
           },
-          "correctAnswer": "C",
-          "answerSource": "Đối soát giáo trình CNXHKH Chương V",
-          "explanation": "Trong 3 nội dung liên minh giai cấp, tầng lớp ở Việt Nam (kinh tế, chính trị, văn hóa – xã hội), các nhiệm vụ nâng cao đời sống tinh thần, dân trí, xóa đói giảm nghèo, an sinh xã hội và xây dựng nông thôn mới gắn chặt với nội dung văn hóa – xã hội.",
+          "correctAnswer": "A",
+          "answerSource": "Đối chiếu đề thi chính thức HK 211 Ca 9g00 & Giáo trình CNXHKH K-2021 (tr. 184–185)",
+          "explanation": "Giáo trình CNXHKH (2021, tr. 184–185, mục Nội dung kinh tế của liên minh) nêu rõ: đẩy mạnh CNH, HĐH nông nghiệp, nông thôn gắn với xây dựng nông thôn mới để gắn kết công nhân, nông dân, trí thức và các lực lượng khác làm cơ sở kinh tế - xã hội cho sự phát triển của quốc gia.",
           "keywords": [
             "xây dựng nông thôn mới",
             "nội dung liên minh",
@@ -1404,9 +1404,9 @@
             "C": "Tín ngưỡng tâm linh",
             "D": "Tín đồ của tôn giáo"
           },
-          "correctAnswer": "D",
-          "answerSource": "Đối soát giáo trình & ngân hàng SP1035",
-          "explanation": "Tín đồ là bộ phận đông đảo nhất và giữ vai trò hạt nhân của cộng đồng tôn giáo; không có tín đồ thì không thể hình thành và duy trì đời sống tôn giáo, giáo hội, cơ sở thờ tự hay nghi lễ.",
+          "correctAnswer": "C",
+          "answerSource": "Đối chiếu đề thi chính thức HK 211 Ca 9g00 & Giáo trình CNXHKH K-2021 (tr. 214, 216, 220)",
+          "explanation": "Theo Giáo trình CNXHKH (2021, tr. 214, 216, 220), hạt nhân cốt lõi của tín ngưỡng tôn giáo là niềm tin, tín ngưỡng tâm linh sâu sắc vào các lực lượng siêu nhiên, đấng tối cao, thần thánh; còn nghi thức, cơ sở thờ tự và tín đồ là các yếu tố cấu thành bên ngoài hoặc chủ thể thực hành.",
           "keywords": [
             "hạt nhân",
             "tín ngưỡng tôn giáo",
@@ -1606,9 +1606,9 @@
             "C": "Cần phân biệt hai mặt chính trị và tư tưởng của tôn giáo trong quá trình giải quyết vấn đề tôn giáo",
             "D": "Phải nhận thức và quán triệt đúng đắn, sâu sắc quan điểm lịch sử cụ thể trong quá trình giải quyết vấn đề tín ngưỡng, tôn giáo"
           },
-          "correctAnswer": "A",
-          "answerSource": "Đối soát giáo trình CNXHKH Chương VI",
-          "explanation": "Nguyên tắc tôn trọng, bảo đảm quyền tự do tín ngưỡng và không tín ngưỡng của nhân dân khẳng định mọi công dân đều có quyền theo hoặc không theo tôn giáo nào, và chủ nghĩa Mác – Lênin không cấm đoán, không can thiệp vào công việc nội bộ thuần túy của các tôn giáo.",
+          "correctAnswer": "B",
+          "answerSource": "Đối chiếu đề thi chính thức HK 211 Ca 9g00 & nguyên văn Giáo trình CNXHKH K-2021 (tr. 220)",
+          "explanation": "Nguyên văn Giáo trình CNXHKH (2021, tr. 220, nguyên tắc thứ hai — Khắc phục dần những ảnh hưởng tiêu cực của tôn giáo gắn liền với quá trình cải tạo xã hội cũ, xây dựng xã hội mới): 'Nguyên tắc này khẳng định, chủ nghĩa Mác - Lênin chỉ hướng vào giải quyết những ảnh hưởng tiêu cực của tôn giáo đối với quần chúng nhân dân mà không chủ trương can thiệp vào công việc nội bộ của các tôn giáo.'",
           "keywords": [
             "không can thiệp công việc nội bộ",
             "quyền tự do tín ngưỡng và không tín ngưỡng"
@@ -2194,9 +2194,9 @@
             "C": "Phải nhận thức và quán triệt đúng đắn, sâu sắc quan điểm lịch sử cụ thể trong quá trình giải quyết vấn đề tín ngưỡng, tôn giáo",
             "D": "Tôn trọng, bảo đảm quyền tự do tín ngưỡng và không tín ngưỡng của nhân dân"
           },
-          "correctAnswer": "D",
-          "answerSource": "Đối soát giáo trình CNXHKH Chương VI",
-          "explanation": "Nguyên tắc tôn trọng, bảo đảm quyền tự do tín ngưỡng và không tín ngưỡng của nhân dân khẳng định mọi công dân đều có quyền lựa chọn đức tin hoặc không theo tôn giáo nào, đồng thời không cấm đoán hay can thiệp vào công việc nội bộ thuần túy của tôn giáo.",
+          "correctAnswer": "A",
+          "answerSource": "Đối chiếu đề thi chính thức HK 211 Ca 9g00 & nguyên văn Giáo trình CNXHKH K-2021 (tr. 220)",
+          "explanation": "Nguyên văn Giáo trình CNXHKH (2021, tr. 220, nguyên tắc thứ hai — Khắc phục dần những ảnh hưởng tiêu cực của tôn giáo gắn liền với quá trình cải tạo xã hội cũ, xây dựng xã hội mới): 'Nguyên tắc này khẳng định, chủ nghĩa Mác - Lênin chỉ hướng vào giải quyết những ảnh hưởng tiêu cực của tôn giáo đối với quần chúng nhân dân mà không chủ trương can thiệp vào công việc nội bộ của các tôn giáo.'",
           "keywords": [
             "không can thiệp công việc nội bộ",
             "quyền tự do tín ngưỡng và không tín ngưỡng"
@@ -2852,9 +2852,9 @@
             "C": "Tín đồ của tôn giáo",
             "D": "Tín ngưỡng tâm linh"
           },
-          "correctAnswer": "C",
-          "answerSource": "Đối soát giáo trình & ngân hàng SP1035",
-          "explanation": "Tín đồ tôn giáo là bộ phận đông đảo, là chủ thể thực hành đức tin và đóng vai trò hạt nhân của cộng đồng tôn giáo.",
+          "correctAnswer": "D",
+          "answerSource": "Đối chiếu đề thi chính thức HK 211 Ca 9g00 & Giáo trình CNXHKH K-2021 (tr. 214, 216, 220)",
+          "explanation": "Theo Giáo trình CNXHKH (2021, tr. 214, 216, 220), hạt nhân cốt lõi của tín ngưỡng tôn giáo là niềm tin, tín ngưỡng tâm linh sâu sắc vào các lực lượng siêu nhiên, đấng tối cao, thần thánh; còn nghi thức, cơ sở thờ tự và tín đồ là các yếu tố cấu thành bên ngoài hoặc chủ thể thực hành.",
           "keywords": [
             "hạt nhân",
             "tín đồ của tôn giáo"
@@ -2925,9 +2925,9 @@
             "C": "văn hóa - xã hội",
             "D": "chính trị - xã hội"
           },
-          "correctAnswer": "C",
-          "answerSource": "Đối soát giáo trình CNXHKH Chương V",
-          "explanation": "Xây dựng nông thôn mới gắn trực tiếp với nâng cao đời sống vật chất – tinh thần, văn hóa, dân trí và an sinh xã hội nên thuộc nội dung liên minh trên lĩnh vực văn hóa – xã hội.",
+          "correctAnswer": "B",
+          "answerSource": "Đối chiếu đề thi chính thức HK 211 Ca 9g00 & Giáo trình CNXHKH K-2021 (tr. 184–185)",
+          "explanation": "Giáo trình CNXHKH (2021, tr. 184–185, mục Nội dung kinh tế của liên minh) nêu rõ: đẩy mạnh CNH, HĐH nông nghiệp, nông thôn gắn với xây dựng nông thôn mới để gắn kết công nhân, nông dân, trí thức và các lực lượng khác làm cơ sở kinh tế - xã hội cho sự phát triển của quốc gia.",
           "keywords": [
             "xây dựng nông thôn mới",
             "văn hóa - xã hội"
@@ -3940,9 +3940,9 @@
             "C": "Phong kiến",
             "D": "Chiếm hữu nô lệ"
           },
-          "correctAnswer": "B",
-          "answerSource": "Đối soát giáo trình CNXHKH Chương VI",
-          "explanation": "Trong xã hội có giai cấp đối kháng (chiếm hữu nô lệ, phong kiến, TBCN), tôn giáo bị lợi dụng mang tính chất chính trị. Chỉ khi xã hội không còn giai cấp đối kháng (xã hội xã hội chủ nghĩa / cộng sản chủ nghĩa), tôn giáo mới chỉ còn biểu hiện thuần túy về mặt tư tưởng/niềm tin. (Xã hội CSNT có tín ngưỡng sơ khai nhưng câu hỏi trong ngân hàng SP1035 chọn B – Cộng sản chủ nghĩa.)",
+          "correctAnswer": "A",
+          "answerSource": "Đối chiếu đề thi chính thức HK 211 Ca 7g00 & nguyên văn Giáo trình CNXHKH K-2021 (tr. 219, 221)",
+          "explanation": "Nguyên văn Giáo trình CNXHKH (2021, tr. 221, nguyên tắc thứ ba): 'Trong xã hội công xã nguyên thủy, tín ngưỡng, tôn giáo chỉ biểu hiện thuần túy về tư tưởng. Nhưng khi xã hội đã xuất hiện giai cấp thì dấu ấn giai cấp - chính trị ít nhiều đều in rõ trong các tôn giáo.' (Xem thêm mục Tính chính trị của tôn giáo, tr. 219.)",
           "keywords": [
             "thuần túy về mặt tư tưởng",
             "tôn giáo",
@@ -4067,9 +4067,9 @@
             "C": "Các giai cấp, tầng lớp cùng nhau xây dựng chủ nghĩa xã hội",
             "D": "Xã hội có nhiều thành phần, giai cấp, tầng lớp"
           },
-          "correctAnswer": "D",
-          "answerSource": "Đối soát giáo trình CNXHKH Chương V",
-          "explanation": "Ở Việt Nam trong thời kỳ quá độ, do tồn tại nền kinh tế nhiều thành phần nên cơ cấu xã hội – giai cấp vừa đa dạng, phức tạp (xã hội có nhiều thành phần, giai cấp, tầng lớp) vừa có sự đan xen, chuyển hóa giữa các tầng lớp.",
+          "correctAnswer": "B",
+          "answerSource": "Đối chiếu đề thi chính thức HK 211 Ca 7g00, Giáo trình CNXHKH K-2021 (tr. 109, 171–172) & Slide Chương 5 (tr. 18)",
+          "explanation": "Giáo trình CNXHKH (2021, tr. 109 & 171–172) và Slide Chương 5 (tr. 18) khẳng định đặc điểm cơ bản của cơ cấu xã hội - giai cấp trong thời kỳ quá độ lên CNXH là các giai cấp, tầng lớp tồn tại trong mối quan hệ vừa hợp tác (liên minh), vừa đấu tranh với nhau, từng bước xóa bỏ bất bình đẳng xã hội và xích lại gần nhau.",
           "keywords": [
             "cơ cấu xã hội - giai cấp",
             "nhiều thành phần, giai cấp, tầng lớp"
